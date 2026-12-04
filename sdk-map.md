@@ -43,7 +43,6 @@ client = Password1Client(
         client_id="YOUR_CLIENT_ID", client_secret="YOUR_CLIENT_SECRET"
     ),
     client_basic_auth=BasicAuthCredentials(username="YOUR_USERNAME", password="YOUR_PASSWORD"),
-    environment="production",
 )
 
 # TODO: call endpoints here -- see api-reference.md
@@ -79,7 +78,6 @@ async def main() -> None:
             client_id="YOUR_CLIENT_ID", client_secret="YOUR_CLIENT_SECRET"
         ),
         client_basic_auth=BasicAuthCredentials(username="YOUR_USERNAME", password="YOUR_PASSWORD"),
-        environment="production",
     )
     # TODO: call endpoints here, awaiting each -- see api-reference.md
     await client.aclose()
@@ -100,49 +98,50 @@ Every API group is a property on the client (e.g. `client.accounts`). Every cons
 
 | Keyword | Sync Type | Async Type | Default |
 | --- | --- | --- | --- |
-| `environment` | `Environment` | `Environment` | `"production"` |
-| `timeout` | `float` | `float` | `30.0` seconds |
 | `server_config` | `ServerConfigOrDict \| None` | `ServerConfigOrDict \| None` | `None` |
+| `timeout` | `float` | `float` | `30.0` seconds |
 | `retry_options` | `int \| RetryOptionsOrDict \| None` | `int \| RetryOptionsOrDict \| None` | `None` |
 | `logging_options` | `LoggingOptionsOrDict \| None` | `LoggingOptionsOrDict \| None` | `None` |
 | `hooks` | `Sequence[SdkHook] \| SdkHooksDict \| None` | `Sequence[AsyncSdkHook] \| AsyncSdkHooksDict \| None` | `None` |
 | `custom_http_client` | `HttpClient \| None` | — | `None` |
 | `custom_async_http_client` | — | `AsyncHttpClient \| None` | `None` |
-| `bearer_auth` | `str \| None` | `str \| None` | `None` |
-| `bearer_auth_1_password_connect_server_activity_api` | `str \| None` | `str \| None` | `None` |
+| `bearer_auth` | `str \| Callable[[], str] \| None` | `str \| Callable[[], Awaitable[str]] \| None` | `None` |
+| `bearer_auth_1_password_connect_server_activity_api` | `str \| Callable[[], str] \| None` | `str \| Callable[[], Awaitable[str]] \| None` | `None` |
 | `oauth2_authorization_code` | `AuthorizationCodeCredentialsOrDict[Oauth2AuthorizationCodeScope] \| None` | `AsyncAuthorizationCodeCredentialsOrDict[Oauth2AuthorizationCodeScope] \| None` | `None` |
 | `oauth2_authorization_code_token_source` | `RefreshableTokenSource[AuthorizationCodeCredentials[Oauth2AuthorizationCodeScope]] \| None` | `AsyncRefreshableTokenSource[AsyncAuthorizationCodeCredentials[Oauth2AuthorizationCodeScope]] \| None` | `None` |
 | `oauth2_client_credentials` | `ClientCredentialsOrDict[Oauth2ClientCredentialsScope] \| None` | `ClientCredentialsOrDict[Oauth2ClientCredentialsScope] \| None` | `None` |
 | `oauth2_client_credentials_token_source` | `TokenSource[ClientCredentials[Oauth2ClientCredentialsScope]] \| None` | `AsyncTokenSource[ClientCredentials[Oauth2ClientCredentialsScope]] \| None` | `None` |
-| `client_basic_auth` | `BasicAuthCredentialsOrDict \| None` | `BasicAuthCredentialsOrDict \| None` | `None` |
+| `client_basic_auth` | `BasicAuthCredentialsOrDict \| Callable[[], BasicAuthCredentials] \| None` | `BasicAuthCredentialsOrDict \| Callable[[], Awaitable[BasicAuthCredentials]] \| None` | `None` |
 
 The types those columns name — where each imports from and, for a credentials dict, its keys:
 
 | Type | Import from | Shape |
 | --- | --- | --- |
-| `Environment` | `password1.server` | `Literal` of the Environments table's names |
 | `ServerConfigOrDict` | `password1.server` | keys as the Servers & auth tables read |
 | `RetryOptionsOrDict` | `password1.core` | a retry count, `RetryOptions`, or a dict: `max_retries: int` · `initial_delay: float` · `backoff_factor: float` · `max_delay: float` · `max_jitter: float` · `status_codes_to_retry: frozenset[int]` · `http_methods_to_retry: frozenset[HttpMethod]` |
 | `LoggingOptionsOrDict` | `password1.core` | `LoggingOptions` or a dict: `log_request_headers: bool` · `log_response_headers: bool` · `log_request_body: bool` · `body_size_limit: int` · `redaction_placeholder: str` · `unmask_headers: AbstractSet[str]` · `mask_headers: AbstractSet[str]` · `mask_keys: AbstractSet[str]` |
 | `SdkHook` | `password1.core` | protocol — `before_request(request: HttpRequest, context: HookContext) -> HttpRequest` · `after_response(response: HttpResponse, context: HookContext) -> HttpResponse`; subclass it and override either, or pass plain functions as an `SdkHooksDict` |
 | `SdkHooksDict` | `password1.core` | dict — `on_request`: functions `(HttpRequest, HookContext) -> HttpRequest` · `on_response`: functions `(HttpResponse, HookContext) -> HttpResponse`; both optional, the `on_request` ones run first, any other key is ignored |
 | `HttpClient` | `password1.core` | protocol — `send(request: HttpRequest) -> HttpResponse` · `close()`; `send` returns once the head has arrived and never reads the body, and raises `SdkConnectionError` (from `core`; `SdkTimeoutError` for a timeout) when no response arrives, as the response's reads do for a body they cannot deliver, naming the call as `request.method` and `safe_url(request.url)` — anything else it raises is never retried |
+| `Callable` | `password1.core` | — |
 | `AuthorizationCodeCredentialsOrDict` | `password1.core` | `AuthorizationCodeCredentials` or a dict: `client_id: str` · `client_secret: str \| None` · `redirect_uri: str` · `scopes: list[Scope] \| None` · `state: str \| None` · `pkce: PkceMethod \| None = "S256"` · `prompt_for_authorization_code: AuthorizationCodePrompt` |
 | `Oauth2AuthorizationCodeScope` | `password1.auth` | `Enum` of the declared scopes |
-| `RefreshableTokenSource` | `password1.core` | protocol — `fetch(credentials) -> OAuthTokenRefreshable` · `refresh(credentials, refresh_token) -> OAuthTokenRefreshable \| None` |
+| `RefreshableTokenSource` | `password1.core` | protocol — `fetch(credentials, scopes) -> OAuthTokenRefreshable` · `refresh(credentials, refresh_token) -> OAuthTokenRefreshable \| None` |
 | `AuthorizationCodeCredentials` | `password1.core` | `client_id: str` · `client_secret: str \| None` · `redirect_uri: str` · `scopes: list[Scope] \| None` · `state: str \| None` · `pkce: PkceMethod \| None = "S256"` · `prompt_for_authorization_code: AuthorizationCodePrompt` |
 | `ClientCredentialsOrDict` | `password1.core` | `ClientCredentials` or a dict: `client_id: str` · `client_secret: str` · `scopes: list[Scope] \| None` |
 | `Oauth2ClientCredentialsScope` | `password1.auth` | `Enum` of the declared scopes |
-| `TokenSource` | `password1.core` | protocol — `fetch(credentials) -> OAuthToken` |
+| `TokenSource` | `password1.core` | protocol — `fetch(credentials, scopes) -> OAuthToken` |
 | `ClientCredentials` | `password1.core` | `client_id: str` · `client_secret: str` · `scopes: list[Scope] \| None` |
 | `BasicAuthCredentialsOrDict` | `password1.core` | `BasicAuthCredentials` or a dict: `username: str` · `password: str` |
+| `BasicAuthCredentials` | `password1.core` | `username: str` · `password: str` |
 | `AsyncSdkHook` | `password1.core` | protocol — the same two methods as `async def`, taking `AsyncHookContext` and `AsyncHttpResponse`; `async def` functions go in an `AsyncSdkHooksDict` |
 | `AsyncSdkHooksDict` | `password1.core` | dict — the same two keys, each function `async def`, taking `AsyncHookContext` and, for a response, `AsyncHttpResponse` |
 | `AsyncHttpClient` | `password1.core` | protocol — `async send(request: HttpRequest) -> AsyncHttpResponse` · `async aclose()`; the same obligation, awaited |
+| `Awaitable` | `password1.core` | — |
 | `AsyncAuthorizationCodeCredentialsOrDict` | `password1.core` | `AsyncAuthorizationCodeCredentials` or a dict: `client_id: str` · `client_secret: str \| None` · `redirect_uri: str` · `scopes: list[Scope] \| None` · `state: str \| None` · `pkce: PkceMethod \| None = "S256"` · `prompt_for_authorization_code: AsyncAuthorizationCodePrompt` |
-| `AsyncRefreshableTokenSource` | `password1.core` | protocol — `async fetch(credentials) -> OAuthTokenRefreshable` · `async refresh(credentials, refresh_token) -> OAuthTokenRefreshable \| None` |
+| `AsyncRefreshableTokenSource` | `password1.core` | protocol — `async fetch(credentials, scopes) -> OAuthTokenRefreshable` · `async refresh(credentials, refresh_token) -> OAuthTokenRefreshable \| None` |
 | `AsyncAuthorizationCodeCredentials` | `password1.core` | `client_id: str` · `client_secret: str \| None` · `redirect_uri: str` · `scopes: list[Scope] \| None` · `state: str \| None` · `pkce: PkceMethod \| None = "S256"` · `prompt_for_authorization_code: AsyncAuthorizationCodePrompt` |
-| `AsyncTokenSource` | `password1.core` | protocol — `async fetch(credentials) -> OAuthToken` |
+| `AsyncTokenSource` | `password1.core` | protocol — `async fetch(credentials, scopes) -> OAuthToken` |
 
 ### Retries — on by default
 
@@ -338,38 +337,35 @@ Import paths by content type (`from <package> import <Name>`):
 
 ## Servers & auth
 
-**Bearer token.** Pass `bearer_auth="<token>"`.
+**Bearer token.** Pass `bearer_auth="<token>"`, or a function returning it. A function is called on every request (an `async def` on the async client) and must return the credential: one that returns `None` or an empty string raises `AuthSchemeError` before anything is sent, as an empty string passed directly does. Left unset in code, it is read from `PASSWORD1_BEARER_AUTH`.
 
-**Bearer token.** Pass `bearer_auth_1_password_connect_server_activity_api="<token>"`.
+**Bearer token.** Pass `bearer_auth_1_password_connect_server_activity_api="<token>"`, or a function returning it. A function is called on every request (an `async def` on the async client) and must return the credential: one that returns `None` or an empty string raises `AuthSchemeError` before anything is sent, as an empty string passed directly does. Left unset in code, it is read from `PASSWORD1_BEARER_AUTH_1_PASSWORD_CONNECT_SERVER_ACTIVITY_API`.
 
-**OAuth2 (authorization code).** Pass `oauth2_authorization_code` your client id, redirect URI and authorization code; authorization is at `/connect/authorize` and tokens come from `/connect/token`, both on the `default_saa_s_manager_applications_api` server. Scopes are the `Oauth2AuthorizationCodeScope` alias.
+**OAuth2 (authorization code).** Pass `oauth2_authorization_code` your client id, redirect URI and authorization code; authorization is at `/connect/authorize` and tokens come from `/connect/token`, both on the `default_saa_s_manager_applications_api` server. Scopes are the `Oauth2AuthorizationCodeScope` alias. With no `scopes` set it asks for every declared one: `Apps.Read`, `Apps.Users.Read`, `Apps.Write`, `Assets.Read`, `Assets.Write`, `AuditLog.Read`, `Contracts.Read`, `Contracts.Write`, `People.Read`, `People.Write`, `Users.Read`, `Users.Write`, `Workflows.Read`, `Workflows.Runs.Read`, `Workflows.Runs.Execute`, `Workflows.Runs.ReadSecrets`, `offline_access`. It reads no environment variable: its prompt is a function.
 
-**OAuth2 (client credentials).** Pass `oauth2_client_credentials` your client id and secret; tokens come from `/connect/token` on the `default_saa_s_manager_applications_api` server. Scopes are the `Oauth2ClientCredentialsScope` alias.
+**OAuth2 (client credentials).** Pass `oauth2_client_credentials` your client id and secret; tokens come from `/connect/token` on the `default_saa_s_manager_applications_api` server. An operation that lists scopes asks for exactly those, with one cached token per scope set. Scopes are the `Oauth2ClientCredentialsScope` alias. Left unset in code, it is read from `PASSWORD1_OAUTH2_CLIENT_CREDENTIALS_CLIENT_ID`, `PASSWORD1_OAUTH2_CLIENT_CREDENTIALS_CLIENT_SECRET` and `PASSWORD1_OAUTH2_CLIENT_CREDENTIALS_SCOPES`.
 
-**Basic auth.** Pass `client_basic_auth={"username": …, "password": …}`, or a `BasicAuthCredentials`.
+**Basic auth.** Pass `client_basic_auth={"username": …, "password": …}`, a `BasicAuthCredentials`, or a function returning one. A function is called on every request (an `async def` on the async client) and must return the credential: one that returns `None` raises `AuthSchemeError` before anything is sent. Left unset in code, it is read from `PASSWORD1_CLIENT_BASIC_AUTH_USERNAME` and `PASSWORD1_CLIENT_BASIC_AUTH_PASSWORD`.
 
 Operation blocks name their scheme in an **Auth** bullet; an operation whose spec declares no scheme carries no such bullet.
 
 - `AND` — every scheme listed must be configured for the call to succeed.
 - `OR` — any one of the schemes listed can be used; the first one you configured is the one sent, in the order listed.
+- `(scopes: …)` — the scopes the call asks its client-credentials token for, one cached token per scope set, unless the credentials pin their own `scopes`.
 
-A scheme you did not configure is skipped silently rather than raising, and the request is sent anyway — so an authentication failure can mean no credential was sent rather than a bad one.
+A credential an operation requires but you did not configure fails that call with `AuthSchemeError` before anything is sent, naming the missing keyword; it is never sent anonymously. A keyword left unset in code is read from its environment variables once, when the client is built; a blank variable counts as unset, and a credentials object is read only when every member it requires is set. A `401` to a token the SDK issued drops that token and re-sends the call once with a fresh one; a `401` to a Basic, bearer or API-key credential is returned as it is.
 
-**Environments.** `environment=` selects the target environment (`password1/server/environment.py`):
+**One environment.** The spec declares a single environment, so no `environment` keyword exists and there is nothing to select.
 
-| Environment | Hosting |
-| --- | --- |
-| `"production"` *(default)* | 1Password Partnership API server. |
-| `"environment2"` | Europe |
+**5 servers.** Base-URL templates and override points (`password1/server/server_config.py`):
 
-**4 servers.** Base-URL templates and override points (`password1/server/server_config.py`):
+| Server | Base URL | Override point |
+| --- | --- | --- |
+| `default` | `https://billing.b5test.eu/api/v1` | `{"default": {"base_url": …}}` |
+| `default_1_password_connect_server_activity_api` | `http://localhost:8080` | `{"default_1_password_connect_server_activity_api": {"base_url": …}}` |
+| `default_saa_s_manager_applications_api` | `https://app.trelica.com` | `{"default_saa_s_manager_applications_api": {"base_url": …}}` |
+| `secondary` | `https://eu.trelica.com` | `{"secondary": {"base_url": …}}` |
+| `default_1_password_events_audit_events_api` | `https://events.1password.com` | `{"default_1_password_events_audit_events_api": {"base_url": …}}` |
 
-| Server | `"production"` base URL | `"environment2"` base URL | Override point |
-| --- | --- | --- | --- |
-| `default` | `https://billing.b5test.eu/api/v1` | `https://billing.b5test.eu/api/v1` | `{"default": {"production": {"base_url": …}}}` (and the other environments) |
-| `default_1_password_connect_server_activity_api` | `http://localhost:8080` | `http://localhost:8080` | `{"default_1_password_connect_server_activity_api": {"production": {"base_url": …}}}` (and the other environments) |
-| `default_saa_s_manager_applications_api` | `https://app.trelica.com` | `https://eu.trelica.com` | `{"default_saa_s_manager_applications_api": {"production": {"base_url": …}}}` (and the other environments) |
-| `default_1_password_events_audit_events_api` | `https://events.1password.com` | `https://events.1password.com` | `{"default_1_password_events_audit_events_api": {"production": {"base_url": …}}}` (and the other environments) |
-
-Pick a row with `environment=`, and override any of these by passing `server_config=` a dict nested exactly as the columns above read — `{"default": {"production": {"base_url": …}}}` — with each row's variables sitting beside its `base_url`.
+Override any of these by passing `server_config=` a dict nested exactly as the columns above read — `{"default": {"base_url": …}}` — with each row's variables sitting beside its `base_url`.
 

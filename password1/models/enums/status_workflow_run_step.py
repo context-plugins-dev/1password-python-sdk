@@ -4,7 +4,7 @@ from typing import Annotated, TypeAlias
 from ...core import open_enum_validator
 
 
-class Status1SaaSManagerWorkflowsApi(str, Enum):
+class StatusWorkflowRunStep(str, Enum):
     """The step's status."""
 
     NOT_STARTED = "NotStarted"
@@ -18,6 +18,6 @@ class Status1SaaSManagerWorkflowsApi(str, Enum):
     __str__ = str.__str__
 
 
-Status1SaaSManagerWorkflowsApiOrStr: TypeAlias = Annotated[
-    Status1SaaSManagerWorkflowsApi | str, open_enum_validator(Status1SaaSManagerWorkflowsApi)
+StatusWorkflowRunStepOrStr: TypeAlias = Annotated[
+    StatusWorkflowRunStep | str, open_enum_validator(StatusWorkflowRunStep)
 ]

@@ -6,7 +6,7 @@ from pydantic import ConfigDict, Field
 from typing_extensions import NotRequired, TypedDict
 
 from ..core import UNSET, OptionalNullable, SdkBaseModel
-from .enums.status2 import Status2OrStr
+from .enums.status_app_post import StatusAppPostOrStr
 from .role import Role, RoleDict
 
 
@@ -30,7 +30,7 @@ class AppPost(SdkBaseModel):
     instance_name: OptionalNullable[str] = Field(default=UNSET, alias="instanceName")
     """The instance name, used to distinguish multiple instances of the same application"""
 
-    status: OptionalNullable[Status2OrStr] = UNSET
+    status: OptionalNullable[StatusAppPostOrStr] = UNSET
     """The application's status. Defaults to New."""
 
     roles: OptionalNullable[list[Role]] = UNSET
@@ -46,6 +46,6 @@ class AppPostDict(TypedDict):
     vendor_id: NotRequired[str | None]
     vendor_name: NotRequired[str | None]
     instance_name: NotRequired[str | None]
-    status: NotRequired[Status2OrStr | None]
+    status: NotRequired[StatusAppPostOrStr | None]
     roles: NotRequired[list[RoleDict] | None]
     custom_fields: NotRequired[dict[str, Any] | None]

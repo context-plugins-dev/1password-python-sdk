@@ -35,7 +35,7 @@ class AuditEvent(SdkBaseModel):
     object_uuid: Optional[UUID] = UNSET
     """The UUID of the object the action was performed on."""
 
-    object_details: Optional[Any] = UNSET
+    object_details: Optional[dict[str, Any]] = UNSET
     """Additional details about the object of the action."""
 
     aux_id: Optional[int] = UNSET
@@ -44,7 +44,7 @@ class AuditEvent(SdkBaseModel):
     aux_uuid: Optional[UUID] = UNSET
     """An auxiliary UUID providing additional context."""
 
-    aux_details: Optional[Any] = UNSET
+    aux_details: Optional[dict[str, Any]] = UNSET
     """Additional auxiliary details about the event."""
 
     aux_info: Optional[str] = UNSET
@@ -65,10 +65,10 @@ class AuditEventDict(TypedDict):
     action: NotRequired[str]
     object_type: NotRequired[str]
     object_uuid: NotRequired[UUID]
-    object_details: NotRequired[Any]
+    object_details: NotRequired[dict[str, Any]]
     aux_id: NotRequired[int]
     aux_uuid: NotRequired[UUID]
-    aux_details: NotRequired[Any]
+    aux_details: NotRequired[dict[str, Any]]
     aux_info: NotRequired[str]
     session: NotRequired[SessionDict]
     location: NotRequired[EventLocationDict]

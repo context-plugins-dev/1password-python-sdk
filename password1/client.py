@@ -1,6 +1,7 @@
 from __future__ import annotations
 
-from collections.abc import Sequence
+import os
+from collections.abc import Callable, Sequence
 from functools import cached_property
 from types import TracebackType
 
@@ -52,11 +53,10 @@ from .core import (
     SdkHook,
     SdkHooksDict,
     TokenSource,
+    UnconfiguredAuthScheme,
     client_secret_basic,
-    no_auth,
     param,
 )
-from .server.environment import Environment
 from .server.server_config import ServerConfigOrDict
 
 
@@ -64,15 +64,14 @@ class Password1Client(BasePassword1Client[RawClient]):
     def __init__(
         self,
         *,
-        environment: Environment = "production",
-        timeout: float = DEFAULT_TIMEOUT,
         server_config: ServerConfigOrDict | None = None,
+        timeout: float = DEFAULT_TIMEOUT,
         retry_options: int | RetryOptionsOrDict | None = None,
         logging_options: LoggingOptionsOrDict | None = None,
         hooks: Sequence[SdkHook] | SdkHooksDict | None = None,
         custom_http_client: HttpClient | None = None,
-        bearer_auth: str | None = None,
-        bearer_auth_1_password_connect_server_activity_api: str | None = None,
+        bearer_auth: str | Callable[[], str] | None = None,
+        bearer_auth_1_password_connect_server_activity_api: str | Callable[[], str] | None = None,
         oauth2_authorization_code: AuthorizationCodeCredentialsOrDict[Oauth2AuthorizationCodeScope] | None = None,
         oauth2_authorization_code_token_source: (
             RefreshableTokenSource[AuthorizationCodeCredentials[Oauth2AuthorizationCodeScope]] | None
@@ -81,14 +80,10 @@ class Password1Client(BasePassword1Client[RawClient]):
         oauth2_client_credentials_token_source: (
             TokenSource[ClientCredentials[Oauth2ClientCredentialsScope]] | None
         ) = None,
-        client_basic_auth: BasicAuthCredentialsOrDict | None = None,
+        client_basic_auth: BasicAuthCredentialsOrDict | Callable[[], BasicAuthCredentials] | None = None,
     ) -> None:
         super().__init__(
-            environment=environment,
-            timeout=timeout,
-            server_config=server_config,
-            retry_options=retry_options,
-            logging_options=logging_options,
+            server_config=server_config, timeout=timeout, retry_options=retry_options, logging_options=logging_options
         )
         self._raw_client = RawClient(
             http_client=custom_http_client if custom_http_client is not None else Httpx2Client(timeout=timeout),
@@ -104,17 +99,54 @@ class Password1Client(BasePassword1Client[RawClient]):
                 param[str]("X-APIMatic-Runtime", PYTHON_RUNTIME),
             ],
         )
+        if bearer_auth is None:
+            bearer_auth = os.environ.get("PASSWORD1_BEARER_AUTH", "").strip() or None
+        if bearer_auth_1_password_connect_server_activity_api is None:
+            bearer_auth_1_password_connect_server_activity_api = os.environ.get(
+                "PASSWORD1_BEARER_AUTH_1_PASSWORD_CONNECT_SERVER_ACTIVITY_API", ""
+            ).strip() or None
+        if oauth2_client_credentials is None:
+            oauth2_client_credentials = ClientCredentials[Oauth2ClientCredentialsScope].from_environment(
+                client_id_env="PASSWORD1_OAUTH2_CLIENT_CREDENTIALS_CLIENT_ID",
+                client_secret_env="PASSWORD1_OAUTH2_CLIENT_CREDENTIALS_CLIENT_SECRET",
+                scopes_env="PASSWORD1_OAUTH2_CLIENT_CREDENTIALS_SCOPES",
+            )
+        if client_basic_auth is None:
+            client_basic_auth = BasicAuthCredentials.from_environment(
+                username_env="PASSWORD1_CLIENT_BASIC_AUTH_USERNAME", password_env="PASSWORD1_CLIENT_BASIC_AUTH_PASSWORD"
+            )
         self._auth = AuthSchemes(
-            bearer_auth=BearerAuthScheme(bearer_auth) if bearer_auth is not None else no_auth,
+            bearer_auth=(
+                BearerAuthScheme(bearer_auth) if bearer_auth is not None else UnconfiguredAuthScheme("bearer_auth")
+            ),
             bearer_auth_1_password_connect_server_activity_api=(
                 BearerAuthScheme(bearer_auth_1_password_connect_server_activity_api)
                 if bearer_auth_1_password_connect_server_activity_api is not None
-                else no_auth
+                else UnconfiguredAuthScheme("bearer_auth_1_password_connect_server_activity_api")
             ),
             oauth2_authorization_code=(
                 OAuth2RefreshableScheme(
                     credentials=AuthorizationCodeCredentials[Oauth2AuthorizationCodeScope].coerce(
-                        oauth2_authorization_code
+                        oauth2_authorization_code,
+                        default_scopes=[
+                            "Apps.Read",
+                            "Apps.Users.Read",
+                            "Apps.Write",
+                            "Assets.Read",
+                            "Assets.Write",
+                            "AuditLog.Read",
+                            "Contracts.Read",
+                            "Contracts.Write",
+                            "People.Read",
+                            "People.Write",
+                            "Users.Read",
+                            "Users.Write",
+                            "Workflows.Read",
+                            "Workflows.Runs.Read",
+                            "Workflows.Runs.Execute",
+                            "Workflows.Runs.ReadSecrets",
+                            "offline_access",
+                        ],
                     ),
                     source=(
                         oauth2_authorization_code_token_source
@@ -129,7 +161,7 @@ class Password1Client(BasePassword1Client[RawClient]):
                     ),
                 )
                 if oauth2_authorization_code is not None
-                else no_auth
+                else UnconfiguredAuthScheme("oauth2_authorization_code")
             ),
             oauth2_client_credentials=(
                 OAuth2Scheme(
@@ -145,12 +177,12 @@ class Password1Client(BasePassword1Client[RawClient]):
                     ),
                 )
                 if oauth2_client_credentials is not None
-                else no_auth
+                else UnconfiguredAuthScheme("oauth2_client_credentials")
             ),
             client_basic_auth=(
-                BasicAuthScheme(BasicAuthCredentials.coerce(client_basic_auth))
+                BasicAuthScheme(client_basic_auth)
                 if client_basic_auth is not None
-                else no_auth
+                else UnconfiguredAuthScheme("client_basic_auth")
             ),
         )
 

@@ -9,7 +9,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 ### client.applications.get_api_apps_v1
 
 - **Route**: `GET /api/apps/v1`
-- **Auth**: `oauth2_authorization_code` OR `oauth2_client_credentials`
+- **Auth**: `oauth2_authorization_code` OR `oauth2_client_credentials` (scopes: `Apps.Read`)
 - **Server**: `default_saa_s_manager_applications_api`
 - **Signature**: `def get_api_apps_v1(*, filter_: str | None = None, q: str | None = None, since: RFC3339DateTime | None = None, until: RFC3339DateTime | None = None, after: str | None = None, limit: int | None = 100, request_options: RequestOptionsOrDict | None = None)`
 - **Params**: `filter_` — query `filter` · `q` — query · `since` — query · `until` — query · `after` — query · `limit` — query
@@ -27,7 +27,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 ### client.applications.get_api_apps_v1_by_app_id
 
 - **Route**: `GET /api/apps/v1/{appId}`
-- **Auth**: `oauth2_authorization_code` OR `oauth2_client_credentials`
+- **Auth**: `oauth2_authorization_code` OR `oauth2_client_credentials` (scopes: `Apps.Read`)
 - **Server**: `default_saa_s_manager_applications_api`
 - **Signature**: `def get_api_apps_v1_by_app_id(app_id: str, *, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `app_id`
@@ -46,7 +46,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 ### client.applications.get_api_apps_v1_by_app_id_users
 
 - **Route**: `GET /api/apps/v1/{appId}/users`
-- **Auth**: `oauth2_authorization_code` OR `oauth2_client_credentials`
+- **Auth**: `oauth2_authorization_code` OR `oauth2_client_credentials` (scopes: `Apps.Users.Read`)
 - **Server**: `default_saa_s_manager_applications_api`
 - **Signature**: `def get_api_apps_v1_by_app_id_users(app_id: str, *, filter_: str | None = None, q: str | None = None, since: RFC3339DateTime | None = None, until: RFC3339DateTime | None = None, after: str | None = None, limit: int | None = 100, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `app_id`
@@ -65,7 +65,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 ### client.applications.get_api_apps_v1_categories
 
 - **Route**: `GET /api/apps/v1/categories`
-- **Auth**: `oauth2_authorization_code` OR `oauth2_client_credentials`
+- **Auth**: `oauth2_authorization_code` OR `oauth2_client_credentials` (scopes: `Apps.Read`)
 - **Server**: `default_saa_s_manager_applications_api`
 - **Signature**: `def get_api_apps_v1_categories(*, request_options: RequestOptionsOrDict | None = None)`
 - **Returns (parsed)**: `HierarchicalTag`
@@ -81,7 +81,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 ### client.applications.get_api_apps_v1_customfields
 
 - **Route**: `GET /api/apps/v1/customfields`
-- **Auth**: `oauth2_authorization_code` OR `oauth2_client_credentials`
+- **Auth**: `oauth2_authorization_code` OR `oauth2_client_credentials` (scopes: `Apps.Read`)
 - **Server**: `default_saa_s_manager_applications_api`
 - **Signature**: `def get_api_apps_v1_customfields(*, filter_: str | None = None, q: str | None = None, since: RFC3339DateTime | None = None, until: RFC3339DateTime | None = None, after: str | None = None, limit: int | None = 100, request_options: RequestOptionsOrDict | None = None)`
 - **Params**: `filter_` — query `filter` · `q` — query · `since` — query · `until` — query · `after` — query · `limit` — query
@@ -98,7 +98,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 ### client.applications.patch_api_apps_v1_by_id
 
 - **Route**: `PATCH /api/apps/v1/{id}`
-- **Auth**: `oauth2_authorization_code` OR `oauth2_client_credentials`
+- **Auth**: `oauth2_authorization_code` OR `oauth2_client_credentials` (scopes: `Apps.Write`)
 - **Server**: `default_saa_s_manager_applications_api`
 - **Signature**: `def patch_api_apps_v1_by_id(id_: str, body: AppPatch | AppPatchDict, *, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `id_`, `body`
@@ -119,7 +119,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 ### client.applications.post_api_apps_v1
 
 - **Route**: `POST /api/apps/v1`
-- **Auth**: `oauth2_authorization_code` OR `oauth2_client_credentials`
+- **Auth**: `oauth2_authorization_code` OR `oauth2_client_credentials` (scopes: `Apps.Write`)
 - **Server**: `default_saa_s_manager_applications_api`
 - **Signature**: `def post_api_apps_v1(body: AppPost | AppPostDict, *, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `body`

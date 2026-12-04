@@ -16,6 +16,7 @@ from ..core import (
     async_empty_response,
     async_json_decoder,
     empty_response,
+    for_scopes,
     json_body,
     json_decoder,
     param,
@@ -451,7 +452,9 @@ class DevicesWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes])
             url_template=self._server.default_saa_s_manager_applications_api("/api/assets/v1/{id}"),
             path_params=[param[str]("id", id_)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
-            auth_scheme=AnySchemes(self._auth.oauth2_authorization_code, self._auth.oauth2_client_credentials),
+            auth_scheme=AnySchemes(
+                self._auth.oauth2_authorization_code, for_scopes(self._auth.oauth2_client_credentials, "Assets.Write")
+            ),
             decoder=empty_response,
             error_mapper=delete_api_assets_v1_by_id_error_mapper,
             request_options=request_options,
@@ -510,7 +513,9 @@ class DevicesWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes])
                 param[str | None]("after", after),
                 param[int | None]("limit", limit),
             ],
-            auth_scheme=AnySchemes(self._auth.oauth2_authorization_code, self._auth.oauth2_client_credentials),
+            auth_scheme=AnySchemes(
+                self._auth.oauth2_authorization_code, for_scopes(self._auth.oauth2_client_credentials, "Assets.Read")
+            ),
             decoder=json_decoder[DevicePage],
             error_mapper=get_api_assets_v1_error_mapper,
             request_options=request_options,
@@ -534,7 +539,9 @@ class DevicesWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes])
             http_method="GET",
             url_template=self._server.default_saa_s_manager_applications_api("/api/assets/v1/{id}"),
             path_params=[param[str]("id", id_)],
-            auth_scheme=AnySchemes(self._auth.oauth2_authorization_code, self._auth.oauth2_client_credentials),
+            auth_scheme=AnySchemes(
+                self._auth.oauth2_authorization_code, for_scopes(self._auth.oauth2_client_credentials, "Assets.Read")
+            ),
             decoder=json_decoder[Device],
             error_mapper=get_api_assets_v1_by_id_error_mapper,
             request_options=request_options,
@@ -581,7 +588,9 @@ class DevicesWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes])
                 param[str | None]("after", after),
                 param[int | None]("limit", limit),
             ],
-            auth_scheme=AnySchemes(self._auth.oauth2_authorization_code, self._auth.oauth2_client_credentials),
+            auth_scheme=AnySchemes(
+                self._auth.oauth2_authorization_code, for_scopes(self._auth.oauth2_client_credentials, "Assets.Read")
+            ),
             decoder=json_decoder[DeviceCustomFieldPage],
             error_mapper=get_api_assets_v1_customfields_error_mapper,
             request_options=request_options,
@@ -609,7 +618,9 @@ class DevicesWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes])
             path_params=[param[str]("id", id_)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=json_body[DevicePatch | DevicePatchDict](body),
-            auth_scheme=AnySchemes(self._auth.oauth2_authorization_code, self._auth.oauth2_client_credentials),
+            auth_scheme=AnySchemes(
+                self._auth.oauth2_authorization_code, for_scopes(self._auth.oauth2_client_credentials, "Assets.Write")
+            ),
             decoder=json_decoder[Device],
             error_mapper=patch_api_assets_v1_by_id_error_mapper,
             request_options=request_options,
@@ -639,7 +650,9 @@ class DevicesWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes])
             path_params=[param[str]("id", id_)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=json_body[Device | DeviceDict](body),
-            auth_scheme=AnySchemes(self._auth.oauth2_authorization_code, self._auth.oauth2_client_credentials),
+            auth_scheme=AnySchemes(
+                self._auth.oauth2_authorization_code, for_scopes(self._auth.oauth2_client_credentials, "Assets.Write")
+            ),
             decoder=json_decoder[Device],
             error_mapper=put_api_assets_v1_by_id_error_mapper,
             request_options=request_options,
@@ -666,7 +679,9 @@ class AsyncDevicesWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asy
             url_template=self._server.default_saa_s_manager_applications_api("/api/assets/v1/{id}"),
             path_params=[param[str]("id", id_)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
-            auth_scheme=AsyncAnySchemes(self._auth.oauth2_authorization_code, self._auth.oauth2_client_credentials),
+            auth_scheme=AsyncAnySchemes(
+                self._auth.oauth2_authorization_code, for_scopes(self._auth.oauth2_client_credentials, "Assets.Write")
+            ),
             decoder=async_empty_response,
             error_mapper=delete_api_assets_v1_by_id_error_mapper,
             request_options=request_options,
@@ -725,7 +740,9 @@ class AsyncDevicesWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asy
                 param[str | None]("after", after),
                 param[int | None]("limit", limit),
             ],
-            auth_scheme=AsyncAnySchemes(self._auth.oauth2_authorization_code, self._auth.oauth2_client_credentials),
+            auth_scheme=AsyncAnySchemes(
+                self._auth.oauth2_authorization_code, for_scopes(self._auth.oauth2_client_credentials, "Assets.Read")
+            ),
             decoder=async_json_decoder[DevicePage],
             error_mapper=get_api_assets_v1_error_mapper,
             request_options=request_options,
@@ -749,7 +766,9 @@ class AsyncDevicesWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asy
             http_method="GET",
             url_template=self._server.default_saa_s_manager_applications_api("/api/assets/v1/{id}"),
             path_params=[param[str]("id", id_)],
-            auth_scheme=AsyncAnySchemes(self._auth.oauth2_authorization_code, self._auth.oauth2_client_credentials),
+            auth_scheme=AsyncAnySchemes(
+                self._auth.oauth2_authorization_code, for_scopes(self._auth.oauth2_client_credentials, "Assets.Read")
+            ),
             decoder=async_json_decoder[Device],
             error_mapper=get_api_assets_v1_by_id_error_mapper,
             request_options=request_options,
@@ -796,7 +815,9 @@ class AsyncDevicesWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asy
                 param[str | None]("after", after),
                 param[int | None]("limit", limit),
             ],
-            auth_scheme=AsyncAnySchemes(self._auth.oauth2_authorization_code, self._auth.oauth2_client_credentials),
+            auth_scheme=AsyncAnySchemes(
+                self._auth.oauth2_authorization_code, for_scopes(self._auth.oauth2_client_credentials, "Assets.Read")
+            ),
             decoder=async_json_decoder[DeviceCustomFieldPage],
             error_mapper=get_api_assets_v1_customfields_error_mapper,
             request_options=request_options,
@@ -824,7 +845,9 @@ class AsyncDevicesWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asy
             path_params=[param[str]("id", id_)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=json_body[DevicePatch | DevicePatchDict](body),
-            auth_scheme=AsyncAnySchemes(self._auth.oauth2_authorization_code, self._auth.oauth2_client_credentials),
+            auth_scheme=AsyncAnySchemes(
+                self._auth.oauth2_authorization_code, for_scopes(self._auth.oauth2_client_credentials, "Assets.Write")
+            ),
             decoder=async_json_decoder[Device],
             error_mapper=patch_api_assets_v1_by_id_error_mapper,
             request_options=request_options,
@@ -854,7 +877,9 @@ class AsyncDevicesWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asy
             path_params=[param[str]("id", id_)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=json_body[Device | DeviceDict](body),
-            auth_scheme=AsyncAnySchemes(self._auth.oauth2_authorization_code, self._auth.oauth2_client_credentials),
+            auth_scheme=AsyncAnySchemes(
+                self._auth.oauth2_authorization_code, for_scopes(self._auth.oauth2_client_credentials, "Assets.Write")
+            ),
             decoder=async_json_decoder[Device],
             error_mapper=put_api_assets_v1_by_id_error_mapper,
             request_options=request_options,

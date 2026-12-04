@@ -16,6 +16,7 @@ from ..core import (
     async_empty_response,
     async_json_decoder,
     empty_response,
+    for_scopes,
     json_body,
     json_decoder,
     param,
@@ -475,7 +476,9 @@ class ScimWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
             url_template=self._server.default_saa_s_manager_applications_api("/api/scim/v2/Users/{userId}"),
             path_params=[param[UUID]("userId", user_id)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
-            auth_scheme=AnySchemes(self._auth.oauth2_authorization_code, self._auth.oauth2_client_credentials),
+            auth_scheme=AnySchemes(
+                self._auth.oauth2_authorization_code, for_scopes(self._auth.oauth2_client_credentials, "Users.Write")
+            ),
             decoder=empty_response,
             error_mapper=delete_api_scim_v2_users_by_user_id_error_mapper,
             request_options=request_options,
@@ -607,7 +610,9 @@ class ScimWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
             path_params=[param[UUID]("userId", user_id)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=json_body[ScimPatch | ScimPatchDict](body),
-            auth_scheme=AnySchemes(self._auth.oauth2_authorization_code, self._auth.oauth2_client_credentials),
+            auth_scheme=AnySchemes(
+                self._auth.oauth2_authorization_code, for_scopes(self._auth.oauth2_client_credentials, "Users.Write")
+            ),
             decoder=json_decoder[ScimUser],
             error_mapper=patch_api_scim_v2_users_by_user_id_error_mapper,
             request_options=request_options,
@@ -635,7 +640,9 @@ class ScimWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
             url_template=self._server.default_saa_s_manager_applications_api("/api/scim/v2/Users"),
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=json_body[ScimUser | ScimUserDict](body),
-            auth_scheme=AnySchemes(self._auth.oauth2_authorization_code, self._auth.oauth2_client_credentials),
+            auth_scheme=AnySchemes(
+                self._auth.oauth2_authorization_code, for_scopes(self._auth.oauth2_client_credentials, "Users.Write")
+            ),
             decoder=json_decoder[ScimUser],
             error_mapper=post_api_scim_v2_users_error_mapper,
             request_options=request_options,
@@ -664,7 +671,9 @@ class ScimWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
             path_params=[param[UUID]("userId", user_id)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=json_body[ScimUser | ScimUserDict](body),
-            auth_scheme=AnySchemes(self._auth.oauth2_authorization_code, self._auth.oauth2_client_credentials),
+            auth_scheme=AnySchemes(
+                self._auth.oauth2_authorization_code, for_scopes(self._auth.oauth2_client_credentials, "Users.Write")
+            ),
             decoder=json_decoder[ScimUser],
             error_mapper=put_api_scim_v2_users_by_user_id_error_mapper,
             request_options=request_options,
@@ -692,7 +701,9 @@ class AsyncScimWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncA
             url_template=self._server.default_saa_s_manager_applications_api("/api/scim/v2/Users/{userId}"),
             path_params=[param[UUID]("userId", user_id)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
-            auth_scheme=AsyncAnySchemes(self._auth.oauth2_authorization_code, self._auth.oauth2_client_credentials),
+            auth_scheme=AsyncAnySchemes(
+                self._auth.oauth2_authorization_code, for_scopes(self._auth.oauth2_client_credentials, "Users.Write")
+            ),
             decoder=async_empty_response,
             error_mapper=delete_api_scim_v2_users_by_user_id_error_mapper,
             request_options=request_options,
@@ -828,7 +839,9 @@ class AsyncScimWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncA
             path_params=[param[UUID]("userId", user_id)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=json_body[ScimPatch | ScimPatchDict](body),
-            auth_scheme=AsyncAnySchemes(self._auth.oauth2_authorization_code, self._auth.oauth2_client_credentials),
+            auth_scheme=AsyncAnySchemes(
+                self._auth.oauth2_authorization_code, for_scopes(self._auth.oauth2_client_credentials, "Users.Write")
+            ),
             decoder=async_json_decoder[ScimUser],
             error_mapper=patch_api_scim_v2_users_by_user_id_error_mapper,
             request_options=request_options,
@@ -856,7 +869,9 @@ class AsyncScimWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncA
             url_template=self._server.default_saa_s_manager_applications_api("/api/scim/v2/Users"),
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=json_body[ScimUser | ScimUserDict](body),
-            auth_scheme=AsyncAnySchemes(self._auth.oauth2_authorization_code, self._auth.oauth2_client_credentials),
+            auth_scheme=AsyncAnySchemes(
+                self._auth.oauth2_authorization_code, for_scopes(self._auth.oauth2_client_credentials, "Users.Write")
+            ),
             decoder=async_json_decoder[ScimUser],
             error_mapper=post_api_scim_v2_users_error_mapper,
             request_options=request_options,
@@ -885,7 +900,9 @@ class AsyncScimWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncA
             path_params=[param[UUID]("userId", user_id)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=json_body[ScimUser | ScimUserDict](body),
-            auth_scheme=AsyncAnySchemes(self._auth.oauth2_authorization_code, self._auth.oauth2_client_credentials),
+            auth_scheme=AsyncAnySchemes(
+                self._auth.oauth2_authorization_code, for_scopes(self._auth.oauth2_client_credentials, "Users.Write")
+            ),
             decoder=async_json_decoder[ScimUser],
             error_mapper=put_api_scim_v2_users_by_user_id_error_mapper,
             request_options=request_options,

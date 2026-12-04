@@ -15,6 +15,7 @@ from ..core import (
     async_empty_response,
     async_json_decoder,
     empty_response,
+    for_scopes,
     json_body,
     json_decoder,
     param,
@@ -285,7 +286,9 @@ class TeamsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
             url_template=self._server.default_saa_s_manager_applications_api("/api/people/v1/teams/{id}"),
             path_params=[param[str]("id", id_)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
-            auth_scheme=AnySchemes(self._auth.oauth2_authorization_code, self._auth.oauth2_client_credentials),
+            auth_scheme=AnySchemes(
+                self._auth.oauth2_authorization_code, for_scopes(self._auth.oauth2_client_credentials, "People.Write")
+            ),
             decoder=empty_response,
             error_mapper=delete_api_people_v1_teams_by_id_error_mapper,
             request_options=request_options,
@@ -309,7 +312,9 @@ class TeamsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
             http_method="GET",
             url_template=self._server.default_saa_s_manager_applications_api("/api/people/v1/teams/{id}"),
             path_params=[param[str]("id", id_)],
-            auth_scheme=AnySchemes(self._auth.oauth2_authorization_code, self._auth.oauth2_client_credentials),
+            auth_scheme=AnySchemes(
+                self._auth.oauth2_authorization_code, for_scopes(self._auth.oauth2_client_credentials, "People.Read")
+            ),
             decoder=json_decoder[TeamListItem],
             error_mapper=get_api_people_v1_teams_by_id_error_mapper,
             request_options=request_options,
@@ -331,7 +336,9 @@ class TeamsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
         return self._client.execute(
             http_method="GET",
             url_template=self._server.default_saa_s_manager_applications_api("/api/people/v1/teams/list"),
-            auth_scheme=AnySchemes(self._auth.oauth2_authorization_code, self._auth.oauth2_client_credentials),
+            auth_scheme=AnySchemes(
+                self._auth.oauth2_authorization_code, for_scopes(self._auth.oauth2_client_credentials, "People.Read")
+            ),
             decoder=json_decoder[list[TeamListItem]],
             error_mapper=get_api_people_v1_teams_list_error_mapper,
             request_options=request_options,
@@ -353,7 +360,9 @@ class TeamsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
         return self._client.execute(
             http_method="GET",
             url_template=self._server.default_saa_s_manager_applications_api("/api/people/v1/teams/tree"),
-            auth_scheme=AnySchemes(self._auth.oauth2_authorization_code, self._auth.oauth2_client_credentials),
+            auth_scheme=AnySchemes(
+                self._auth.oauth2_authorization_code, for_scopes(self._auth.oauth2_client_credentials, "People.Read")
+            ),
             decoder=json_decoder[list[TeamTree]],
             error_mapper=get_api_people_v1_teams_tree_error_mapper,
             request_options=request_options,
@@ -383,7 +392,9 @@ class TeamsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
             url_template=self._server.default_saa_s_manager_applications_api("/api/people/v1/teams"),
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=json_body[TeamListItem | TeamListItemDict | None](body),
-            auth_scheme=AnySchemes(self._auth.oauth2_authorization_code, self._auth.oauth2_client_credentials),
+            auth_scheme=AnySchemes(
+                self._auth.oauth2_authorization_code, for_scopes(self._auth.oauth2_client_credentials, "People.Write")
+            ),
             decoder=json_decoder[TeamListItem],
             error_mapper=put_api_people_v1_teams_error_mapper,
             request_options=request_options,
@@ -411,7 +422,9 @@ class AsyncTeamsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Async
             url_template=self._server.default_saa_s_manager_applications_api("/api/people/v1/teams/{id}"),
             path_params=[param[str]("id", id_)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
-            auth_scheme=AsyncAnySchemes(self._auth.oauth2_authorization_code, self._auth.oauth2_client_credentials),
+            auth_scheme=AsyncAnySchemes(
+                self._auth.oauth2_authorization_code, for_scopes(self._auth.oauth2_client_credentials, "People.Write")
+            ),
             decoder=async_empty_response,
             error_mapper=delete_api_people_v1_teams_by_id_error_mapper,
             request_options=request_options,
@@ -435,7 +448,9 @@ class AsyncTeamsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Async
             http_method="GET",
             url_template=self._server.default_saa_s_manager_applications_api("/api/people/v1/teams/{id}"),
             path_params=[param[str]("id", id_)],
-            auth_scheme=AsyncAnySchemes(self._auth.oauth2_authorization_code, self._auth.oauth2_client_credentials),
+            auth_scheme=AsyncAnySchemes(
+                self._auth.oauth2_authorization_code, for_scopes(self._auth.oauth2_client_credentials, "People.Read")
+            ),
             decoder=async_json_decoder[TeamListItem],
             error_mapper=get_api_people_v1_teams_by_id_error_mapper,
             request_options=request_options,
@@ -457,7 +472,9 @@ class AsyncTeamsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Async
         return await self._client.execute(
             http_method="GET",
             url_template=self._server.default_saa_s_manager_applications_api("/api/people/v1/teams/list"),
-            auth_scheme=AsyncAnySchemes(self._auth.oauth2_authorization_code, self._auth.oauth2_client_credentials),
+            auth_scheme=AsyncAnySchemes(
+                self._auth.oauth2_authorization_code, for_scopes(self._auth.oauth2_client_credentials, "People.Read")
+            ),
             decoder=async_json_decoder[list[TeamListItem]],
             error_mapper=get_api_people_v1_teams_list_error_mapper,
             request_options=request_options,
@@ -479,7 +496,9 @@ class AsyncTeamsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Async
         return await self._client.execute(
             http_method="GET",
             url_template=self._server.default_saa_s_manager_applications_api("/api/people/v1/teams/tree"),
-            auth_scheme=AsyncAnySchemes(self._auth.oauth2_authorization_code, self._auth.oauth2_client_credentials),
+            auth_scheme=AsyncAnySchemes(
+                self._auth.oauth2_authorization_code, for_scopes(self._auth.oauth2_client_credentials, "People.Read")
+            ),
             decoder=async_json_decoder[list[TeamTree]],
             error_mapper=get_api_people_v1_teams_tree_error_mapper,
             request_options=request_options,
@@ -509,7 +528,9 @@ class AsyncTeamsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Async
             url_template=self._server.default_saa_s_manager_applications_api("/api/people/v1/teams"),
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=json_body[TeamListItem | TeamListItemDict | None](body),
-            auth_scheme=AsyncAnySchemes(self._auth.oauth2_authorization_code, self._auth.oauth2_client_credentials),
+            auth_scheme=AsyncAnySchemes(
+                self._auth.oauth2_authorization_code, for_scopes(self._auth.oauth2_client_credentials, "People.Write")
+            ),
             decoder=async_json_decoder[TeamListItem],
             error_mapper=put_api_people_v1_teams_error_mapper,
             request_options=request_options,

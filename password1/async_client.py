@@ -1,6 +1,7 @@
 from __future__ import annotations
 
-from collections.abc import Sequence
+import os
+from collections.abc import Awaitable, Callable, Sequence
 from functools import cached_property
 from types import TracebackType
 
@@ -34,6 +35,8 @@ from .core import (
     AsyncAuthorizationCodeCredentials,
     AsyncAuthorizationCodeCredentialsOrDict,
     AsyncAuthorizationCodeTokenSource,
+    AsyncBasicAuthScheme,
+    AsyncBearerAuthScheme,
     AsyncClientCredentialsTokenSource,
     AsyncHttpClient,
     AsyncHttpx2Client,
@@ -46,17 +49,14 @@ from .core import (
     AsyncTokenSource,
     BasicAuthCredentials,
     BasicAuthCredentialsOrDict,
-    BasicAuthScheme,
-    BearerAuthScheme,
     ClientCredentials,
     ClientCredentialsOrDict,
     LoggingOptionsOrDict,
     RetryOptionsOrDict,
+    UnconfiguredAuthScheme,
     client_secret_basic,
-    no_auth,
     param,
 )
-from .server.environment import Environment
 from .server.server_config import ServerConfigOrDict
 
 
@@ -64,15 +64,14 @@ class AsyncPassword1Client(BasePassword1Client[AsyncRawClient]):
     def __init__(
         self,
         *,
-        environment: Environment = "production",
-        timeout: float = DEFAULT_TIMEOUT,
         server_config: ServerConfigOrDict | None = None,
+        timeout: float = DEFAULT_TIMEOUT,
         retry_options: int | RetryOptionsOrDict | None = None,
         logging_options: LoggingOptionsOrDict | None = None,
         hooks: Sequence[AsyncSdkHook] | AsyncSdkHooksDict | None = None,
         custom_async_http_client: AsyncHttpClient | None = None,
-        bearer_auth: str | None = None,
-        bearer_auth_1_password_connect_server_activity_api: str | None = None,
+        bearer_auth: str | Callable[[], Awaitable[str]] | None = None,
+        bearer_auth_1_password_connect_server_activity_api: str | Callable[[], Awaitable[str]] | None = None,
         oauth2_authorization_code: AsyncAuthorizationCodeCredentialsOrDict[Oauth2AuthorizationCodeScope] | None = None,
         oauth2_authorization_code_token_source: (
             AsyncRefreshableTokenSource[AsyncAuthorizationCodeCredentials[Oauth2AuthorizationCodeScope]] | None
@@ -81,14 +80,10 @@ class AsyncPassword1Client(BasePassword1Client[AsyncRawClient]):
         oauth2_client_credentials_token_source: (
             AsyncTokenSource[ClientCredentials[Oauth2ClientCredentialsScope]] | None
         ) = None,
-        client_basic_auth: BasicAuthCredentialsOrDict | None = None,
+        client_basic_auth: BasicAuthCredentialsOrDict | Callable[[], Awaitable[BasicAuthCredentials]] | None = None,
     ) -> None:
         super().__init__(
-            environment=environment,
-            timeout=timeout,
-            server_config=server_config,
-            retry_options=retry_options,
-            logging_options=logging_options,
+            server_config=server_config, timeout=timeout, retry_options=retry_options, logging_options=logging_options
         )
         self._raw_client = AsyncRawClient(
             http_client=(
@@ -106,17 +101,54 @@ class AsyncPassword1Client(BasePassword1Client[AsyncRawClient]):
                 param[str]("X-APIMatic-Runtime", PYTHON_RUNTIME),
             ],
         )
+        if bearer_auth is None:
+            bearer_auth = os.environ.get("PASSWORD1_BEARER_AUTH", "").strip() or None
+        if bearer_auth_1_password_connect_server_activity_api is None:
+            bearer_auth_1_password_connect_server_activity_api = os.environ.get(
+                "PASSWORD1_BEARER_AUTH_1_PASSWORD_CONNECT_SERVER_ACTIVITY_API", ""
+            ).strip() or None
+        if oauth2_client_credentials is None:
+            oauth2_client_credentials = ClientCredentials[Oauth2ClientCredentialsScope].from_environment(
+                client_id_env="PASSWORD1_OAUTH2_CLIENT_CREDENTIALS_CLIENT_ID",
+                client_secret_env="PASSWORD1_OAUTH2_CLIENT_CREDENTIALS_CLIENT_SECRET",
+                scopes_env="PASSWORD1_OAUTH2_CLIENT_CREDENTIALS_SCOPES",
+            )
+        if client_basic_auth is None:
+            client_basic_auth = BasicAuthCredentials.from_environment(
+                username_env="PASSWORD1_CLIENT_BASIC_AUTH_USERNAME", password_env="PASSWORD1_CLIENT_BASIC_AUTH_PASSWORD"
+            )
         self._auth = AsyncAuthSchemes(
-            bearer_auth=BearerAuthScheme(bearer_auth) if bearer_auth is not None else no_auth,
+            bearer_auth=(
+                AsyncBearerAuthScheme(bearer_auth) if bearer_auth is not None else UnconfiguredAuthScheme("bearer_auth")
+            ),
             bearer_auth_1_password_connect_server_activity_api=(
-                BearerAuthScheme(bearer_auth_1_password_connect_server_activity_api)
+                AsyncBearerAuthScheme(bearer_auth_1_password_connect_server_activity_api)
                 if bearer_auth_1_password_connect_server_activity_api is not None
-                else no_auth
+                else UnconfiguredAuthScheme("bearer_auth_1_password_connect_server_activity_api")
             ),
             oauth2_authorization_code=(
                 AsyncOAuth2RefreshableScheme(
                     credentials=AsyncAuthorizationCodeCredentials[Oauth2AuthorizationCodeScope].coerce(
-                        oauth2_authorization_code
+                        oauth2_authorization_code,
+                        default_scopes=[
+                            "Apps.Read",
+                            "Apps.Users.Read",
+                            "Apps.Write",
+                            "Assets.Read",
+                            "Assets.Write",
+                            "AuditLog.Read",
+                            "Contracts.Read",
+                            "Contracts.Write",
+                            "People.Read",
+                            "People.Write",
+                            "Users.Read",
+                            "Users.Write",
+                            "Workflows.Read",
+                            "Workflows.Runs.Read",
+                            "Workflows.Runs.Execute",
+                            "Workflows.Runs.ReadSecrets",
+                            "offline_access",
+                        ],
                     ),
                     source=(
                         oauth2_authorization_code_token_source
@@ -131,7 +163,7 @@ class AsyncPassword1Client(BasePassword1Client[AsyncRawClient]):
                     ),
                 )
                 if oauth2_authorization_code is not None
-                else no_auth
+                else UnconfiguredAuthScheme("oauth2_authorization_code")
             ),
             oauth2_client_credentials=(
                 AsyncOAuth2Scheme(
@@ -147,12 +179,12 @@ class AsyncPassword1Client(BasePassword1Client[AsyncRawClient]):
                     ),
                 )
                 if oauth2_client_credentials is not None
-                else no_auth
+                else UnconfiguredAuthScheme("oauth2_client_credentials")
             ),
             client_basic_auth=(
-                BasicAuthScheme(BasicAuthCredentials.coerce(client_basic_auth))
+                AsyncBasicAuthScheme(client_basic_auth)
                 if client_basic_auth is not None
-                else no_auth
+                else UnconfiguredAuthScheme("client_basic_auth")
             ),
         )
 

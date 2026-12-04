@@ -936,7 +936,7 @@ least one field must be supplied.
 
 ```python
 result = client.applications.with_raw_response.patch_api_apps_v1_by_id(
-    "some example string", AppPatch(instance_name="EMEA Sales", status=Status3.ACCEPTED)
+    "some example string", AppPatch(instance_name="EMEA Sales", status=StatusAppPatch.ACCEPTED)
 )
 match result:
     case Success(payload=payload):
@@ -949,7 +949,7 @@ match result:
 
 ```python
 result = await async_client.applications.with_raw_response.patch_api_apps_v1_by_id(
-    "some example string", AppPatch(instance_name="EMEA Sales", status=Status3.ACCEPTED)
+    "some example string", AppPatch(instance_name="EMEA Sales", status=StatusAppPatch.ACCEPTED)
 )
 match result:
     case Success(payload=payload):
@@ -1032,7 +1032,7 @@ vendor is created. Returns 409 if the application already exists.
 
 ```python
 result = client.applications.with_raw_response.post_api_apps_v1(
-    AppPost(global_app_name="Zoom", instance_name="Sales", status=Status2.MANAGED)
+    AppPost(global_app_name="Zoom", instance_name="Sales", status=StatusAppPost.MANAGED)
 )
 match result:
     case Success(payload=payload):
@@ -1045,7 +1045,7 @@ match result:
 
 ```python
 result = await async_client.applications.with_raw_response.post_api_apps_v1(
-    AppPost(global_app_name="Zoom", instance_name="Sales", status=Status2.MANAGED)
+    AppPost(global_app_name="Zoom", instance_name="Sales", status=StatusAppPost.MANAGED)
 )
 match result:
     case Success(payload=payload):
@@ -1465,7 +1465,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 
 | Status | `error` is |
 | --- | --- |
-| 400 | <code>[ConnectToken400Error1](password1/models/connect_token400_error1.py)</code> |
+| 400 | <code>[ConnectToken400ErrorPostConnectToken](password1/models/connect_token400_error_post_connect_token.py)</code> |
 | anything unmapped | <code>[RawError](password1/core/results.py)</code> |
 
 </dd>

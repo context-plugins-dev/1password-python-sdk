@@ -14,6 +14,7 @@ from ..core import (
     RFC3339DateTime,
     SecuredRawResponse,
     async_json_decoder,
+    for_scopes,
     json_body,
     json_decoder,
     param,
@@ -494,7 +495,9 @@ class PeopleWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
                 param[str | None]("after", after),
                 param[int | None]("limit", limit),
             ],
-            auth_scheme=AnySchemes(self._auth.oauth2_authorization_code, self._auth.oauth2_client_credentials),
+            auth_scheme=AnySchemes(
+                self._auth.oauth2_authorization_code, for_scopes(self._auth.oauth2_client_credentials, "People.Read")
+            ),
             decoder=json_decoder[PersonPage],
             error_mapper=get_api_people_v1_error_mapper,
             request_options=request_options,
@@ -519,7 +522,9 @@ class PeopleWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
             http_method="GET",
             url_template=self._server.default_saa_s_manager_applications_api("/api/people/v1/{id}"),
             path_params=[param[str]("id", id_)],
-            auth_scheme=AnySchemes(self._auth.oauth2_authorization_code, self._auth.oauth2_client_credentials),
+            auth_scheme=AnySchemes(
+                self._auth.oauth2_authorization_code, for_scopes(self._auth.oauth2_client_credentials, "People.Read")
+            ),
             decoder=json_decoder[Person],
             error_mapper=get_api_people_v1_by_id_error_mapper,
             request_options=request_options,
@@ -575,7 +580,9 @@ class PeopleWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
                 param[str | None]("after", after),
                 param[int | None]("limit", limit),
             ],
-            auth_scheme=AnySchemes(self._auth.oauth2_authorization_code, self._auth.oauth2_client_credentials),
+            auth_scheme=AnySchemes(
+                self._auth.oauth2_authorization_code, for_scopes(self._auth.oauth2_client_credentials, "People.Read")
+            ),
             decoder=json_decoder[PersonAppPage],
             error_mapper=get_api_people_v1_by_id_apps_error_mapper,
             request_options=request_options,
@@ -607,7 +614,9 @@ class PeopleWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
             path_params=[param[str]("id", id_)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=json_body[PersonPatch | PersonPatchDict | None](body),
-            auth_scheme=AnySchemes(self._auth.oauth2_authorization_code, self._auth.oauth2_client_credentials),
+            auth_scheme=AnySchemes(
+                self._auth.oauth2_authorization_code, for_scopes(self._auth.oauth2_client_credentials, "People.Write")
+            ),
             decoder=json_decoder[Person],
             error_mapper=patch_api_people_v1_by_id_error_mapper,
             request_options=request_options,
@@ -641,7 +650,9 @@ class PeopleWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
             path_params=[param[str]("id", id_)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=json_body[PersonPut | PersonPutDict | None](body),
-            auth_scheme=AnySchemes(self._auth.oauth2_authorization_code, self._auth.oauth2_client_credentials),
+            auth_scheme=AnySchemes(
+                self._auth.oauth2_authorization_code, for_scopes(self._auth.oauth2_client_credentials, "People.Write")
+            ),
             decoder=json_decoder[Person],
             error_mapper=put_api_people_v1_by_id_error_mapper,
             request_options=request_options,
@@ -704,7 +715,9 @@ class AsyncPeopleWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asyn
                 param[str | None]("after", after),
                 param[int | None]("limit", limit),
             ],
-            auth_scheme=AsyncAnySchemes(self._auth.oauth2_authorization_code, self._auth.oauth2_client_credentials),
+            auth_scheme=AsyncAnySchemes(
+                self._auth.oauth2_authorization_code, for_scopes(self._auth.oauth2_client_credentials, "People.Read")
+            ),
             decoder=async_json_decoder[PersonPage],
             error_mapper=get_api_people_v1_error_mapper,
             request_options=request_options,
@@ -729,7 +742,9 @@ class AsyncPeopleWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asyn
             http_method="GET",
             url_template=self._server.default_saa_s_manager_applications_api("/api/people/v1/{id}"),
             path_params=[param[str]("id", id_)],
-            auth_scheme=AsyncAnySchemes(self._auth.oauth2_authorization_code, self._auth.oauth2_client_credentials),
+            auth_scheme=AsyncAnySchemes(
+                self._auth.oauth2_authorization_code, for_scopes(self._auth.oauth2_client_credentials, "People.Read")
+            ),
             decoder=async_json_decoder[Person],
             error_mapper=get_api_people_v1_by_id_error_mapper,
             request_options=request_options,
@@ -785,7 +800,9 @@ class AsyncPeopleWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asyn
                 param[str | None]("after", after),
                 param[int | None]("limit", limit),
             ],
-            auth_scheme=AsyncAnySchemes(self._auth.oauth2_authorization_code, self._auth.oauth2_client_credentials),
+            auth_scheme=AsyncAnySchemes(
+                self._auth.oauth2_authorization_code, for_scopes(self._auth.oauth2_client_credentials, "People.Read")
+            ),
             decoder=async_json_decoder[PersonAppPage],
             error_mapper=get_api_people_v1_by_id_apps_error_mapper,
             request_options=request_options,
@@ -817,7 +834,9 @@ class AsyncPeopleWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asyn
             path_params=[param[str]("id", id_)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=json_body[PersonPatch | PersonPatchDict | None](body),
-            auth_scheme=AsyncAnySchemes(self._auth.oauth2_authorization_code, self._auth.oauth2_client_credentials),
+            auth_scheme=AsyncAnySchemes(
+                self._auth.oauth2_authorization_code, for_scopes(self._auth.oauth2_client_credentials, "People.Write")
+            ),
             decoder=async_json_decoder[Person],
             error_mapper=patch_api_people_v1_by_id_error_mapper,
             request_options=request_options,
@@ -851,7 +870,9 @@ class AsyncPeopleWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asyn
             path_params=[param[str]("id", id_)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=json_body[PersonPut | PersonPutDict | None](body),
-            auth_scheme=AsyncAnySchemes(self._auth.oauth2_authorization_code, self._auth.oauth2_client_credentials),
+            auth_scheme=AsyncAnySchemes(
+                self._auth.oauth2_authorization_code, for_scopes(self._auth.oauth2_client_credentials, "People.Write")
+            ),
             decoder=async_json_decoder[Person],
             error_mapper=put_api_people_v1_by_id_error_mapper,
             request_options=request_options,

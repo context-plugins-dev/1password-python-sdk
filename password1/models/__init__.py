@@ -14,7 +14,10 @@ from .audit_event import AuditEvent, AuditEventDict
 from .audit_event_response import AuditEventResponse, AuditEventResponseDict
 from .compact_vendor import CompactVendor, CompactVendorDict
 from .connect_token400_error import ConnectToken400Error, ConnectToken400ErrorDict
-from .connect_token400_error1 import ConnectToken400Error1, ConnectToken400Error1Dict
+from .connect_token400_error_post_connect_token import (
+    ConnectToken400ErrorPostConnectToken,
+    ConnectToken400ErrorPostConnectTokenDict,
+)
 from .contract import Contract, ContractDict
 from .contract_document import ContractDocument, ContractDocumentDict
 from .contract_line_item import ContractLineItem, ContractLineItemDict
@@ -177,9 +180,9 @@ __all__ = [
     "CompactVendor",
     "CompactVendorDict",
     "ConnectToken400Error",
-    "ConnectToken400Error1",
-    "ConnectToken400Error1Dict",
     "ConnectToken400ErrorDict",
+    "ConnectToken400ErrorPostConnectToken",
+    "ConnectToken400ErrorPostConnectTokenDict",
     "Contract",
     "ContractDict",
     "ContractDocument",

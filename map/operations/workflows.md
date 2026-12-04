@@ -9,7 +9,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 ### client.workflows.get_api_workflows_v1
 
 - **Route**: `GET /api/workflows/v1`
-- **Auth**: `oauth2_authorization_code` OR `oauth2_client_credentials`
+- **Auth**: `oauth2_authorization_code` OR `oauth2_client_credentials` (scopes: `Workflows.Read`)
 - **Server**: `default_saa_s_manager_applications_api`
 - **Signature**: `def get_api_workflows_v1(*, filter_: str | None = None, q: str | None = None, since: RFC3339DateTime | None = None, until: RFC3339DateTime | None = None, after: str | None = None, limit: int | None = 100, request_options: RequestOptionsOrDict | None = None)`
 - **Params**: `filter_` — query `filter` · `q` — query · `since` — query · `until` — query · `after` — query · `limit` — query
@@ -27,7 +27,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 ### client.workflows.get_api_workflows_v1_by_workflow_id
 
 - **Route**: `GET /api/workflows/v1/{workflowId}`
-- **Auth**: `oauth2_authorization_code` OR `oauth2_client_credentials`
+- **Auth**: `oauth2_authorization_code` OR `oauth2_client_credentials` (scopes: `Workflows.Read`)
 - **Server**: `default_saa_s_manager_applications_api`
 - **Signature**: `def get_api_workflows_v1_by_workflow_id(workflow_id: str, *, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `workflow_id`
@@ -46,7 +46,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 ### client.workflows.get_api_workflows_v1_by_workflow_id_runs
 
 - **Route**: `GET /api/workflows/v1/{workflowId}/runs`
-- **Auth**: `oauth2_authorization_code` OR `oauth2_client_credentials`
+- **Auth**: `oauth2_authorization_code` OR `oauth2_client_credentials` (scopes: `Workflows.Runs.Read`)
 - **Server**: `default_saa_s_manager_applications_api`
 - **Signature**: `def get_api_workflows_v1_by_workflow_id_runs(workflow_id: str, *, filter_: str | None = None, q: str | None = None, since: RFC3339DateTime | None = None, until: RFC3339DateTime | None = None, after: str | None = None, limit: int | None = 100, variables: str | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `workflow_id`
@@ -65,7 +65,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 ### client.workflows.get_api_workflows_v1_by_workflow_id_runs_by_run_id
 
 - **Route**: `GET /api/workflows/v1/{workflowId}/runs/{runId}`
-- **Auth**: `oauth2_authorization_code` OR `oauth2_client_credentials`
+- **Auth**: `oauth2_authorization_code` OR `oauth2_client_credentials` (scopes: `Workflows.Runs.Read`)
 - **Server**: `default_saa_s_manager_applications_api`
 - **Signature**: `def get_api_workflows_v1_by_workflow_id_runs_by_run_id(workflow_id: str, run_id: str, *, variables: str | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `workflow_id`, `run_id`
@@ -84,7 +84,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 ### client.workflows.post_api_workflows_v1_by_workflow_id_runs_by_run_id_fired_signals_by_activity_id_by_signal_name
 
 - **Route**: `POST /api/workflows/v1/{workflowId}/runs/{runId}/firedSignals/{activityId}/{signalName}`
-- **Auth**: `oauth2_authorization_code` OR `oauth2_client_credentials`
+- **Auth**: `oauth2_authorization_code` OR `oauth2_client_credentials` (scopes: `Workflows.Runs.Execute`)
 - **Server**: `default_saa_s_manager_applications_api`
 - **Signature**: `def post_api_workflows_v1_by_workflow_id_runs_by_run_id_fired_signals_by_activity_id_by_signal_name(workflow_id: str, run_id: str, activity_id: str, signal_name: str, *, iteration_id: str | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `workflow_id`, `run_id`, `activity_id`, `signal_name`

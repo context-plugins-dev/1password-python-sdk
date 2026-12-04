@@ -14,6 +14,7 @@ from ..core import (
     RFC3339DateTime,
     SecuredRawResponse,
     async_json_decoder,
+    for_scopes,
     json_body,
     json_decoder,
     param,
@@ -595,7 +596,9 @@ class ApplicationsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSche
                 param[str | None]("after", after),
                 param[int | None]("limit", limit),
             ],
-            auth_scheme=AnySchemes(self._auth.oauth2_authorization_code, self._auth.oauth2_client_credentials),
+            auth_scheme=AnySchemes(
+                self._auth.oauth2_authorization_code, for_scopes(self._auth.oauth2_client_credentials, "Apps.Read")
+            ),
             decoder=json_decoder[CustomerAppPage],
             error_mapper=get_api_apps_v1_error_mapper,
             request_options=request_options,
@@ -619,7 +622,9 @@ class ApplicationsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSche
             http_method="GET",
             url_template=self._server.default_saa_s_manager_applications_api("/api/apps/v1/{appId}"),
             path_params=[param[str]("appId", app_id)],
-            auth_scheme=AnySchemes(self._auth.oauth2_authorization_code, self._auth.oauth2_client_credentials),
+            auth_scheme=AnySchemes(
+                self._auth.oauth2_authorization_code, for_scopes(self._auth.oauth2_client_credentials, "Apps.Read")
+            ),
             decoder=json_decoder[App],
             error_mapper=get_api_apps_v1_by_app_id_error_mapper,
             request_options=request_options,
@@ -675,7 +680,10 @@ class ApplicationsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSche
                 param[str | None]("after", after),
                 param[int | None]("limit", limit),
             ],
-            auth_scheme=AnySchemes(self._auth.oauth2_authorization_code, self._auth.oauth2_client_credentials),
+            auth_scheme=AnySchemes(
+                self._auth.oauth2_authorization_code,
+                for_scopes(self._auth.oauth2_client_credentials, "Apps.Users.Read"),
+            ),
             decoder=json_decoder[CustomerAppUserPage],
             error_mapper=get_api_apps_v1_by_app_id_users_error_mapper,
             request_options=request_options,
@@ -697,7 +705,9 @@ class ApplicationsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSche
         return self._client.execute(
             http_method="GET",
             url_template=self._server.default_saa_s_manager_applications_api("/api/apps/v1/categories"),
-            auth_scheme=AnySchemes(self._auth.oauth2_authorization_code, self._auth.oauth2_client_credentials),
+            auth_scheme=AnySchemes(
+                self._auth.oauth2_authorization_code, for_scopes(self._auth.oauth2_client_credentials, "Apps.Read")
+            ),
             decoder=json_decoder[HierarchicalTag],
             error_mapper=get_api_apps_v1_categories_error_mapper,
             request_options=request_options,
@@ -744,7 +754,9 @@ class ApplicationsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSche
                 param[str | None]("after", after),
                 param[int | None]("limit", limit),
             ],
-            auth_scheme=AnySchemes(self._auth.oauth2_authorization_code, self._auth.oauth2_client_credentials),
+            auth_scheme=AnySchemes(
+                self._auth.oauth2_authorization_code, for_scopes(self._auth.oauth2_client_credentials, "Apps.Read")
+            ),
             decoder=json_decoder[CustomerAppFieldPage],
             error_mapper=get_api_apps_v1_customfields_error_mapper,
             request_options=request_options,
@@ -772,7 +784,9 @@ class ApplicationsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSche
             path_params=[param[str]("id", id_)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=json_body[AppPatch | AppPatchDict](body),
-            auth_scheme=AnySchemes(self._auth.oauth2_authorization_code, self._auth.oauth2_client_credentials),
+            auth_scheme=AnySchemes(
+                self._auth.oauth2_authorization_code, for_scopes(self._auth.oauth2_client_credentials, "Apps.Write")
+            ),
             decoder=json_decoder[App],
             error_mapper=patch_api_apps_v1_by_id_error_mapper,
             request_options=request_options,
@@ -799,7 +813,9 @@ class ApplicationsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSche
             url_template=self._server.default_saa_s_manager_applications_api("/api/apps/v1"),
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=json_body[AppPost | AppPostDict](body),
-            auth_scheme=AnySchemes(self._auth.oauth2_authorization_code, self._auth.oauth2_client_credentials),
+            auth_scheme=AnySchemes(
+                self._auth.oauth2_authorization_code, for_scopes(self._auth.oauth2_client_credentials, "Apps.Write")
+            ),
             decoder=json_decoder[App],
             error_mapper=post_api_apps_v1_error_mapper,
             request_options=request_options,
@@ -861,7 +877,9 @@ class AsyncApplicationsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server
                 param[str | None]("after", after),
                 param[int | None]("limit", limit),
             ],
-            auth_scheme=AsyncAnySchemes(self._auth.oauth2_authorization_code, self._auth.oauth2_client_credentials),
+            auth_scheme=AsyncAnySchemes(
+                self._auth.oauth2_authorization_code, for_scopes(self._auth.oauth2_client_credentials, "Apps.Read")
+            ),
             decoder=async_json_decoder[CustomerAppPage],
             error_mapper=get_api_apps_v1_error_mapper,
             request_options=request_options,
@@ -885,7 +903,9 @@ class AsyncApplicationsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server
             http_method="GET",
             url_template=self._server.default_saa_s_manager_applications_api("/api/apps/v1/{appId}"),
             path_params=[param[str]("appId", app_id)],
-            auth_scheme=AsyncAnySchemes(self._auth.oauth2_authorization_code, self._auth.oauth2_client_credentials),
+            auth_scheme=AsyncAnySchemes(
+                self._auth.oauth2_authorization_code, for_scopes(self._auth.oauth2_client_credentials, "Apps.Read")
+            ),
             decoder=async_json_decoder[App],
             error_mapper=get_api_apps_v1_by_app_id_error_mapper,
             request_options=request_options,
@@ -941,7 +961,10 @@ class AsyncApplicationsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server
                 param[str | None]("after", after),
                 param[int | None]("limit", limit),
             ],
-            auth_scheme=AsyncAnySchemes(self._auth.oauth2_authorization_code, self._auth.oauth2_client_credentials),
+            auth_scheme=AsyncAnySchemes(
+                self._auth.oauth2_authorization_code,
+                for_scopes(self._auth.oauth2_client_credentials, "Apps.Users.Read"),
+            ),
             decoder=async_json_decoder[CustomerAppUserPage],
             error_mapper=get_api_apps_v1_by_app_id_users_error_mapper,
             request_options=request_options,
@@ -963,7 +986,9 @@ class AsyncApplicationsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server
         return await self._client.execute(
             http_method="GET",
             url_template=self._server.default_saa_s_manager_applications_api("/api/apps/v1/categories"),
-            auth_scheme=AsyncAnySchemes(self._auth.oauth2_authorization_code, self._auth.oauth2_client_credentials),
+            auth_scheme=AsyncAnySchemes(
+                self._auth.oauth2_authorization_code, for_scopes(self._auth.oauth2_client_credentials, "Apps.Read")
+            ),
             decoder=async_json_decoder[HierarchicalTag],
             error_mapper=get_api_apps_v1_categories_error_mapper,
             request_options=request_options,
@@ -1010,7 +1035,9 @@ class AsyncApplicationsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server
                 param[str | None]("after", after),
                 param[int | None]("limit", limit),
             ],
-            auth_scheme=AsyncAnySchemes(self._auth.oauth2_authorization_code, self._auth.oauth2_client_credentials),
+            auth_scheme=AsyncAnySchemes(
+                self._auth.oauth2_authorization_code, for_scopes(self._auth.oauth2_client_credentials, "Apps.Read")
+            ),
             decoder=async_json_decoder[CustomerAppFieldPage],
             error_mapper=get_api_apps_v1_customfields_error_mapper,
             request_options=request_options,
@@ -1038,7 +1065,9 @@ class AsyncApplicationsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server
             path_params=[param[str]("id", id_)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=json_body[AppPatch | AppPatchDict](body),
-            auth_scheme=AsyncAnySchemes(self._auth.oauth2_authorization_code, self._auth.oauth2_client_credentials),
+            auth_scheme=AsyncAnySchemes(
+                self._auth.oauth2_authorization_code, for_scopes(self._auth.oauth2_client_credentials, "Apps.Write")
+            ),
             decoder=async_json_decoder[App],
             error_mapper=patch_api_apps_v1_by_id_error_mapper,
             request_options=request_options,
@@ -1065,7 +1094,9 @@ class AsyncApplicationsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server
             url_template=self._server.default_saa_s_manager_applications_api("/api/apps/v1"),
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=json_body[AppPost | AppPostDict](body),
-            auth_scheme=AsyncAnySchemes(self._auth.oauth2_authorization_code, self._auth.oauth2_client_credentials),
+            auth_scheme=AsyncAnySchemes(
+                self._auth.oauth2_authorization_code, for_scopes(self._auth.oauth2_client_credentials, "Apps.Write")
+            ),
             decoder=async_json_decoder[App],
             error_mapper=post_api_apps_v1_error_mapper,
             request_options=request_options,

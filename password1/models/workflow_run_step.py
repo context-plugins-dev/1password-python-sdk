@@ -4,7 +4,7 @@ from pydantic import ConfigDict, Field
 from typing_extensions import NotRequired, TypedDict
 
 from ..core import UNSET, Optional, SdkBaseModel
-from .enums.status1_saa_s_manager_workflows_api import Status1SaaSManagerWorkflowsApiOrStr
+from .enums.status_workflow_run_step import StatusWorkflowRunStepOrStr
 from .step_completed_result import StepCompletedResult, StepCompletedResultDict
 from .step_failed_result import StepFailedResult, StepFailedResultDict
 from .step_waiting_result import StepWaitingResult, StepWaitingResultDict
@@ -22,7 +22,7 @@ class WorkflowRunStep(SdkBaseModel):
     name: Optional[str] = UNSET
     """The step's name."""
 
-    status: Optional[Status1SaaSManagerWorkflowsApiOrStr] = UNSET
+    status: Optional[StatusWorkflowRunStepOrStr] = UNSET
     """The step's status."""
 
     completed: Optional[StepCompletedResult] = UNSET
@@ -39,7 +39,7 @@ class WorkflowRunStepDict(TypedDict):
     id: NotRequired[str]
     type_: NotRequired[str]
     name: NotRequired[str]
-    status: NotRequired[Status1SaaSManagerWorkflowsApiOrStr]
+    status: NotRequired[StatusWorkflowRunStepOrStr]
     completed: NotRequired[StepCompletedResultDict]
     waiting: NotRequired[StepWaitingResultDict]
     failed: NotRequired[StepFailedResultDict]

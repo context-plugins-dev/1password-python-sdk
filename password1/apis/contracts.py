@@ -16,6 +16,7 @@ from ..core import (
     async_empty_response,
     async_json_decoder,
     empty_response,
+    for_scopes,
     json_body,
     json_decoder,
     param,
@@ -302,7 +303,10 @@ class ContractsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes
             url_template=self._server.default_saa_s_manager_applications_api("/api/contracts/v1/{id}"),
             path_params=[param[str]("id", id_)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
-            auth_scheme=AnySchemes(self._auth.oauth2_authorization_code, self._auth.oauth2_client_credentials),
+            auth_scheme=AnySchemes(
+                self._auth.oauth2_authorization_code,
+                for_scopes(self._auth.oauth2_client_credentials, "Contracts.Write"),
+            ),
             decoder=empty_response,
             error_mapper=delete_api_contracts_v1_by_id_error_mapper,
             request_options=request_options,
@@ -362,7 +366,9 @@ class ContractsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes
                 param[str | None]("after", after),
                 param[int | None]("limit", limit),
             ],
-            auth_scheme=AnySchemes(self._auth.oauth2_authorization_code, self._auth.oauth2_client_credentials),
+            auth_scheme=AnySchemes(
+                self._auth.oauth2_authorization_code, for_scopes(self._auth.oauth2_client_credentials, "Contracts.Read")
+            ),
             decoder=json_decoder[ContractPage],
             error_mapper=get_api_contracts_v1_error_mapper,
             request_options=request_options,
@@ -386,7 +392,9 @@ class ContractsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes
             http_method="GET",
             url_template=self._server.default_saa_s_manager_applications_api("/api/contracts/v1/{id}"),
             path_params=[param[str]("id", id_)],
-            auth_scheme=AnySchemes(self._auth.oauth2_authorization_code, self._auth.oauth2_client_credentials),
+            auth_scheme=AnySchemes(
+                self._auth.oauth2_authorization_code, for_scopes(self._auth.oauth2_client_credentials, "Contracts.Read")
+            ),
             decoder=json_decoder[Contract],
             error_mapper=get_api_contracts_v1_by_id_error_mapper,
             request_options=request_options,
@@ -412,7 +420,10 @@ class ContractsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes
             url_template=self._server.default_saa_s_manager_applications_api("/api/contracts/v1"),
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=json_body[Contract | ContractDict](body),
-            auth_scheme=AnySchemes(self._auth.oauth2_authorization_code, self._auth.oauth2_client_credentials),
+            auth_scheme=AnySchemes(
+                self._auth.oauth2_authorization_code,
+                for_scopes(self._auth.oauth2_client_credentials, "Contracts.Write"),
+            ),
             decoder=json_decoder[Contract],
             error_mapper=put_api_contracts_v1_error_mapper,
             request_options=request_options,
@@ -439,7 +450,10 @@ class AsyncContractsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, A
             url_template=self._server.default_saa_s_manager_applications_api("/api/contracts/v1/{id}"),
             path_params=[param[str]("id", id_)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
-            auth_scheme=AsyncAnySchemes(self._auth.oauth2_authorization_code, self._auth.oauth2_client_credentials),
+            auth_scheme=AsyncAnySchemes(
+                self._auth.oauth2_authorization_code,
+                for_scopes(self._auth.oauth2_client_credentials, "Contracts.Write"),
+            ),
             decoder=async_empty_response,
             error_mapper=delete_api_contracts_v1_by_id_error_mapper,
             request_options=request_options,
@@ -499,7 +513,9 @@ class AsyncContractsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, A
                 param[str | None]("after", after),
                 param[int | None]("limit", limit),
             ],
-            auth_scheme=AsyncAnySchemes(self._auth.oauth2_authorization_code, self._auth.oauth2_client_credentials),
+            auth_scheme=AsyncAnySchemes(
+                self._auth.oauth2_authorization_code, for_scopes(self._auth.oauth2_client_credentials, "Contracts.Read")
+            ),
             decoder=async_json_decoder[ContractPage],
             error_mapper=get_api_contracts_v1_error_mapper,
             request_options=request_options,
@@ -523,7 +539,9 @@ class AsyncContractsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, A
             http_method="GET",
             url_template=self._server.default_saa_s_manager_applications_api("/api/contracts/v1/{id}"),
             path_params=[param[str]("id", id_)],
-            auth_scheme=AsyncAnySchemes(self._auth.oauth2_authorization_code, self._auth.oauth2_client_credentials),
+            auth_scheme=AsyncAnySchemes(
+                self._auth.oauth2_authorization_code, for_scopes(self._auth.oauth2_client_credentials, "Contracts.Read")
+            ),
             decoder=async_json_decoder[Contract],
             error_mapper=get_api_contracts_v1_by_id_error_mapper,
             request_options=request_options,
@@ -549,7 +567,10 @@ class AsyncContractsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, A
             url_template=self._server.default_saa_s_manager_applications_api("/api/contracts/v1"),
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=json_body[Contract | ContractDict](body),
-            auth_scheme=AsyncAnySchemes(self._auth.oauth2_authorization_code, self._auth.oauth2_client_credentials),
+            auth_scheme=AsyncAnySchemes(
+                self._auth.oauth2_authorization_code,
+                for_scopes(self._auth.oauth2_client_credentials, "Contracts.Write"),
+            ),
             decoder=async_json_decoder[Contract],
             error_mapper=put_api_contracts_v1_error_mapper,
             request_options=request_options,

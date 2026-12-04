@@ -16,6 +16,7 @@ from ..core import (
     async_empty_response,
     async_json_decoder,
     empty_response,
+    for_scopes,
     json_decoder,
     param,
     unwrap,
@@ -600,7 +601,9 @@ class WorkflowsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes
                 param[str | None]("after", after),
                 param[int | None]("limit", limit),
             ],
-            auth_scheme=AnySchemes(self._auth.oauth2_authorization_code, self._auth.oauth2_client_credentials),
+            auth_scheme=AnySchemes(
+                self._auth.oauth2_authorization_code, for_scopes(self._auth.oauth2_client_credentials, "Workflows.Read")
+            ),
             decoder=json_decoder[WorkflowPage],
             error_mapper=get_api_workflows_v1_error_mapper,
             request_options=request_options,
@@ -625,7 +628,9 @@ class WorkflowsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes
             http_method="GET",
             url_template=self._server.default_saa_s_manager_applications_api("/api/workflows/v1/{workflowId}"),
             path_params=[param[str]("workflowId", workflow_id)],
-            auth_scheme=AnySchemes(self._auth.oauth2_authorization_code, self._auth.oauth2_client_credentials),
+            auth_scheme=AnySchemes(
+                self._auth.oauth2_authorization_code, for_scopes(self._auth.oauth2_client_credentials, "Workflows.Read")
+            ),
             decoder=json_decoder[WorkflowPage],
             error_mapper=get_api_workflows_v1_by_workflow_id_error_mapper,
             request_options=request_options,
@@ -707,7 +712,10 @@ class WorkflowsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes
                 param[int | None]("limit", limit),
                 param[str | None]("variables", variables),
             ],
-            auth_scheme=AnySchemes(self._auth.oauth2_authorization_code, self._auth.oauth2_client_credentials),
+            auth_scheme=AnySchemes(
+                self._auth.oauth2_authorization_code,
+                for_scopes(self._auth.oauth2_client_credentials, "Workflows.Runs.Read"),
+            ),
             decoder=json_decoder[WorkflowRunPage],
             error_mapper=get_api_workflows_v1_by_workflow_id_runs_error_mapper,
             request_options=request_options,
@@ -745,7 +753,10 @@ class WorkflowsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes
             ),
             path_params=[param[str]("workflowId", workflow_id), param[str]("runId", run_id)],
             query_params=[param[str | None]("variables", variables)],
-            auth_scheme=AnySchemes(self._auth.oauth2_authorization_code, self._auth.oauth2_client_credentials),
+            auth_scheme=AnySchemes(
+                self._auth.oauth2_authorization_code,
+                for_scopes(self._auth.oauth2_client_credentials, "Workflows.Runs.Read"),
+            ),
             decoder=json_decoder[WorkflowRunPage],
             error_mapper=get_api_workflows_v1_by_workflow_id_runs_by_run_id_error_mapper,
             request_options=request_options,
@@ -796,7 +807,10 @@ class WorkflowsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes
             ],
             query_params=[param[str | None]("iterationId", iteration_id)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
-            auth_scheme=AnySchemes(self._auth.oauth2_authorization_code, self._auth.oauth2_client_credentials),
+            auth_scheme=AnySchemes(
+                self._auth.oauth2_authorization_code,
+                for_scopes(self._auth.oauth2_client_credentials, "Workflows.Runs.Execute"),
+            ),
             decoder=empty_response,
             error_mapper=post_api_workflows_v1_by_workflow_id_runs_by_run_id_fired_signals_by_activity_id_by_signal_name_error_mapper,
             request_options=request_options,
@@ -857,7 +871,9 @@ class AsyncWorkflowsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, A
                 param[str | None]("after", after),
                 param[int | None]("limit", limit),
             ],
-            auth_scheme=AsyncAnySchemes(self._auth.oauth2_authorization_code, self._auth.oauth2_client_credentials),
+            auth_scheme=AsyncAnySchemes(
+                self._auth.oauth2_authorization_code, for_scopes(self._auth.oauth2_client_credentials, "Workflows.Read")
+            ),
             decoder=async_json_decoder[WorkflowPage],
             error_mapper=get_api_workflows_v1_error_mapper,
             request_options=request_options,
@@ -882,7 +898,9 @@ class AsyncWorkflowsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, A
             http_method="GET",
             url_template=self._server.default_saa_s_manager_applications_api("/api/workflows/v1/{workflowId}"),
             path_params=[param[str]("workflowId", workflow_id)],
-            auth_scheme=AsyncAnySchemes(self._auth.oauth2_authorization_code, self._auth.oauth2_client_credentials),
+            auth_scheme=AsyncAnySchemes(
+                self._auth.oauth2_authorization_code, for_scopes(self._auth.oauth2_client_credentials, "Workflows.Read")
+            ),
             decoder=async_json_decoder[WorkflowPage],
             error_mapper=get_api_workflows_v1_by_workflow_id_error_mapper,
             request_options=request_options,
@@ -964,7 +982,10 @@ class AsyncWorkflowsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, A
                 param[int | None]("limit", limit),
                 param[str | None]("variables", variables),
             ],
-            auth_scheme=AsyncAnySchemes(self._auth.oauth2_authorization_code, self._auth.oauth2_client_credentials),
+            auth_scheme=AsyncAnySchemes(
+                self._auth.oauth2_authorization_code,
+                for_scopes(self._auth.oauth2_client_credentials, "Workflows.Runs.Read"),
+            ),
             decoder=async_json_decoder[WorkflowRunPage],
             error_mapper=get_api_workflows_v1_by_workflow_id_runs_error_mapper,
             request_options=request_options,
@@ -1002,7 +1023,10 @@ class AsyncWorkflowsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, A
             ),
             path_params=[param[str]("workflowId", workflow_id), param[str]("runId", run_id)],
             query_params=[param[str | None]("variables", variables)],
-            auth_scheme=AsyncAnySchemes(self._auth.oauth2_authorization_code, self._auth.oauth2_client_credentials),
+            auth_scheme=AsyncAnySchemes(
+                self._auth.oauth2_authorization_code,
+                for_scopes(self._auth.oauth2_client_credentials, "Workflows.Runs.Read"),
+            ),
             decoder=async_json_decoder[WorkflowRunPage],
             error_mapper=get_api_workflows_v1_by_workflow_id_runs_by_run_id_error_mapper,
             request_options=request_options,
@@ -1053,7 +1077,10 @@ class AsyncWorkflowsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, A
             ],
             query_params=[param[str | None]("iterationId", iteration_id)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
-            auth_scheme=AsyncAnySchemes(self._auth.oauth2_authorization_code, self._auth.oauth2_client_credentials),
+            auth_scheme=AsyncAnySchemes(
+                self._auth.oauth2_authorization_code,
+                for_scopes(self._auth.oauth2_client_credentials, "Workflows.Runs.Execute"),
+            ),
             decoder=async_empty_response,
             error_mapper=post_api_workflows_v1_by_workflow_id_runs_by_run_id_fired_signals_by_activity_id_by_signal_name_error_mapper,
             request_options=request_options,

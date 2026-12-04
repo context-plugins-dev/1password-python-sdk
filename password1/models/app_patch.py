@@ -7,7 +7,7 @@ from typing_extensions import NotRequired, TypedDict
 
 from ..core import UNSET, Optional, OptionalNullable, RFC3339DateTime, SdkBaseModel
 from .compact_vendor import CompactVendor, CompactVendorDict
-from .enums.status3 import Status3OrStr
+from .enums.status_app_patch import StatusAppPatchOrStr
 from .license import License, LicenseDict
 from .role import Role, RoleDict
 from .user_info import UserInfo, UserInfoDict
@@ -27,7 +27,7 @@ class AppPatch(SdkBaseModel):
     instance_name: OptionalNullable[str] = Field(default=UNSET, alias="instanceName")
     """The instance name, used to distinguish multiple instances of the same application"""
 
-    status: OptionalNullable[Status3OrStr] = UNSET
+    status: OptionalNullable[StatusAppPatchOrStr] = UNSET
     """The application's status, e.g. New, InReview, Managed, Accepted, Ignored, PlanToClose, Closed"""
 
     roles: OptionalNullable[list[Role]] = UNSET
@@ -62,7 +62,7 @@ class AppPatchDict(TypedDict):
     id: NotRequired[str | None]
     name: NotRequired[str | None]
     instance_name: NotRequired[str | None]
-    status: NotRequired[Status3OrStr | None]
+    status: NotRequired[StatusAppPatchOrStr | None]
     roles: NotRequired[list[RoleDict] | None]
     risk_level: NotRequired[str | None]
     vendor: NotRequired[CompactVendorDict]

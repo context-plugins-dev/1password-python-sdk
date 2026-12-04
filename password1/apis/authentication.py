@@ -100,7 +100,7 @@ class Authentication:
 
         Raises:
             ApiError: The request was invalid (e.g. ``invalid_client``, ``invalid_scope``, ``invalid_grant``). ``error``
-                is ``ConnectToken400Error1 | RawError``."""
+                is ``ConnectToken400ErrorPostConnectToken | RawError``."""
         return unwrap(
             self._with_raw_response.post_connect_token(
                 grant_type,
@@ -191,7 +191,7 @@ class AsyncAuthentication:
 
         Raises:
             ApiError: The request was invalid (e.g. ``invalid_client``, ``invalid_scope``, ``invalid_grant``). ``error``
-                is ``ConnectToken400Error1 | RawError``."""
+                is ``ConnectToken400ErrorPostConnectToken | RawError``."""
         return unwrap(
             await self._with_raw_response.post_connect_token(
                 grant_type,

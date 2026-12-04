@@ -9,7 +9,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 ### client.scim.delete_api_scim_v2_users_by_user_id
 
 - **Route**: `DELETE /api/scim/v2/Users/{userId}`
-- **Auth**: `oauth2_authorization_code` OR `oauth2_client_credentials`
+- **Auth**: `oauth2_authorization_code` OR `oauth2_client_credentials` (scopes: `Users.Write`)
 - **Server**: `default_saa_s_manager_applications_api`
 - **Signature**: `def delete_api_scim_v2_users_by_user_id(user_id: UUID, *, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `user_id`
@@ -89,7 +89,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 ### client.scim.patch_api_scim_v2_users_by_user_id
 
 - **Route**: `PATCH /api/scim/v2/Users/{userId}`
-- **Auth**: `oauth2_authorization_code` OR `oauth2_client_credentials`
+- **Auth**: `oauth2_authorization_code` OR `oauth2_client_credentials` (scopes: `Users.Write`)
 - **Server**: `default_saa_s_manager_applications_api`
 - **Signature**: `def patch_api_scim_v2_users_by_user_id(user_id: UUID, body: ScimPatch | ScimPatchDict, *, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `user_id`, `body`
@@ -110,7 +110,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 ### client.scim.post_api_scim_v2_users
 
 - **Route**: `POST /api/scim/v2/Users`
-- **Auth**: `oauth2_authorization_code` OR `oauth2_client_credentials`
+- **Auth**: `oauth2_authorization_code` OR `oauth2_client_credentials` (scopes: `Users.Write`)
 - **Server**: `default_saa_s_manager_applications_api`
 - **Signature**: `def post_api_scim_v2_users(body: ScimUser | ScimUserDict, *, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `body`
@@ -130,7 +130,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 ### client.scim.put_api_scim_v2_users_by_user_id
 
 - **Route**: `PUT /api/scim/v2/Users/{userId}`
-- **Auth**: `oauth2_authorization_code` OR `oauth2_client_credentials`
+- **Auth**: `oauth2_authorization_code` OR `oauth2_client_credentials` (scopes: `Users.Write`)
 - **Server**: `default_saa_s_manager_applications_api`
 - **Signature**: `def put_api_scim_v2_users_by_user_id(user_id: UUID, body: ScimUser | ScimUserDict, *, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `user_id`, `body`

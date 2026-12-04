@@ -4,7 +4,7 @@ from typing import Annotated, TypeAlias
 from ...core import open_enum_validator
 
 
-class Status3(str, Enum):
+class StatusAppPatch(str, Enum):
     """The application's status, e.g. New, InReview, Managed, Accepted, Ignored, PlanToClose, Closed"""
 
     NEW = "New"
@@ -18,4 +18,4 @@ class Status3(str, Enum):
     __str__ = str.__str__
 
 
-Status3OrStr: TypeAlias = Annotated[Status3 | str, open_enum_validator(Status3)]
+StatusAppPatchOrStr: TypeAlias = Annotated[StatusAppPatch | str, open_enum_validator(StatusAppPatch)]

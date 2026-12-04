@@ -28,12 +28,12 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Returns (parsed)**: `TokenResponse`
 - **Returns (raw)**: `ApiResult[TokenResponse, PostConnectTokenErrorBody]`
 - **Error**: `PostConnectTokenErrorBody` — **Case A (typed)**
-- **Error arms**: `ConnectToken400Error1` [400] · `RawError` [anything unmapped]
+- **Error arms**: `ConnectToken400ErrorPostConnectToken` [400] · `RawError` [anything unmapped]
 
 | Type | Source |
 | --- | --- |
 | `GrantTypeOrStr` | `password1/models/enums/grant_type.py` |
 | `TokenResponse` | `password1/models/token_response.py` |
 | `PostConnectTokenErrorBody` | `password1/errors/post_connect_token_error.py` |
-| `ConnectToken400Error1` | `password1/models/connect_token400_error1.py` |
+| `ConnectToken400ErrorPostConnectToken` | `password1/models/connect_token400_error_post_connect_token.py` |
 

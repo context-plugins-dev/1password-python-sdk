@@ -3,7 +3,7 @@ from __future__ import annotations
 from typing_extensions import NotRequired, TypedDict
 
 from ..core import UNSET, Optional, RFC3339DateTime, SdkBaseModel
-from .enums.account_type1 import AccountType1OrStr
+from .enums.account_type_account import AccountTypeAccountOrStr
 from .enums.status import StatusOrStr
 
 
@@ -13,7 +13,7 @@ class Account(SdkBaseModel):
     account_uid: Optional[str] = UNSET
     """The unique identifier for the customer's billing account."""
 
-    account_type: Optional[AccountType1OrStr] = UNSET
+    account_type: Optional[AccountTypeAccountOrStr] = UNSET
     """The 1Password account type. I for individual, F for family."""
 
     domain: Optional[str] = UNSET
@@ -35,7 +35,7 @@ class Account(SdkBaseModel):
 
 class AccountDict(TypedDict):
     account_uid: NotRequired[str]
-    account_type: NotRequired[AccountType1OrStr]
+    account_type: NotRequired[AccountTypeAccountOrStr]
     domain: NotRequired[str]
     status: NotRequired[StatusOrStr]
     activation_token: NotRequired[str]

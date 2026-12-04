@@ -9,7 +9,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 ### client.people.get_api_people_v1
 
 - **Route**: `GET /api/people/v1`
-- **Auth**: `oauth2_authorization_code` OR `oauth2_client_credentials`
+- **Auth**: `oauth2_authorization_code` OR `oauth2_client_credentials` (scopes: `People.Read`)
 - **Server**: `default_saa_s_manager_applications_api`
 - **Signature**: `def get_api_people_v1(*, filter_: str | None = None, q: str | None = None, since: RFC3339DateTime | None = None, until: RFC3339DateTime | None = None, after: str | None = None, limit: int | None = 100, request_options: RequestOptionsOrDict | None = None)`
 - **Params**: `filter_` — query `filter` · `q` — query · `since` — query · `until` — query · `after` — query · `limit` — query
@@ -27,7 +27,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 ### client.people.get_api_people_v1_by_id
 
 - **Route**: `GET /api/people/v1/{id}`
-- **Auth**: `oauth2_authorization_code` OR `oauth2_client_credentials`
+- **Auth**: `oauth2_authorization_code` OR `oauth2_client_credentials` (scopes: `People.Read`)
 - **Server**: `default_saa_s_manager_applications_api`
 - **Signature**: `def get_api_people_v1_by_id(id_: str, *, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `id_`
@@ -46,7 +46,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 ### client.people.get_api_people_v1_by_id_apps
 
 - **Route**: `GET /api/people/v1/{id}/apps`
-- **Auth**: `oauth2_authorization_code` OR `oauth2_client_credentials`
+- **Auth**: `oauth2_authorization_code` OR `oauth2_client_credentials` (scopes: `People.Read`)
 - **Server**: `default_saa_s_manager_applications_api`
 - **Signature**: `def get_api_people_v1_by_id_apps(id_: str, *, filter_: str | None = None, q: str | None = None, since: RFC3339DateTime | None = None, until: RFC3339DateTime | None = None, after: str | None = None, limit: int | None = 100, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `id_`
@@ -65,7 +65,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 ### client.people.patch_api_people_v1_by_id
 
 - **Route**: `PATCH /api/people/v1/{id}`
-- **Auth**: `oauth2_authorization_code` OR `oauth2_client_credentials`
+- **Auth**: `oauth2_authorization_code` OR `oauth2_client_credentials` (scopes: `People.Write`)
 - **Server**: `default_saa_s_manager_applications_api`
 - **Signature**: `def patch_api_people_v1_by_id(id_: str, *, body: PersonPatch | PersonPatchDict | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `id_`
@@ -86,7 +86,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 ### client.people.put_api_people_v1_by_id
 
 - **Route**: `PUT /api/people/v1/{id}`
-- **Auth**: `oauth2_authorization_code` OR `oauth2_client_credentials`
+- **Auth**: `oauth2_authorization_code` OR `oauth2_client_credentials` (scopes: `People.Write`)
 - **Server**: `default_saa_s_manager_applications_api`
 - **Signature**: `def put_api_people_v1_by_id(id_: str, *, body: PersonPut | PersonPutDict | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `id_`

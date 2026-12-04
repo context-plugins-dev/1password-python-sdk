@@ -4,9 +4,9 @@ from dataclasses import dataclass
 from typing import Final, TypeAlias
 
 from ..core import ErrorMapper, RawError, decode_json
-from ..models.connect_token400_error1 import ConnectToken400Error1
+from ..models.connect_token400_error_post_connect_token import ConnectToken400ErrorPostConnectToken
 
-PostConnectTokenErrorBody: TypeAlias = ConnectToken400Error1 | RawError
+PostConnectTokenErrorBody: TypeAlias = ConnectToken400ErrorPostConnectToken | RawError
 
 
 @dataclass(frozen=True, slots=True)
@@ -14,7 +14,7 @@ class _PostConnectTokenError:
     def map(self, status_code: int, content: bytes) -> PostConnectTokenErrorBody:
         match status_code:
             case 400:
-                return decode_json[ConnectToken400Error1](content)
+                return decode_json[ConnectToken400ErrorPostConnectToken](content)
             case _:
                 return RawError(status_code, content)
 

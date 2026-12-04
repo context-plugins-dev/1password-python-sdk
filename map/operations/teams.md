@@ -9,7 +9,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 ### client.teams.delete_api_people_v1_teams_by_id
 
 - **Route**: `DELETE /api/people/v1/teams/{id}`
-- **Auth**: `oauth2_authorization_code` OR `oauth2_client_credentials`
+- **Auth**: `oauth2_authorization_code` OR `oauth2_client_credentials` (scopes: `People.Write`)
 - **Server**: `default_saa_s_manager_applications_api`
 - **Signature**: `def delete_api_people_v1_teams_by_id(id_: str, *, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `id_`
@@ -27,7 +27,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 ### client.teams.get_api_people_v1_teams_by_id
 
 - **Route**: `GET /api/people/v1/teams/{id}`
-- **Auth**: `oauth2_authorization_code` OR `oauth2_client_credentials`
+- **Auth**: `oauth2_authorization_code` OR `oauth2_client_credentials` (scopes: `People.Read`)
 - **Server**: `default_saa_s_manager_applications_api`
 - **Signature**: `def get_api_people_v1_teams_by_id(id_: str, *, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `id_`
@@ -46,7 +46,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 ### client.teams.get_api_people_v1_teams_list
 
 - **Route**: `GET /api/people/v1/teams/list`
-- **Auth**: `oauth2_authorization_code` OR `oauth2_client_credentials`
+- **Auth**: `oauth2_authorization_code` OR `oauth2_client_credentials` (scopes: `People.Read`)
 - **Server**: `default_saa_s_manager_applications_api`
 - **Signature**: `def get_api_people_v1_teams_list(*, request_options: RequestOptionsOrDict | None = None)`
 - **Returns (parsed)**: `list[TeamListItem]`
@@ -62,7 +62,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 ### client.teams.get_api_people_v1_teams_tree
 
 - **Route**: `GET /api/people/v1/teams/tree`
-- **Auth**: `oauth2_authorization_code` OR `oauth2_client_credentials`
+- **Auth**: `oauth2_authorization_code` OR `oauth2_client_credentials` (scopes: `People.Read`)
 - **Server**: `default_saa_s_manager_applications_api`
 - **Signature**: `def get_api_people_v1_teams_tree(*, request_options: RequestOptionsOrDict | None = None)`
 - **Returns (parsed)**: `list[TeamTree]`
@@ -78,7 +78,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 ### client.teams.put_api_people_v1_teams
 
 - **Route**: `PUT /api/people/v1/teams`
-- **Auth**: `oauth2_authorization_code` OR `oauth2_client_credentials`
+- **Auth**: `oauth2_authorization_code` OR `oauth2_client_credentials` (scopes: `People.Write`)
 - **Server**: `default_saa_s_manager_applications_api`
 - **Signature**: `def put_api_people_v1_teams(*, body: TeamListItem | TeamListItemDict | None = None, request_options: RequestOptionsOrDict | None = None)`
 - **Params**: `body` — JSON body

@@ -57,7 +57,6 @@ client = Password1Client(
         client_id="YOUR_CLIENT_ID", client_secret="YOUR_CLIENT_SECRET"
     ),
     client_basic_auth=BasicAuthCredentials(username="YOUR_USERNAME", password="YOUR_PASSWORD"),
-    environment="production",
 )
 
 # TODO: call endpoints here -- see api-reference.md
@@ -99,7 +98,6 @@ async def main() -> None:
             client_id="YOUR_CLIENT_ID", client_secret="YOUR_CLIENT_SECRET"
         ),
         client_basic_auth=BasicAuthCredentials(username="YOUR_USERNAME", password="YOUR_PASSWORD"),
-        environment="production",
     )
     # TODO: call endpoints here, awaiting each -- see api-reference.md
     await client.aclose()
@@ -124,6 +122,16 @@ Two generated references cover the SDK; each answers a different question:
 | **[Raw API Reference](raw-api-reference.md)** | The same for the **raw** variant: `client.<group>.with_raw_response.<operation>(...)` returns `ApiResult[T, E]` and never raises for an API error. |
 
 Both API references carry every one of the 66 operations, with a sync and an async sample and a parameter table each.
+
+## Authentication
+
+Pass one keyword argument per security scheme the API declares, as the [Quick Start](#quick-start) samples do.
+
+- **A function instead of a value.** `bearer_auth`, `bearer_auth_1_password_connect_server_activity_api` and `client_basic_auth` also take a function, called on every request. On `AsyncPassword1Client` it is an `async def`. It must return the credential: one that returns `None` raises `AuthSchemeError` before anything is sent, and so does an empty token or key, whether returned or passed directly.
+- **A missing credential.** A client builds with any subset of the credentials. Calling an operation whose credential is unset raises `AuthSchemeError` before anything is sent, naming the keyword to pass.
+- **From the environment.** A keyword left unset is read from the environment when the client is built: `bearer_auth` from `PASSWORD1_BEARER_AUTH`; `bearer_auth_1_password_connect_server_activity_api` from `PASSWORD1_BEARER_AUTH_1_PASSWORD_CONNECT_SERVER_ACTIVITY_API`; `oauth2_client_credentials` from `PASSWORD1_OAUTH2_CLIENT_CREDENTIALS_CLIENT_ID`, `PASSWORD1_OAUTH2_CLIENT_CREDENTIALS_CLIENT_SECRET` and `PASSWORD1_OAUTH2_CLIENT_CREDENTIALS_SCOPES`; `client_basic_auth` from `PASSWORD1_CLIENT_BASIC_AUTH_USERNAME` and `PASSWORD1_CLIENT_BASIC_AUTH_PASSWORD`. A blank variable counts as unset, and a value passed in code always wins. The authorization-code grant reads none: its prompt is a function.
+- **OAuth 2.0.** The SDK requests a token on first use and caches it until it expires; a `401` to a token the SDK issued gets a new token and one re-send. The authorization-code grant renews its token with the refresh token the server issues, without the browser prompt; where the server issues none, or refuses the refresh, the prompt runs again. For the client-credentials grant it asks for exactly the scopes each operation declares, one cached token per scope set; naming `scopes` on the credentials overrides that.
+- **Your own token source.** Pass an object with `fetch(credentials, scopes)` returning an `OAuthToken` (from `password1.core`) as the scheme's `*_token_source` argument, beside its credentials; the SDK still caches the token. On the async client `fetch` is an `async def`. A password or authorization-code source also has `refresh(credentials, refresh_token)` and returns `OAuthTokenRefreshable`.
 
 ## SDK map
 
