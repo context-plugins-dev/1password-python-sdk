@@ -5,15 +5,15 @@ from ...core import open_enum_validator
 
 
 class StatusSaaSManagerApplicationsApi(str, Enum):
-    """The application's status in SaaS Manager."""
+    """The account's status on the application"""
 
-    NEW = "New"
-    IN_REVIEW = "InReview"
-    MANAGED = "Managed"
-    ACCEPTED = "Accepted"
-    IGNORED = "Ignored"
-    PLAN_TO_CLOSE = "PlanToClose"
-    CLOSED = "Closed"
+    ACTIVE = "Active"
+    INACTIVE = "Inactive"
+    NOT_PROVISIONED = "NotProvisioned"
+    SUSPENDED = "Suspended"
+    DELETED = "Deleted"
+    UNKNOWN = "Unknown"
+    WAITING_TO_PROVISION = "WaitingToProvision"
 
     __str__ = str.__str__
 

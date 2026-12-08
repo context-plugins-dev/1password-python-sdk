@@ -8,7 +8,7 @@ from typing_extensions import NotRequired, TypedDict
 from ..core import UNSET, Optional, RFC3339DateTime, SdkBaseModel
 from .app_links import AppLinks, AppLinksDict
 from .compact_vendor import CompactVendor, CompactVendorDict
-from .enums.status_saa_s_manager_applications_api import StatusSaaSManagerApplicationsApiOrStr
+from .enums.status_app import StatusAppOrStr
 from .license import License, LicenseDict
 from .role import Role, RoleDict
 from .tag_model import TagModel, TagModelDict
@@ -32,7 +32,7 @@ class App(SdkBaseModel):
     instance_name: Optional[str] = Field(default=UNSET, alias="instanceName")
     """The instance name, used to distinguish multiple instances of the same application"""
 
-    status: Optional[StatusSaaSManagerApplicationsApiOrStr] = UNSET
+    status: Optional[StatusAppOrStr] = UNSET
     """The application's status in SaaS Manager."""
 
     risk_level: Optional[str] = Field(default=UNSET, alias="riskLevel")
@@ -90,7 +90,7 @@ class AppDict(TypedDict):
     name: NotRequired[str]
     description: NotRequired[str]
     instance_name: NotRequired[str]
-    status: NotRequired[StatusSaaSManagerApplicationsApiOrStr]
+    status: NotRequired[StatusAppOrStr]
     risk_level: NotRequired[str]
     vendor: NotRequired[CompactVendorDict]
     licenses: NotRequired[list[LicenseDict]]

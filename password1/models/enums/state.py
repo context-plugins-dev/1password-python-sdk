@@ -5,8 +5,6 @@ from ...core import open_enum_validator
 
 
 class State(str, Enum):
-    """The state of the item."""
-
     ARCHIVED = "ARCHIVED"
     DELETED = "DELETED"
 

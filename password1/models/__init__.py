@@ -5,6 +5,7 @@ from .address_details import AddressDetails, AddressDetailsDict
 from .api_request import ApiRequest, ApiRequestDict
 from .app import App, AppDict
 from .app_account import AppAccount, AppAccountDict
+from .app_account_saa_s_manager_people_api import AppAccountSaaSManagerPeopleApi, AppAccountSaaSManagerPeopleApiDict
 from .app_field import AppField, AppFieldDict
 from .app_field_option import AppFieldOption, AppFieldOptionDict
 from .app_links import AppLinks, AppLinksDict
@@ -36,18 +37,15 @@ from .device_location import DeviceLocation, DeviceLocationDict
 from .device_page import DevicePage, DevicePageDict
 from .device_patch import DevicePatch, DevicePatchDict
 from .error import Error, ErrorDict
-from .error1_password_connect_server_activity_api import (
-    Error1PasswordConnectServerActivityApi,
-    Error1PasswordConnectServerActivityApiDict,
-)
+from .error1_password_connect_activity_api import Error1PasswordConnectActivityApi, Error1PasswordConnectActivityApiDict
 from .error1_password_events_audit_events_api import (
     Error1PasswordEventsAuditEventsApi,
     Error1PasswordEventsAuditEventsApiDict,
 )
 from .error_error import ErrorError, ErrorErrorDict
-from .error_error1_password_connect_server_activity_api import (
-    ErrorError1PasswordConnectServerActivityApi,
-    ErrorError1PasswordConnectServerActivityApiDict,
+from .error_error1_password_connect_activity_api import (
+    ErrorError1PasswordConnectActivityApi,
+    ErrorError1PasswordConnectActivityApiDict,
 )
 from .error_error1_password_events_audit_events_api import (
     ErrorError1PasswordEventsAuditEventsApi,
@@ -57,6 +55,8 @@ from .error_error_saa_s_manager_applications_api import (
     ErrorErrorSaaSManagerApplicationsApi,
     ErrorErrorSaaSManagerApplicationsApiDict,
 )
+from .error_response import ErrorResponse, ErrorResponseDict
+from .error_response_error import ErrorResponseError, ErrorResponseErrorDict
 from .error_saa_s_manager_applications_api import ErrorSaaSManagerApplicationsApi, ErrorSaaSManagerApplicationsApiDict
 from .event_client import EventClient, EventClientDict
 from .event_location import EventLocation, EventLocationDict
@@ -64,6 +64,7 @@ from .event_request import EventRequest, EventRequestDict
 from .event_user import EventUser, EventUserDict
 from .field_model import FieldModel, FieldModelDict
 from .file import File, FileDict
+from .file1_password_connect_items_api import File1PasswordConnectItemsApi, File1PasswordConnectItemsApiDict
 from .flow_app import FlowApp, FlowAppDict
 from .flow_app_user import FlowAppUser, FlowAppUserDict
 from .flow_item_scope import FlowItemScope, FlowItemScopeDict
@@ -71,12 +72,10 @@ from .flow_person import FlowPerson, FlowPersonDict
 from .flow_task import FlowTask, FlowTaskDict
 from .full_item import FullItem, FullItemDict
 from .generator_recipe import GeneratorRecipe, GeneratorRecipeDict
+from .health_response import HealthResponse, HealthResponseDict
 from .hierarchical_tag import HierarchicalTag, HierarchicalTagDict
 from .item import Item, ItemDict
-from .item1_password_connect_server_items_api import (
-    Item1PasswordConnectServerItemsApi,
-    Item1PasswordConnectServerItemsApiDict,
-)
+from .item1_password_connect_items_api import Item1PasswordConnectItemsApi, Item1PasswordConnectItemsApiDict
 from .item_usage import ItemUsage, ItemUsageDict
 from .item_usage_response import ItemUsageResponse, ItemUsageResponseDict
 from .json_patch import JsonPatch, JsonPatchDict
@@ -86,6 +85,7 @@ from .log_event_actor import LogEventActor, LogEventActorDict
 from .log_event_client import LogEventClient, LogEventClientDict
 from .log_event_target import LogEventTarget, LogEventTargetDict
 from .log_events import LogEvents, LogEventsDict
+from .patch import Patch, PatchDict
 from .person import Person, PersonDict
 from .person_app import PersonApp, PersonAppDict
 from .person_app_page import PersonAppPage, PersonAppPageDict
@@ -121,8 +121,13 @@ from .scim_user_metadata import ScimUserMetadata, ScimUserMetadataDict
 from .scim_user_scim_list_response import ScimUserScimListResponse, ScimUserScimListResponseDict
 from .scimx509_certificate import Scimx509Certificate, Scimx509CertificateDict
 from .section import Section, SectionDict
+from .section1_password_connect_items_api import Section1PasswordConnectItemsApi, Section1PasswordConnectItemsApiDict
+from .section_field import SectionField, SectionFieldDict
+from .section_file import SectionFile, SectionFileDict
+from .section_full_item import SectionFullItem, SectionFullItemDict
 from .section_ref import SectionRef, SectionRefDict
 from .server_health import ServerHealth, ServerHealthDict
+from .service_dependency import ServiceDependency, ServiceDependencyDict
 from .session import Session, SessionDict
 from .sign_in_attempt import SignInAttempt, SignInAttemptDict
 from .sign_in_attempt_response import SignInAttemptResponse, SignInAttemptResponseDict
@@ -138,9 +143,15 @@ from .token_introspection import TokenIntrospection, TokenIntrospectionDict
 from .token_response import TokenResponse, TokenResponseDict
 from .update_account_request import UpdateAccountRequest, UpdateAccountRequestDict
 from .url import Url, UrlDict
+from .url_with_label import UrlWithLabel, UrlWithLabelDict
 from .user_info import UserInfo, UserInfoDict
 from .user_info_flow import UserInfoFlow, UserInfoFlowDict
 from .vault import Vault, VaultDict
+from .vault1_password_connect_items_api import Vault1PasswordConnectItemsApi, Vault1PasswordConnectItemsApiDict
+from .vault1_password_connect_server_vaults_api import (
+    Vault1PasswordConnectServerVaultsApi,
+    Vault1PasswordConnectServerVaultsApiDict,
+)
 from .vault_ref import VaultRef, VaultRefDict
 from .workflow import Workflow, WorkflowDict
 from .workflow_page import WorkflowPage, WorkflowPageDict
@@ -162,6 +173,8 @@ __all__ = [
     "App",
     "AppAccount",
     "AppAccountDict",
+    "AppAccountSaaSManagerPeopleApi",
+    "AppAccountSaaSManagerPeopleApiDict",
     "AppDict",
     "AppField",
     "AppFieldDict",
@@ -218,19 +231,23 @@ __all__ = [
     "DevicePatch",
     "DevicePatchDict",
     "Error",
-    "Error1PasswordConnectServerActivityApi",
-    "Error1PasswordConnectServerActivityApiDict",
+    "Error1PasswordConnectActivityApi",
+    "Error1PasswordConnectActivityApiDict",
     "Error1PasswordEventsAuditEventsApi",
     "Error1PasswordEventsAuditEventsApiDict",
     "ErrorDict",
     "ErrorError",
-    "ErrorError1PasswordConnectServerActivityApi",
-    "ErrorError1PasswordConnectServerActivityApiDict",
+    "ErrorError1PasswordConnectActivityApi",
+    "ErrorError1PasswordConnectActivityApiDict",
     "ErrorError1PasswordEventsAuditEventsApi",
     "ErrorError1PasswordEventsAuditEventsApiDict",
     "ErrorErrorDict",
     "ErrorErrorSaaSManagerApplicationsApi",
     "ErrorErrorSaaSManagerApplicationsApiDict",
+    "ErrorResponse",
+    "ErrorResponseDict",
+    "ErrorResponseError",
+    "ErrorResponseErrorDict",
     "ErrorSaaSManagerApplicationsApi",
     "ErrorSaaSManagerApplicationsApiDict",
     "EventClient",
@@ -244,6 +261,8 @@ __all__ = [
     "FieldModel",
     "FieldModelDict",
     "File",
+    "File1PasswordConnectItemsApi",
+    "File1PasswordConnectItemsApiDict",
     "FileDict",
     "FlowApp",
     "FlowAppDict",
@@ -259,11 +278,13 @@ __all__ = [
     "FullItemDict",
     "GeneratorRecipe",
     "GeneratorRecipeDict",
+    "HealthResponse",
+    "HealthResponseDict",
     "HierarchicalTag",
     "HierarchicalTagDict",
     "Item",
-    "Item1PasswordConnectServerItemsApi",
-    "Item1PasswordConnectServerItemsApiDict",
+    "Item1PasswordConnectItemsApi",
+    "Item1PasswordConnectItemsApiDict",
     "ItemDict",
     "ItemUsage",
     "ItemUsageDict",
@@ -283,6 +304,8 @@ __all__ = [
     "LogEventTargetDict",
     "LogEvents",
     "LogEventsDict",
+    "Patch",
+    "PatchDict",
     "Person",
     "PersonApp",
     "PersonAppDict",
@@ -346,11 +369,21 @@ __all__ = [
     "Scimx509Certificate",
     "Scimx509CertificateDict",
     "Section",
+    "Section1PasswordConnectItemsApi",
+    "Section1PasswordConnectItemsApiDict",
     "SectionDict",
+    "SectionField",
+    "SectionFieldDict",
+    "SectionFile",
+    "SectionFileDict",
+    "SectionFullItem",
+    "SectionFullItemDict",
     "SectionRef",
     "SectionRefDict",
     "ServerHealth",
     "ServerHealthDict",
+    "ServiceDependency",
+    "ServiceDependencyDict",
     "Session",
     "SessionDict",
     "SignInAttempt",
@@ -381,11 +414,17 @@ __all__ = [
     "UpdateAccountRequestDict",
     "Url",
     "UrlDict",
+    "UrlWithLabel",
+    "UrlWithLabelDict",
     "UserInfo",
     "UserInfoDict",
     "UserInfoFlow",
     "UserInfoFlowDict",
     "Vault",
+    "Vault1PasswordConnectItemsApi",
+    "Vault1PasswordConnectItemsApiDict",
+    "Vault1PasswordConnectServerVaultsApi",
+    "Vault1PasswordConnectServerVaultsApiDict",
     "VaultDict",
     "VaultRef",
     "VaultRefDict",

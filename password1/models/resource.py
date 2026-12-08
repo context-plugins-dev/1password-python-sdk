@@ -4,26 +4,20 @@ from pydantic import Field
 from typing_extensions import NotRequired, TypedDict
 
 from ..core import UNSET, Optional, SdkBaseModel
+from .enums.type import TypeOrStr
 from .item import Item, ItemDict
-from .vault_ref import VaultRef, VaultRefDict
+from .vault import Vault, VaultDict
 
 
 class Resource(SdkBaseModel):
-    """The resource that was accessed."""
-
-    type_: Optional[str] = Field(default=UNSET, alias="type")
-    """The type of resource."""
-
-    vault: Optional[VaultRef] = UNSET
-    """A reference to a vault."""
-
+    type_: Optional[TypeOrStr] = Field(default=UNSET, alias="type")
+    vault: Optional[Vault] = UNSET
     item: Optional[Item] = UNSET
     item_version: Optional[int] = Field(default=UNSET, alias="itemVersion")
-    """The version of the item."""
 
 
 class ResourceDict(TypedDict):
-    type_: NotRequired[str]
-    vault: NotRequired[VaultRefDict]
+    type_: NotRequired[TypeOrStr]
+    vault: NotRequired[VaultDict]
     item: NotRequired[ItemDict]
     item_version: NotRequired[int]

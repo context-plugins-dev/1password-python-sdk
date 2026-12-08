@@ -5,11 +5,11 @@ from typing import Any
 from typing_extensions import NotRequired, TypedDict
 
 from ..core import UNSET, Optional, SdkBaseModel
-from .enums.op import OpOrStr
+from .enums.op_json_patch import OpJsonPatchOrStr
 
 
 class JsonPatch(SdkBaseModel):
-    op: OpOrStr
+    op: OpJsonPatchOrStr
     """The operation to perform."""
 
     path: str
@@ -20,6 +20,6 @@ class JsonPatch(SdkBaseModel):
 
 
 class JsonPatchDict(TypedDict):
-    op: OpOrStr
+    op: OpJsonPatchOrStr
     path: str
     value: NotRequired[Any]

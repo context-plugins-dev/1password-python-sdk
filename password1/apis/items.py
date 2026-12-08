@@ -19,20 +19,168 @@ from ..core import (
     unwrap,
 )
 from ..errors.create_item_error import CreateItemErrorBody, create_item_error_mapper
+from ..errors.create_vault_item_error import CreateVaultItemErrorBody, create_vault_item_error_mapper
 from ..errors.delete_item_error import DeleteItemErrorBody, delete_item_error_mapper
+from ..errors.delete_vault_item_error import DeleteVaultItemErrorBody, delete_vault_item_error_mapper
 from ..errors.get_item_by_id_error import GetItemByIdErrorBody, get_item_by_id_error_mapper
+from ..errors.get_vault_item_by_id_error import GetVaultItemByIdErrorBody, get_vault_item_by_id_error_mapper
+from ..errors.get_vault_items_error import GetVaultItemsErrorBody, get_vault_items_error_mapper
 from ..errors.list_items_error import ListItemsErrorBody, list_items_error_mapper
 from ..errors.patch_item_error import PatchItemErrorBody, patch_item_error_mapper
+from ..errors.patch_vault_item_error import PatchVaultItemErrorBody, patch_vault_item_error_mapper
 from ..errors.replace_item_error import ReplaceItemErrorBody, replace_item_error_mapper
+from ..errors.update_vault_item_error import UpdateVaultItemErrorBody, update_vault_item_error_mapper
 from ..models.full_item import FullItem, FullItemDict
-from ..models.item1_password_connect_server_items_api import Item1PasswordConnectServerItemsApi
+from ..models.item1_password_connect_items_api import Item1PasswordConnectItemsApi
 from ..models.json_patch import JsonPatch, JsonPatchDict
+from ..models.patch import Patch, PatchDict
 from ..server.server import Server
 
 
 class Items:
     def __init__(self, client: RawClient, server: Server, auth: AuthSchemes) -> None:
         self._with_raw_response = ItemsWithRawResponse(client, server, auth)
+
+    def create_vault_item(
+        self,
+        vault_uuid: str,
+        *,
+        body: FullItem | FullItemDict | None = None,
+        request_options: RequestOptionsOrDict | None = None,
+    ) -> FullItem:
+        """Send a ``POST`` request.
+
+        Args:
+            vault_uuid: The UUID of the Vault to create an Item in
+            body: The request body.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
+
+        Returns:
+            OK
+
+        Raises:
+            ApiError: Unable to create item due to invalid input Invalid or missing token Unauthorized access Item not
+                found ``error`` is ``ErrorResponse | RawError``."""
+        return unwrap(self._with_raw_response.create_vault_item(vault_uuid, body=body, request_options=request_options))
+
+    def delete_vault_item(
+        self, vault_uuid: str, item_uuid: str, *, request_options: RequestOptionsOrDict | None = None
+    ) -> None:
+        """Send a ``DELETE`` request.
+
+        Args:
+            vault_uuid: The UUID of the Vault the item is in
+            item_uuid: The UUID of the Item to update
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
+
+        Returns:
+            Successfully deleted an item
+
+        Raises:
+            ApiError: Invalid or missing token Unauthorized access Item not found ``error`` is ``ErrorResponse |
+                RawError``."""
+        return unwrap(self._with_raw_response.delete_vault_item(vault_uuid, item_uuid, request_options=request_options))
+
+    def get_vault_item_by_id(
+        self, vault_uuid: str, item_uuid: str, *, request_options: RequestOptionsOrDict | None = None
+    ) -> FullItem:
+        """Send a ``GET`` request.
+
+        Args:
+            vault_uuid: The UUID of the Vault to fetch Item from
+            item_uuid: The UUID of the Item to fetch
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
+
+        Returns:
+            OK
+
+        Raises:
+            ApiError: Invalid or missing token Unauthorized access Item not found ``error`` is ``ErrorResponse |
+                RawError``."""
+        return unwrap(
+            self._with_raw_response.get_vault_item_by_id(vault_uuid, item_uuid, request_options=request_options)
+        )
+
+    def get_vault_items(
+        self, vault_uuid: str, *, filter_: str | None = None, request_options: RequestOptionsOrDict | None = None
+    ) -> list[Item1PasswordConnectItemsApi]:
+        """Send a ``GET`` request.
+
+        Args:
+            vault_uuid: The UUID of the Vault to fetch Items from
+            filter_: Filter the Item collection based on Item name using SCIM eq filter
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
+
+        Returns:
+            OK
+
+        Raises:
+            ApiError: Invalid or missing token Vault not found ``error`` is ``ErrorResponse | RawError``."""
+        return unwrap(
+            self._with_raw_response.get_vault_items(vault_uuid, filter_=filter_, request_options=request_options)
+        )
+
+    def patch_vault_item(
+        self,
+        vault_uuid: str,
+        item_uuid: str,
+        *,
+        body: list[Patch | PatchDict] | None = None,
+        request_options: RequestOptionsOrDict | None = None,
+    ) -> FullItem:
+        """Applies a modified RFC6902 JSON Patch document to an Item or ItemField. This endpoint only supports ``add``,
+        ``remove`` and ``replace`` operations.
+
+        When modifying a specific ItemField, the ItemField's ID in the ``path`` attribute of the operation object:
+        ``/fields/{fieldId}``
+
+        Args:
+            vault_uuid: The UUID of the Vault the item is in
+            item_uuid: The UUID of the Item to update
+            body: The request body.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
+
+        Returns:
+            OK - Item updated. If no Patch operations were provided, Item is unmodified.
+
+        Raises:
+            ApiError: Invalid or missing token Unauthorized access Item not found ``error`` is ``ErrorResponse |
+                RawError``."""
+        return unwrap(
+            self._with_raw_response.patch_vault_item(vault_uuid, item_uuid, body=body, request_options=request_options)
+        )
+
+    def update_vault_item(
+        self,
+        vault_uuid: str,
+        item_uuid: str,
+        *,
+        body: FullItem | FullItemDict | None = None,
+        request_options: RequestOptionsOrDict | None = None,
+    ) -> FullItem:
+        """Send a ``PUT`` request.
+
+        Args:
+            vault_uuid: The UUID of the Item's Vault
+            item_uuid: The UUID of the Item to update
+            body: The request body.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
+
+        Returns:
+            OK
+
+        Raises:
+            ApiError: Unable to create item due to invalid input Invalid or missing token Unauthorized access Item not
+                found ``error`` is ``ErrorResponse | RawError``."""
+        return unwrap(
+            self._with_raw_response.update_vault_item(vault_uuid, item_uuid, body=body, request_options=request_options)
+        )
 
     def create_item(
         self, vault_uuid: UUID, body: FullItem | FullItemDict, *, request_options: RequestOptionsOrDict | None = None
@@ -51,7 +199,7 @@ class Items:
 
         Raises:
             ApiError: Bad request due to invalid input Authentication credentials are missing or invalid The requested
-                resource was not found ``error`` is ``Error1PasswordConnectServerActivityApi | RawError``."""
+                resource was not found ``error`` is ``Error1PasswordConnectActivityApi | RawError``."""
         return unwrap(self._with_raw_response.create_item(vault_uuid, body, request_options=request_options))
 
     def delete_item(
@@ -70,7 +218,7 @@ class Items:
 
         Raises:
             ApiError: Authentication credentials are missing or invalid The requested resource was not found ``error``
-                is ``Error1PasswordConnectServerActivityApi | RawError``."""
+                is ``Error1PasswordConnectActivityApi | RawError``."""
         return unwrap(self._with_raw_response.delete_item(vault_uuid, item_uuid, request_options=request_options))
 
     def get_item_by_id(
@@ -90,12 +238,12 @@ class Items:
 
         Raises:
             ApiError: Authentication credentials are missing or invalid The requested resource was not found ``error``
-                is ``Error1PasswordConnectServerActivityApi | RawError``."""
+                is ``Error1PasswordConnectActivityApi | RawError``."""
         return unwrap(self._with_raw_response.get_item_by_id(vault_uuid, item_uuid, request_options=request_options))
 
     def list_items(
         self, vault_uuid: UUID, *, filter_: str | None = None, request_options: RequestOptionsOrDict | None = None
-    ) -> list[Item1PasswordConnectServerItemsApi]:
+    ) -> list[Item1PasswordConnectItemsApi]:
         """Returns a list of items stored in the specified vault. Results can be filtered by title using the filter
         query parameter. Each returned item includes basic metadata but not the full item details or field values.
 
@@ -111,7 +259,7 @@ class Items:
 
         Raises:
             ApiError: Authentication credentials are missing or invalid The requested resource was not found ``error``
-                is ``Error1PasswordConnectServerActivityApi | RawError``."""
+                is ``Error1PasswordConnectActivityApi | RawError``."""
         return unwrap(self._with_raw_response.list_items(vault_uuid, filter_=filter_, request_options=request_options))
 
     def patch_item(
@@ -137,7 +285,7 @@ class Items:
 
         Raises:
             ApiError: Bad request due to invalid input Authentication credentials are missing or invalid The requested
-                resource was not found ``error`` is ``Error1PasswordConnectServerActivityApi | RawError``."""
+                resource was not found ``error`` is ``Error1PasswordConnectActivityApi | RawError``."""
         return unwrap(self._with_raw_response.patch_item(vault_uuid, item_uuid, body, request_options=request_options))
 
     def replace_item(
@@ -163,7 +311,7 @@ class Items:
 
         Raises:
             ApiError: Bad request due to invalid input Authentication credentials are missing or invalid The requested
-                resource was not found ``error`` is ``Error1PasswordConnectServerActivityApi | RawError``."""
+                resource was not found ``error`` is ``Error1PasswordConnectActivityApi | RawError``."""
         return unwrap(
             self._with_raw_response.replace_item(vault_uuid, item_uuid, body, request_options=request_options)
         )
@@ -176,6 +324,155 @@ class Items:
 class AsyncItems:
     def __init__(self, client: AsyncRawClient, server: Server, auth: AsyncAuthSchemes) -> None:
         self._with_raw_response = AsyncItemsWithRawResponse(client, server, auth)
+
+    async def create_vault_item(
+        self,
+        vault_uuid: str,
+        *,
+        body: FullItem | FullItemDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> FullItem:
+        """Send a ``POST`` request.
+
+        Args:
+            vault_uuid: The UUID of the Vault to create an Item in
+            body: The request body.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
+
+        Returns:
+            OK
+
+        Raises:
+            ApiError: Unable to create item due to invalid input Invalid or missing token Unauthorized access Item not
+                found ``error`` is ``ErrorResponse | RawError``."""
+        return unwrap(
+            await self._with_raw_response.create_vault_item(vault_uuid, body=body, request_options=request_options)
+        )
+
+    async def delete_vault_item(
+        self, vault_uuid: str, item_uuid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> None:
+        """Send a ``DELETE`` request.
+
+        Args:
+            vault_uuid: The UUID of the Vault the item is in
+            item_uuid: The UUID of the Item to update
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
+
+        Returns:
+            Successfully deleted an item
+
+        Raises:
+            ApiError: Invalid or missing token Unauthorized access Item not found ``error`` is ``ErrorResponse |
+                RawError``."""
+        return unwrap(
+            await self._with_raw_response.delete_vault_item(vault_uuid, item_uuid, request_options=request_options)
+        )
+
+    async def get_vault_item_by_id(
+        self, vault_uuid: str, item_uuid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> FullItem:
+        """Send a ``GET`` request.
+
+        Args:
+            vault_uuid: The UUID of the Vault to fetch Item from
+            item_uuid: The UUID of the Item to fetch
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
+
+        Returns:
+            OK
+
+        Raises:
+            ApiError: Invalid or missing token Unauthorized access Item not found ``error`` is ``ErrorResponse |
+                RawError``."""
+        return unwrap(
+            await self._with_raw_response.get_vault_item_by_id(vault_uuid, item_uuid, request_options=request_options)
+        )
+
+    async def get_vault_items(
+        self, vault_uuid: str, *, filter_: str | None = None, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> list[Item1PasswordConnectItemsApi]:
+        """Send a ``GET`` request.
+
+        Args:
+            vault_uuid: The UUID of the Vault to fetch Items from
+            filter_: Filter the Item collection based on Item name using SCIM eq filter
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
+
+        Returns:
+            OK
+
+        Raises:
+            ApiError: Invalid or missing token Vault not found ``error`` is ``ErrorResponse | RawError``."""
+        return unwrap(
+            await self._with_raw_response.get_vault_items(vault_uuid, filter_=filter_, request_options=request_options)
+        )
+
+    async def patch_vault_item(
+        self,
+        vault_uuid: str,
+        item_uuid: str,
+        *,
+        body: list[Patch | PatchDict] | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> FullItem:
+        """Applies a modified RFC6902 JSON Patch document to an Item or ItemField. This endpoint only supports ``add``,
+        ``remove`` and ``replace`` operations.
+
+        When modifying a specific ItemField, the ItemField's ID in the ``path`` attribute of the operation object:
+        ``/fields/{fieldId}``
+
+        Args:
+            vault_uuid: The UUID of the Vault the item is in
+            item_uuid: The UUID of the Item to update
+            body: The request body.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
+
+        Returns:
+            OK - Item updated. If no Patch operations were provided, Item is unmodified.
+
+        Raises:
+            ApiError: Invalid or missing token Unauthorized access Item not found ``error`` is ``ErrorResponse |
+                RawError``."""
+        return unwrap(
+            await self._with_raw_response.patch_vault_item(
+                vault_uuid, item_uuid, body=body, request_options=request_options
+            ),
+        )
+
+    async def update_vault_item(
+        self,
+        vault_uuid: str,
+        item_uuid: str,
+        *,
+        body: FullItem | FullItemDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> FullItem:
+        """Send a ``PUT`` request.
+
+        Args:
+            vault_uuid: The UUID of the Item's Vault
+            item_uuid: The UUID of the Item to update
+            body: The request body.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
+
+        Returns:
+            OK
+
+        Raises:
+            ApiError: Unable to create item due to invalid input Invalid or missing token Unauthorized access Item not
+                found ``error`` is ``ErrorResponse | RawError``."""
+        return unwrap(
+            await self._with_raw_response.update_vault_item(
+                vault_uuid, item_uuid, body=body, request_options=request_options
+            ),
+        )
 
     async def create_item(
         self,
@@ -198,7 +495,7 @@ class AsyncItems:
 
         Raises:
             ApiError: Bad request due to invalid input Authentication credentials are missing or invalid The requested
-                resource was not found ``error`` is ``Error1PasswordConnectServerActivityApi | RawError``."""
+                resource was not found ``error`` is ``Error1PasswordConnectActivityApi | RawError``."""
         return unwrap(await self._with_raw_response.create_item(vault_uuid, body, request_options=request_options))
 
     async def delete_item(
@@ -217,7 +514,7 @@ class AsyncItems:
 
         Raises:
             ApiError: Authentication credentials are missing or invalid The requested resource was not found ``error``
-                is ``Error1PasswordConnectServerActivityApi | RawError``."""
+                is ``Error1PasswordConnectActivityApi | RawError``."""
         return unwrap(await self._with_raw_response.delete_item(vault_uuid, item_uuid, request_options=request_options))
 
     async def get_item_by_id(
@@ -237,14 +534,14 @@ class AsyncItems:
 
         Raises:
             ApiError: Authentication credentials are missing or invalid The requested resource was not found ``error``
-                is ``Error1PasswordConnectServerActivityApi | RawError``."""
+                is ``Error1PasswordConnectActivityApi | RawError``."""
         return unwrap(
             await self._with_raw_response.get_item_by_id(vault_uuid, item_uuid, request_options=request_options)
         )
 
     async def list_items(
         self, vault_uuid: UUID, *, filter_: str | None = None, request_options: AsyncRequestOptionsOrDict | None = None
-    ) -> list[Item1PasswordConnectServerItemsApi]:
+    ) -> list[Item1PasswordConnectItemsApi]:
         """Returns a list of items stored in the specified vault. Results can be filtered by title using the filter
         query parameter. Each returned item includes basic metadata but not the full item details or field values.
 
@@ -260,7 +557,7 @@ class AsyncItems:
 
         Raises:
             ApiError: Authentication credentials are missing or invalid The requested resource was not found ``error``
-                is ``Error1PasswordConnectServerActivityApi | RawError``."""
+                is ``Error1PasswordConnectActivityApi | RawError``."""
         return unwrap(
             await self._with_raw_response.list_items(vault_uuid, filter_=filter_, request_options=request_options)
         )
@@ -288,7 +585,7 @@ class AsyncItems:
 
         Raises:
             ApiError: Bad request due to invalid input Authentication credentials are missing or invalid The requested
-                resource was not found ``error`` is ``Error1PasswordConnectServerActivityApi | RawError``."""
+                resource was not found ``error`` is ``Error1PasswordConnectActivityApi | RawError``."""
         return unwrap(
             await self._with_raw_response.patch_item(vault_uuid, item_uuid, body, request_options=request_options)
         )
@@ -316,7 +613,7 @@ class AsyncItems:
 
         Raises:
             ApiError: Bad request due to invalid input Authentication credentials are missing or invalid The requested
-                resource was not found ``error`` is ``Error1PasswordConnectServerActivityApi | RawError``."""
+                resource was not found ``error`` is ``Error1PasswordConnectActivityApi | RawError``."""
         return unwrap(
             await self._with_raw_response.replace_item(vault_uuid, item_uuid, body, request_options=request_options)
         )
@@ -327,6 +624,172 @@ class AsyncItems:
 
 
 class ItemsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
+    def create_vault_item(
+        self,
+        vault_uuid: str,
+        *,
+        body: FullItem | FullItemDict | None = None,
+        request_options: RequestOptionsOrDict | None = None,
+    ) -> ApiResult[FullItem, CreateVaultItemErrorBody]:
+        """Send a ``POST`` request.
+
+        Args:
+            vault_uuid: The UUID of the Vault to create an Item in
+            body: The request body.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
+
+        Returns:
+            An ``ApiResult`` holding the deserialized response or the error body."""
+        return self._client.execute(
+            http_method="POST",
+            url_template=self._server.default_1_password_connect_activity_api("/vaults/{vaultUuid}/items"),
+            path_params=[param[str]("vaultUuid", vault_uuid)],
+            headers=[param[UUID]("Idempotency-Key", uuid4())],
+            body=json_body[FullItem | FullItemDict | None](body),
+            auth_scheme=self._auth.connect_token,
+            decoder=json_decoder[FullItem],
+            error_mapper=create_vault_item_error_mapper,
+            request_options=request_options,
+        )
+
+    def delete_vault_item(
+        self, vault_uuid: str, item_uuid: str, *, request_options: RequestOptionsOrDict | None = None
+    ) -> ApiResult[None, DeleteVaultItemErrorBody]:
+        """Send a ``DELETE`` request.
+
+        Args:
+            vault_uuid: The UUID of the Vault the item is in
+            item_uuid: The UUID of the Item to update
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
+
+        Returns:
+            An ``ApiResult`` holding the deserialized response or the error body."""
+        return self._client.execute(
+            http_method="DELETE",
+            url_template=self._server.default_1_password_connect_activity_api("/vaults/{vaultUuid}/items/{itemUuid}"),
+            path_params=[param[str]("vaultUuid", vault_uuid), param[str]("itemUuid", item_uuid)],
+            headers=[param[UUID]("Idempotency-Key", uuid4())],
+            auth_scheme=self._auth.connect_token,
+            decoder=empty_response,
+            error_mapper=delete_vault_item_error_mapper,
+            request_options=request_options,
+        )
+
+    def get_vault_item_by_id(
+        self, vault_uuid: str, item_uuid: str, *, request_options: RequestOptionsOrDict | None = None
+    ) -> ApiResult[FullItem, GetVaultItemByIdErrorBody]:
+        """Send a ``GET`` request.
+
+        Args:
+            vault_uuid: The UUID of the Vault to fetch Item from
+            item_uuid: The UUID of the Item to fetch
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
+
+        Returns:
+            An ``ApiResult`` holding the deserialized response or the error body."""
+        return self._client.execute(
+            http_method="GET",
+            url_template=self._server.default_1_password_connect_activity_api("/vaults/{vaultUuid}/items/{itemUuid}"),
+            path_params=[param[str]("vaultUuid", vault_uuid), param[str]("itemUuid", item_uuid)],
+            auth_scheme=self._auth.connect_token,
+            decoder=json_decoder[FullItem],
+            error_mapper=get_vault_item_by_id_error_mapper,
+            request_options=request_options,
+        )
+
+    def get_vault_items(
+        self, vault_uuid: str, *, filter_: str | None = None, request_options: RequestOptionsOrDict | None = None
+    ) -> ApiResult[list[Item1PasswordConnectItemsApi], GetVaultItemsErrorBody]:
+        """Send a ``GET`` request.
+
+        Args:
+            vault_uuid: The UUID of the Vault to fetch Items from
+            filter_: Filter the Item collection based on Item name using SCIM eq filter
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
+
+        Returns:
+            An ``ApiResult`` holding the deserialized response or the error body."""
+        return self._client.execute(
+            http_method="GET",
+            url_template=self._server.default_1_password_connect_activity_api("/vaults/{vaultUuid}/items"),
+            path_params=[param[str]("vaultUuid", vault_uuid)],
+            query_params=[param[str | None]("filter", filter_)],
+            auth_scheme=self._auth.connect_token,
+            decoder=json_decoder[list[Item1PasswordConnectItemsApi]],
+            error_mapper=get_vault_items_error_mapper,
+            request_options=request_options,
+        )
+
+    def patch_vault_item(
+        self,
+        vault_uuid: str,
+        item_uuid: str,
+        *,
+        body: list[Patch | PatchDict] | None = None,
+        request_options: RequestOptionsOrDict | None = None,
+    ) -> ApiResult[FullItem, PatchVaultItemErrorBody]:
+        """Applies a modified RFC6902 JSON Patch document to an Item or ItemField. This endpoint only supports ``add``,
+        ``remove`` and ``replace`` operations.
+
+        When modifying a specific ItemField, the ItemField's ID in the ``path`` attribute of the operation object:
+        ``/fields/{fieldId}``
+
+        Args:
+            vault_uuid: The UUID of the Vault the item is in
+            item_uuid: The UUID of the Item to update
+            body: The request body.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
+
+        Returns:
+            An ``ApiResult`` holding the deserialized response or the error body."""
+        return self._client.execute(
+            http_method="PATCH",
+            url_template=self._server.default_1_password_connect_activity_api("/vaults/{vaultUuid}/items/{itemUuid}"),
+            path_params=[param[str]("vaultUuid", vault_uuid), param[str]("itemUuid", item_uuid)],
+            headers=[param[UUID]("Idempotency-Key", uuid4())],
+            body=json_body[list[Patch | PatchDict] | None](body),
+            auth_scheme=self._auth.connect_token,
+            decoder=json_decoder[FullItem],
+            error_mapper=patch_vault_item_error_mapper,
+            request_options=request_options,
+        )
+
+    def update_vault_item(
+        self,
+        vault_uuid: str,
+        item_uuid: str,
+        *,
+        body: FullItem | FullItemDict | None = None,
+        request_options: RequestOptionsOrDict | None = None,
+    ) -> ApiResult[FullItem, UpdateVaultItemErrorBody]:
+        """Send a ``PUT`` request.
+
+        Args:
+            vault_uuid: The UUID of the Item's Vault
+            item_uuid: The UUID of the Item to update
+            body: The request body.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
+
+        Returns:
+            An ``ApiResult`` holding the deserialized response or the error body."""
+        return self._client.execute(
+            http_method="PUT",
+            url_template=self._server.default_1_password_connect_activity_api("/vaults/{vaultUuid}/items/{itemUuid}"),
+            path_params=[param[str]("vaultUuid", vault_uuid), param[str]("itemUuid", item_uuid)],
+            headers=[param[UUID]("Idempotency-Key", uuid4())],
+            body=json_body[FullItem | FullItemDict | None](body),
+            auth_scheme=self._auth.connect_token,
+            decoder=json_decoder[FullItem],
+            error_mapper=update_vault_item_error_mapper,
+            request_options=request_options,
+        )
+
     def create_item(
         self, vault_uuid: UUID, body: FullItem | FullItemDict, *, request_options: RequestOptionsOrDict | None = None
     ) -> ApiResult[FullItem, CreateItemErrorBody]:
@@ -343,11 +806,10 @@ class ItemsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="POST",
-            url_template=self._server.default_1_password_connect_server_activity_api("/v1/vaults/{vaultUuid}/items"),
+            url_template=self._server.default_1_password_connect_activity_api("/v1/vaults/{vaultUuid}/items"),
             path_params=[param[UUID]("vaultUuid", vault_uuid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=json_body[FullItem | FullItemDict](body),
-            auth_scheme=self._auth.bearer_auth_1_password_connect_server_activity_api,
             decoder=json_decoder[FullItem],
             error_mapper=create_item_error_mapper,
             request_options=request_options,
@@ -368,12 +830,11 @@ class ItemsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="DELETE",
-            url_template=self._server.default_1_password_connect_server_activity_api(
+            url_template=self._server.default_1_password_connect_activity_api(
                 "/v1/vaults/{vaultUuid}/items/{itemUuid}"
             ),
             path_params=[param[UUID]("vaultUuid", vault_uuid), param[UUID]("itemUuid", item_uuid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
-            auth_scheme=self._auth.bearer_auth_1_password_connect_server_activity_api,
             decoder=empty_response,
             error_mapper=delete_item_error_mapper,
             request_options=request_options,
@@ -395,11 +856,10 @@ class ItemsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default_1_password_connect_server_activity_api(
+            url_template=self._server.default_1_password_connect_activity_api(
                 "/v1/vaults/{vaultUuid}/items/{itemUuid}"
             ),
             path_params=[param[UUID]("vaultUuid", vault_uuid), param[UUID]("itemUuid", item_uuid)],
-            auth_scheme=self._auth.bearer_auth_1_password_connect_server_activity_api,
             decoder=json_decoder[FullItem],
             error_mapper=get_item_by_id_error_mapper,
             request_options=request_options,
@@ -407,7 +867,7 @@ class ItemsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
 
     def list_items(
         self, vault_uuid: UUID, *, filter_: str | None = None, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[Item1PasswordConnectServerItemsApi], ListItemsErrorBody]:
+    ) -> ApiResult[list[Item1PasswordConnectItemsApi], ListItemsErrorBody]:
         """Returns a list of items stored in the specified vault. Results can be filtered by title using the filter
         query parameter. Each returned item includes basic metadata but not the full item details or field values.
 
@@ -422,11 +882,10 @@ class ItemsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default_1_password_connect_server_activity_api("/v1/vaults/{vaultUuid}/items"),
+            url_template=self._server.default_1_password_connect_activity_api("/v1/vaults/{vaultUuid}/items"),
             path_params=[param[UUID]("vaultUuid", vault_uuid)],
             query_params=[param[str | None]("filter", filter_)],
-            auth_scheme=self._auth.bearer_auth_1_password_connect_server_activity_api,
-            decoder=json_decoder[list[Item1PasswordConnectServerItemsApi]],
+            decoder=json_decoder[list[Item1PasswordConnectItemsApi]],
             error_mapper=list_items_error_mapper,
             request_options=request_options,
         )
@@ -453,13 +912,12 @@ class ItemsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="PATCH",
-            url_template=self._server.default_1_password_connect_server_activity_api(
+            url_template=self._server.default_1_password_connect_activity_api(
                 "/v1/vaults/{vaultUuid}/items/{itemUuid}"
             ),
             path_params=[param[UUID]("vaultUuid", vault_uuid), param[UUID]("itemUuid", item_uuid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=json_body[list[JsonPatch | JsonPatchDict]](body),
-            auth_scheme=self._auth.bearer_auth_1_password_connect_server_activity_api,
             decoder=json_decoder[FullItem],
             error_mapper=patch_item_error_mapper,
             request_options=request_options,
@@ -487,13 +945,12 @@ class ItemsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="PUT",
-            url_template=self._server.default_1_password_connect_server_activity_api(
+            url_template=self._server.default_1_password_connect_activity_api(
                 "/v1/vaults/{vaultUuid}/items/{itemUuid}"
             ),
             path_params=[param[UUID]("vaultUuid", vault_uuid), param[UUID]("itemUuid", item_uuid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=json_body[FullItem | FullItemDict](body),
-            auth_scheme=self._auth.bearer_auth_1_password_connect_server_activity_api,
             decoder=json_decoder[FullItem],
             error_mapper=replace_item_error_mapper,
             request_options=request_options,
@@ -501,6 +958,172 @@ class ItemsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
 
 
 class AsyncItemsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAuthSchemes]):
+    async def create_vault_item(
+        self,
+        vault_uuid: str,
+        *,
+        body: FullItem | FullItemDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> ApiResult[FullItem, CreateVaultItemErrorBody]:
+        """Send a ``POST`` request.
+
+        Args:
+            vault_uuid: The UUID of the Vault to create an Item in
+            body: The request body.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
+
+        Returns:
+            An ``ApiResult`` holding the deserialized response or the error body."""
+        return await self._client.execute(
+            http_method="POST",
+            url_template=self._server.default_1_password_connect_activity_api("/vaults/{vaultUuid}/items"),
+            path_params=[param[str]("vaultUuid", vault_uuid)],
+            headers=[param[UUID]("Idempotency-Key", uuid4())],
+            body=json_body[FullItem | FullItemDict | None](body),
+            auth_scheme=self._auth.connect_token,
+            decoder=async_json_decoder[FullItem],
+            error_mapper=create_vault_item_error_mapper,
+            request_options=request_options,
+        )
+
+    async def delete_vault_item(
+        self, vault_uuid: str, item_uuid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> ApiResult[None, DeleteVaultItemErrorBody]:
+        """Send a ``DELETE`` request.
+
+        Args:
+            vault_uuid: The UUID of the Vault the item is in
+            item_uuid: The UUID of the Item to update
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
+
+        Returns:
+            An ``ApiResult`` holding the deserialized response or the error body."""
+        return await self._client.execute(
+            http_method="DELETE",
+            url_template=self._server.default_1_password_connect_activity_api("/vaults/{vaultUuid}/items/{itemUuid}"),
+            path_params=[param[str]("vaultUuid", vault_uuid), param[str]("itemUuid", item_uuid)],
+            headers=[param[UUID]("Idempotency-Key", uuid4())],
+            auth_scheme=self._auth.connect_token,
+            decoder=async_empty_response,
+            error_mapper=delete_vault_item_error_mapper,
+            request_options=request_options,
+        )
+
+    async def get_vault_item_by_id(
+        self, vault_uuid: str, item_uuid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> ApiResult[FullItem, GetVaultItemByIdErrorBody]:
+        """Send a ``GET`` request.
+
+        Args:
+            vault_uuid: The UUID of the Vault to fetch Item from
+            item_uuid: The UUID of the Item to fetch
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
+
+        Returns:
+            An ``ApiResult`` holding the deserialized response or the error body."""
+        return await self._client.execute(
+            http_method="GET",
+            url_template=self._server.default_1_password_connect_activity_api("/vaults/{vaultUuid}/items/{itemUuid}"),
+            path_params=[param[str]("vaultUuid", vault_uuid), param[str]("itemUuid", item_uuid)],
+            auth_scheme=self._auth.connect_token,
+            decoder=async_json_decoder[FullItem],
+            error_mapper=get_vault_item_by_id_error_mapper,
+            request_options=request_options,
+        )
+
+    async def get_vault_items(
+        self, vault_uuid: str, *, filter_: str | None = None, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> ApiResult[list[Item1PasswordConnectItemsApi], GetVaultItemsErrorBody]:
+        """Send a ``GET`` request.
+
+        Args:
+            vault_uuid: The UUID of the Vault to fetch Items from
+            filter_: Filter the Item collection based on Item name using SCIM eq filter
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
+
+        Returns:
+            An ``ApiResult`` holding the deserialized response or the error body."""
+        return await self._client.execute(
+            http_method="GET",
+            url_template=self._server.default_1_password_connect_activity_api("/vaults/{vaultUuid}/items"),
+            path_params=[param[str]("vaultUuid", vault_uuid)],
+            query_params=[param[str | None]("filter", filter_)],
+            auth_scheme=self._auth.connect_token,
+            decoder=async_json_decoder[list[Item1PasswordConnectItemsApi]],
+            error_mapper=get_vault_items_error_mapper,
+            request_options=request_options,
+        )
+
+    async def patch_vault_item(
+        self,
+        vault_uuid: str,
+        item_uuid: str,
+        *,
+        body: list[Patch | PatchDict] | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> ApiResult[FullItem, PatchVaultItemErrorBody]:
+        """Applies a modified RFC6902 JSON Patch document to an Item or ItemField. This endpoint only supports ``add``,
+        ``remove`` and ``replace`` operations.
+
+        When modifying a specific ItemField, the ItemField's ID in the ``path`` attribute of the operation object:
+        ``/fields/{fieldId}``
+
+        Args:
+            vault_uuid: The UUID of the Vault the item is in
+            item_uuid: The UUID of the Item to update
+            body: The request body.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
+
+        Returns:
+            An ``ApiResult`` holding the deserialized response or the error body."""
+        return await self._client.execute(
+            http_method="PATCH",
+            url_template=self._server.default_1_password_connect_activity_api("/vaults/{vaultUuid}/items/{itemUuid}"),
+            path_params=[param[str]("vaultUuid", vault_uuid), param[str]("itemUuid", item_uuid)],
+            headers=[param[UUID]("Idempotency-Key", uuid4())],
+            body=json_body[list[Patch | PatchDict] | None](body),
+            auth_scheme=self._auth.connect_token,
+            decoder=async_json_decoder[FullItem],
+            error_mapper=patch_vault_item_error_mapper,
+            request_options=request_options,
+        )
+
+    async def update_vault_item(
+        self,
+        vault_uuid: str,
+        item_uuid: str,
+        *,
+        body: FullItem | FullItemDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> ApiResult[FullItem, UpdateVaultItemErrorBody]:
+        """Send a ``PUT`` request.
+
+        Args:
+            vault_uuid: The UUID of the Item's Vault
+            item_uuid: The UUID of the Item to update
+            body: The request body.
+            request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
+                count and statuses.
+
+        Returns:
+            An ``ApiResult`` holding the deserialized response or the error body."""
+        return await self._client.execute(
+            http_method="PUT",
+            url_template=self._server.default_1_password_connect_activity_api("/vaults/{vaultUuid}/items/{itemUuid}"),
+            path_params=[param[str]("vaultUuid", vault_uuid), param[str]("itemUuid", item_uuid)],
+            headers=[param[UUID]("Idempotency-Key", uuid4())],
+            body=json_body[FullItem | FullItemDict | None](body),
+            auth_scheme=self._auth.connect_token,
+            decoder=async_json_decoder[FullItem],
+            error_mapper=update_vault_item_error_mapper,
+            request_options=request_options,
+        )
+
     async def create_item(
         self,
         vault_uuid: UUID,
@@ -521,11 +1144,10 @@ class AsyncItemsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Async
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="POST",
-            url_template=self._server.default_1_password_connect_server_activity_api("/v1/vaults/{vaultUuid}/items"),
+            url_template=self._server.default_1_password_connect_activity_api("/v1/vaults/{vaultUuid}/items"),
             path_params=[param[UUID]("vaultUuid", vault_uuid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=json_body[FullItem | FullItemDict](body),
-            auth_scheme=self._auth.bearer_auth_1_password_connect_server_activity_api,
             decoder=async_json_decoder[FullItem],
             error_mapper=create_item_error_mapper,
             request_options=request_options,
@@ -546,12 +1168,11 @@ class AsyncItemsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Async
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="DELETE",
-            url_template=self._server.default_1_password_connect_server_activity_api(
+            url_template=self._server.default_1_password_connect_activity_api(
                 "/v1/vaults/{vaultUuid}/items/{itemUuid}"
             ),
             path_params=[param[UUID]("vaultUuid", vault_uuid), param[UUID]("itemUuid", item_uuid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
-            auth_scheme=self._auth.bearer_auth_1_password_connect_server_activity_api,
             decoder=async_empty_response,
             error_mapper=delete_item_error_mapper,
             request_options=request_options,
@@ -573,11 +1194,10 @@ class AsyncItemsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Async
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default_1_password_connect_server_activity_api(
+            url_template=self._server.default_1_password_connect_activity_api(
                 "/v1/vaults/{vaultUuid}/items/{itemUuid}"
             ),
             path_params=[param[UUID]("vaultUuid", vault_uuid), param[UUID]("itemUuid", item_uuid)],
-            auth_scheme=self._auth.bearer_auth_1_password_connect_server_activity_api,
             decoder=async_json_decoder[FullItem],
             error_mapper=get_item_by_id_error_mapper,
             request_options=request_options,
@@ -585,7 +1205,7 @@ class AsyncItemsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Async
 
     async def list_items(
         self, vault_uuid: UUID, *, filter_: str | None = None, request_options: AsyncRequestOptionsOrDict | None = None
-    ) -> ApiResult[list[Item1PasswordConnectServerItemsApi], ListItemsErrorBody]:
+    ) -> ApiResult[list[Item1PasswordConnectItemsApi], ListItemsErrorBody]:
         """Returns a list of items stored in the specified vault. Results can be filtered by title using the filter
         query parameter. Each returned item includes basic metadata but not the full item details or field values.
 
@@ -600,11 +1220,10 @@ class AsyncItemsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Async
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default_1_password_connect_server_activity_api("/v1/vaults/{vaultUuid}/items"),
+            url_template=self._server.default_1_password_connect_activity_api("/v1/vaults/{vaultUuid}/items"),
             path_params=[param[UUID]("vaultUuid", vault_uuid)],
             query_params=[param[str | None]("filter", filter_)],
-            auth_scheme=self._auth.bearer_auth_1_password_connect_server_activity_api,
-            decoder=async_json_decoder[list[Item1PasswordConnectServerItemsApi]],
+            decoder=async_json_decoder[list[Item1PasswordConnectItemsApi]],
             error_mapper=list_items_error_mapper,
             request_options=request_options,
         )
@@ -631,13 +1250,12 @@ class AsyncItemsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Async
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="PATCH",
-            url_template=self._server.default_1_password_connect_server_activity_api(
+            url_template=self._server.default_1_password_connect_activity_api(
                 "/v1/vaults/{vaultUuid}/items/{itemUuid}"
             ),
             path_params=[param[UUID]("vaultUuid", vault_uuid), param[UUID]("itemUuid", item_uuid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=json_body[list[JsonPatch | JsonPatchDict]](body),
-            auth_scheme=self._auth.bearer_auth_1_password_connect_server_activity_api,
             decoder=async_json_decoder[FullItem],
             error_mapper=patch_item_error_mapper,
             request_options=request_options,
@@ -665,13 +1283,12 @@ class AsyncItemsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Async
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="PUT",
-            url_template=self._server.default_1_password_connect_server_activity_api(
+            url_template=self._server.default_1_password_connect_activity_api(
                 "/v1/vaults/{vaultUuid}/items/{itemUuid}"
             ),
             path_params=[param[UUID]("vaultUuid", vault_uuid), param[UUID]("itemUuid", item_uuid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=json_body[FullItem | FullItemDict](body),
-            auth_scheme=self._auth.bearer_auth_1_password_connect_server_activity_api,
             decoder=async_json_decoder[FullItem],
             error_mapper=replace_item_error_mapper,
             request_options=request_options,

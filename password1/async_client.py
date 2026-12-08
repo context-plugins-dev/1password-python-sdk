@@ -71,7 +71,8 @@ class AsyncPassword1Client(BasePassword1Client[AsyncRawClient]):
         hooks: Sequence[AsyncSdkHook] | AsyncSdkHooksDict | None = None,
         custom_async_http_client: AsyncHttpClient | None = None,
         bearer_auth: str | Callable[[], Awaitable[str]] | None = None,
-        bearer_auth_1_password_connect_server_activity_api: str | Callable[[], Awaitable[str]] | None = None,
+        connect_token: str | Callable[[], Awaitable[str]] | None = None,
+        bearer_auth_1_password_connect_activity_api: str | Callable[[], Awaitable[str]] | None = None,
         oauth2_authorization_code: AsyncAuthorizationCodeCredentialsOrDict[Oauth2AuthorizationCodeScope] | None = None,
         oauth2_authorization_code_token_source: (
             AsyncRefreshableTokenSource[AsyncAuthorizationCodeCredentials[Oauth2AuthorizationCodeScope]] | None
@@ -103,9 +104,11 @@ class AsyncPassword1Client(BasePassword1Client[AsyncRawClient]):
         )
         if bearer_auth is None:
             bearer_auth = os.environ.get("PASSWORD1_BEARER_AUTH", "").strip() or None
-        if bearer_auth_1_password_connect_server_activity_api is None:
-            bearer_auth_1_password_connect_server_activity_api = os.environ.get(
-                "PASSWORD1_BEARER_AUTH_1_PASSWORD_CONNECT_SERVER_ACTIVITY_API", ""
+        if connect_token is None:
+            connect_token = os.environ.get("PASSWORD1_CONNECT_TOKEN", "").strip() or None
+        if bearer_auth_1_password_connect_activity_api is None:
+            bearer_auth_1_password_connect_activity_api = os.environ.get(
+                "PASSWORD1_BEARER_AUTH_1_PASSWORD_CONNECT_ACTIVITY_API", ""
             ).strip() or None
         if oauth2_client_credentials is None:
             oauth2_client_credentials = ClientCredentials[Oauth2ClientCredentialsScope].from_environment(
@@ -121,10 +124,15 @@ class AsyncPassword1Client(BasePassword1Client[AsyncRawClient]):
             bearer_auth=(
                 AsyncBearerAuthScheme(bearer_auth) if bearer_auth is not None else UnconfiguredAuthScheme("bearer_auth")
             ),
-            bearer_auth_1_password_connect_server_activity_api=(
-                AsyncBearerAuthScheme(bearer_auth_1_password_connect_server_activity_api)
-                if bearer_auth_1_password_connect_server_activity_api is not None
-                else UnconfiguredAuthScheme("bearer_auth_1_password_connect_server_activity_api")
+            connect_token=(
+                AsyncBearerAuthScheme(connect_token)
+                if connect_token is not None
+                else UnconfiguredAuthScheme("connect_token")
+            ),
+            bearer_auth_1_password_connect_activity_api=(
+                AsyncBearerAuthScheme(bearer_auth_1_password_connect_activity_api)
+                if bearer_auth_1_password_connect_activity_api is not None
+                else UnconfiguredAuthScheme("bearer_auth_1_password_connect_activity_api")
             ),
             oauth2_authorization_code=(
                 AsyncOAuth2RefreshableScheme(

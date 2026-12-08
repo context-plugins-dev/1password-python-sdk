@@ -13,8 +13,8 @@ class Server:
     def default(self, path: str) -> UrlTemplate:
         return self.config.default.resolve(path)
 
-    def default_1_password_connect_server_activity_api(self, path: str) -> UrlTemplate:
-        return self.config.default_1_password_connect_server_activity_api.resolve(path)
+    def default_1_password_connect_activity_api(self, path: str) -> UrlTemplate:
+        return self.config.default_1_password_connect_activity_api.resolve(path)
 
     def default_saa_s_manager_applications_api(self, path: str) -> UrlTemplate:
         return self.config.default_saa_s_manager_applications_api.resolve(path)
@@ -24,3 +24,6 @@ class Server:
 
     def default_1_password_events_audit_events_api(self, path: str) -> UrlTemplate:
         return self.config.default_1_password_events_audit_events_api.resolve(path)
+
+    def secondary_1_password_connect_health_api(self, path: str) -> UrlTemplate:
+        return self.config.secondary_1_password_connect_health_api.resolve(path)

@@ -4,8 +4,8 @@ from pydantic import ConfigDict, Field
 from typing_extensions import NotRequired, TypedDict
 
 from ..core import UNSET, Optional, SdkBaseModel
-from .app_account import AppAccount, AppAccountDict
-from .enums.status_saa_s_manager_applications_api import StatusSaaSManagerApplicationsApiOrStr
+from .app_account_saa_s_manager_people_api import AppAccountSaaSManagerPeopleApi, AppAccountSaaSManagerPeopleApiDict
+from .enums.status_app import StatusAppOrStr
 
 
 class PersonApp(SdkBaseModel):
@@ -19,15 +19,15 @@ class PersonApp(SdkBaseModel):
     name: Optional[str] = UNSET
     """The application name"""
 
-    status: Optional[StatusSaaSManagerApplicationsApiOrStr] = UNSET
+    status: Optional[StatusAppOrStr] = UNSET
     """The application's status in SaaS Manager."""
 
-    app_user: Optional[AppAccount] = Field(default=UNSET, alias="appUser")
+    app_user: Optional[AppAccountSaaSManagerPeopleApi] = Field(default=UNSET, alias="appUser")
     """The person's account on the application"""
 
 
 class PersonAppDict(TypedDict):
     id: NotRequired[str]
     name: NotRequired[str]
-    status: NotRequired[StatusSaaSManagerApplicationsApiOrStr]
-    app_user: NotRequired[AppAccountDict]
+    status: NotRequired[StatusAppOrStr]
+    app_user: NotRequired[AppAccountSaaSManagerPeopleApiDict]

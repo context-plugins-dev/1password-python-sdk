@@ -5,8 +5,6 @@ from ...core import open_enum_validator
 
 
 class Category(str, Enum):
-    """The category of the item."""
-
     LOGIN = "LOGIN"
     PASSWORD = "PASSWORD"
     API_CREDENTIAL = "API_CREDENTIAL"

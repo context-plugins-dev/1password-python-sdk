@@ -9,7 +9,8 @@ from .core import AsyncAuthScheme, AuthScheme
 @dataclass(frozen=True, slots=True, kw_only=True)
 class AuthSchemes:
     bearer_auth: AuthScheme
-    bearer_auth_1_password_connect_server_activity_api: AuthScheme
+    connect_token: AuthScheme
+    bearer_auth_1_password_connect_activity_api: AuthScheme
     oauth2_authorization_code: AuthScheme
     oauth2_client_credentials: AuthScheme
     client_basic_auth: AuthScheme
@@ -18,7 +19,8 @@ class AuthSchemes:
 @dataclass(frozen=True, slots=True, kw_only=True)
 class AsyncAuthSchemes:
     bearer_auth: AsyncAuthScheme
-    bearer_auth_1_password_connect_server_activity_api: AsyncAuthScheme
+    connect_token: AsyncAuthScheme
+    bearer_auth_1_password_connect_activity_api: AsyncAuthScheme
     oauth2_authorization_code: AsyncAuthScheme
     oauth2_client_credentials: AsyncAuthScheme
     client_basic_auth: AsyncAuthScheme

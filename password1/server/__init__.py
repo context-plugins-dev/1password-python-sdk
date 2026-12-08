@@ -1,13 +1,15 @@
 from .server import Server
 from .server_config import (
-    Default1PasswordConnectServerActivityApiConfig,
-    Default1PasswordConnectServerActivityApiConfigDict,
+    Default1PasswordConnectActivityApiConfig,
+    Default1PasswordConnectActivityApiConfigDict,
     Default1PasswordEventsAuditEventsApiConfig,
     Default1PasswordEventsAuditEventsApiConfigDict,
     DefaultConfig,
     DefaultConfigDict,
     DefaultSaaSManagerApplicationsApiConfig,
     DefaultSaaSManagerApplicationsApiConfigDict,
+    Secondary1PasswordConnectHealthApiConfig,
+    Secondary1PasswordConnectHealthApiConfigDict,
     SecondaryConfig,
     SecondaryConfigDict,
     ServerConfig,
@@ -16,14 +18,16 @@ from .server_config import (
 )
 
 __all__ = [
-    "Default1PasswordConnectServerActivityApiConfig",
-    "Default1PasswordConnectServerActivityApiConfigDict",
+    "Default1PasswordConnectActivityApiConfig",
+    "Default1PasswordConnectActivityApiConfigDict",
     "Default1PasswordEventsAuditEventsApiConfig",
     "Default1PasswordEventsAuditEventsApiConfigDict",
     "DefaultConfig",
     "DefaultConfigDict",
     "DefaultSaaSManagerApplicationsApiConfig",
     "DefaultSaaSManagerApplicationsApiConfigDict",
+    "Secondary1PasswordConnectHealthApiConfig",
+    "Secondary1PasswordConnectHealthApiConfigDict",
     "SecondaryConfig",
     "SecondaryConfigDict",
     "Server",

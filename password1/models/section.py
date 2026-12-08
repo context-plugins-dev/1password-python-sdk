@@ -6,15 +6,10 @@ from ..core import UNSET, Optional, SdkBaseModel
 
 
 class Section(SdkBaseModel):
-    """Represents a section within an item used to organize fields into logical groups."""
+    """For files that are in a section, this field describes the section."""
 
     id: Optional[str] = UNSET
-    """The unique identifier for the section."""
-
-    label: Optional[str] = UNSET
-    """The human-readable label for the section."""
 
 
 class SectionDict(TypedDict):
     id: NotRequired[str]
-    label: NotRequired[str]

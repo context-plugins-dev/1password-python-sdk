@@ -8,16 +8,15 @@ from .enums.character_set import CharacterSetOrStr
 
 
 class GeneratorRecipe(SdkBaseModel):
-    """Configuration for generating a random value for a field, such as password length and character types."""
+    """The recipe is used in conjunction with the "generate" property to set the character set used to generate a new
+    secure value"""
 
-    length: Optional[int] = UNSET
-    """The length of the generated value."""
+    length: int = 32
+    """Length of the generated value"""
 
     character_sets: Optional[list[CharacterSetOrStr]] = Field(default=UNSET, alias="characterSets")
-    """The character sets to use when generating the value."""
-
     exclude_characters: Optional[str] = Field(default=UNSET, alias="excludeCharacters")
-    """Characters to exclude from the generated value."""
+    """List of all characters that should be excluded from generated passwords."""
 
 
 class GeneratorRecipeDict(TypedDict):

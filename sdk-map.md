@@ -35,7 +35,8 @@ def prompt(url: str) -> str:
 
 client = Password1Client(
     bearer_auth="YOUR_BEARER_TOKEN",
-    bearer_auth_1_password_connect_server_activity_api="YOUR_BEARER_TOKEN",
+    connect_token="YOUR_BEARER_TOKEN",
+    bearer_auth_1_password_connect_activity_api="YOUR_BEARER_TOKEN",
     oauth2_authorization_code=AuthorizationCodeCredentials[Oauth2AuthorizationCodeScope](
         client_id="YOUR_CLIENT_ID", redirect_uri="YOUR_REDIRECT_URI", prompt_for_authorization_code=prompt
     ),
@@ -70,7 +71,8 @@ async def prompt(url: str) -> str:
 async def main() -> None:
     client = AsyncPassword1Client(
         bearer_auth="YOUR_BEARER_TOKEN",
-        bearer_auth_1_password_connect_server_activity_api="YOUR_BEARER_TOKEN",
+        connect_token="YOUR_BEARER_TOKEN",
+        bearer_auth_1_password_connect_activity_api="YOUR_BEARER_TOKEN",
         oauth2_authorization_code=AsyncAuthorizationCodeCredentials[Oauth2AuthorizationCodeScope](
             client_id="YOUR_CLIENT_ID", redirect_uri="YOUR_REDIRECT_URI", prompt_for_authorization_code=prompt
         ),
@@ -106,7 +108,8 @@ Every API group is a property on the client (e.g. `client.accounts`). Every cons
 | `custom_http_client` | `HttpClient \| None` | — | `None` |
 | `custom_async_http_client` | — | `AsyncHttpClient \| None` | `None` |
 | `bearer_auth` | `str \| Callable[[], str] \| None` | `str \| Callable[[], Awaitable[str]] \| None` | `None` |
-| `bearer_auth_1_password_connect_server_activity_api` | `str \| Callable[[], str] \| None` | `str \| Callable[[], Awaitable[str]] \| None` | `None` |
+| `connect_token` | `str \| Callable[[], str] \| None` | `str \| Callable[[], Awaitable[str]] \| None` | `None` |
+| `bearer_auth_1_password_connect_activity_api` | `str \| Callable[[], str] \| None` | `str \| Callable[[], Awaitable[str]] \| None` | `None` |
 | `oauth2_authorization_code` | `AuthorizationCodeCredentialsOrDict[Oauth2AuthorizationCodeScope] \| None` | `AsyncAuthorizationCodeCredentialsOrDict[Oauth2AuthorizationCodeScope] \| None` | `None` |
 | `oauth2_authorization_code_token_source` | `RefreshableTokenSource[AuthorizationCodeCredentials[Oauth2AuthorizationCodeScope]] \| None` | `AsyncRefreshableTokenSource[AsyncAuthorizationCodeCredentials[Oauth2AuthorizationCodeScope]] \| None` | `None` |
 | `oauth2_client_credentials` | `ClientCredentialsOrDict[Oauth2ClientCredentialsScope] \| None` | `ClientCredentialsOrDict[Oauth2ClientCredentialsScope] \| None` | `None` |
@@ -225,7 +228,9 @@ Typed error bodies (the arms of a Case A alias) are ordinary models — no speci
 try:
     response = client.accounts.create_partner_account(
         CreateAccountRequest(
-            account_uid="some example string", account_type=AccountType.I_, domain="some example string"
+            account_uid="some example string",
+            account_type=AccountTypeCreateAccountRequest.I_,
+            domain="some example string",
         ),
     )
 except ApiError as e:
@@ -259,11 +264,11 @@ except Exception as e:
     raise e
 ```
 
-**Raw (`.with_raw_response`) variants: present on every operation** — the same call returns `ApiResult` instead of raising, with the same body on `Failure.error`. Of **66 operations**, **60 are Case A (typed)** and **6 are Case B (raw)**.
+**Raw (`.with_raw_response`) variants: present on every operation** — the same call returns `ApiResult` instead of raising, with the same body on `Failure.error`. Of **78 operations**, **72 are Case A (typed)** and **6 are Case B (raw)**.
 
 ---
 
-## Operations — by controller (20 pages, 66 operations)
+## Operations — by controller (20 pages, 78 operations)
 
 Each links to a sub-page with one block per operation, headed by its full accessor path: the HTTP verb and route (for a mock, a raw request or a provider-side log — never reconstruct it from the method name), the sync parsed signature with its required positional parameters, each parameter's role and — where it differs — wire name, both return types, and its error case — **Case A** names the alias and the status each arm maps from, **Case B** names `RawError`. Every block also carries a **Type sources** table — every *generated* type it names, with the module that declares it. A runtime type — a file alias, a date/time or byte converter — is not listed there.
 
@@ -286,37 +291,37 @@ Sub-pages chunk per `###` block: each block is self-contained given the table ab
 | Controller | Class | Ops | Page |
 | --- | --- | --- | --- |
 | `client.accounts` | `Accounts` / `AsyncAccounts` | 4 | [map/operations/accounts.md](map/operations/accounts.md) |
-| `client.activity` | `Activity` / `AsyncActivity` | 1 | [map/operations/activity.md](map/operations/activity.md) |
+| `client.activity` | `Activity` / `AsyncActivity` | 2 | [map/operations/activity.md](map/operations/activity.md) |
 | `client.applications` | `Applications` / `AsyncApplications` | 7 | [map/operations/applications.md](map/operations/applications.md) |
 | `client.audit_events` | `AuditEvents` / `AsyncAuditEvents` | 1 | [map/operations/audit_events.md](map/operations/audit_events.md) |
 | `client.audit_log` | `AuditLog` / `AsyncAuditLog` | 1 | [map/operations/audit_log.md](map/operations/audit_log.md) |
 | `client.authentication` | `Authentication` / `AsyncAuthentication` | 2 | [map/operations/authentication.md](map/operations/authentication.md) |
 | `client.contracts` | `Contracts` / `AsyncContracts` | 4 | [map/operations/contracts.md](map/operations/contracts.md) |
 | `client.devices` | `Devices` / `AsyncDevices` | 6 | [map/operations/devices.md](map/operations/devices.md) |
-| `client.files` | `Files` / `AsyncFiles` | 3 | [map/operations/files.md](map/operations/files.md) |
+| `client.files` | `Files` / `AsyncFiles` | 6 | [map/operations/files.md](map/operations/files.md) |
 | `client.health` | `Health` / `AsyncHealth` | 2 | [map/operations/health.md](map/operations/health.md) |
 | `client.introspection` | `Introspection` / `AsyncIntrospection` | 1 | [map/operations/introspection.md](map/operations/introspection.md) |
 | `client.item_usages` | `ItemUsages` / `AsyncItemUsages` | 1 | [map/operations/item_usages.md](map/operations/item_usages.md) |
-| `client.items` | `Items` / `AsyncItems` | 6 | [map/operations/items.md](map/operations/items.md) |
+| `client.items` | `Items` / `AsyncItems` | 12 | [map/operations/items.md](map/operations/items.md) |
 | `client.metrics` | `Metrics` / `AsyncMetrics` | 1 | [map/operations/metrics.md](map/operations/metrics.md) |
 | `client.people` | `People` / `AsyncPeople` | 5 | [map/operations/people.md](map/operations/people.md) |
 | `client.scim` | `Scim` / `AsyncScim` | 8 | [map/operations/scim.md](map/operations/scim.md) |
 | `client.sign_in_attempts` | `SignInAttempts` / `AsyncSignInAttempts` | 1 | [map/operations/sign_in_attempts.md](map/operations/sign_in_attempts.md) |
 | `client.teams` | `Teams` / `AsyncTeams` | 5 | [map/operations/teams.md](map/operations/teams.md) |
-| `client.vaults` | `Vaults` / `AsyncVaults` | 2 | [map/operations/vaults.md](map/operations/vaults.md) |
+| `client.vaults` | `Vaults` / `AsyncVaults` | 4 | [map/operations/vaults.md](map/operations/vaults.md) |
 | `client.workflows` | `Workflows` / `AsyncWorkflows` | 5 | [map/operations/workflows.md](map/operations/workflows.md) |
 
 ---
 
 ## Models — where they live, how to build them
 
-**Shapes live only in the source.** Every module under `password1/models/` declares one type plus its input companion, and every module under `password1/errors/` one alias plus the mapper that builds it; no two share a name. Take a type's module from the operation's **Type sources** table. When no retrieved chunk names it, the module is the type name in snake_case under the kind's directory below (`ApiRequest` ↔ `api_request.py`; an error alias drops its `Body` suffix: `CreateItemErrorBody` ↔ `create_item_error.py`). Never grep for a type.
+**Shapes live only in the source.** Every module under `password1/models/` declares one type plus its input companion, and every module under `password1/errors/` one alias plus the mapper that builds it; no two share a name. Take a type's module from the operation's **Type sources** table. When no retrieved chunk names it, the module is the type name in snake_case under the kind's directory below (`ApiRequest` ↔ `api_request.py`; an error alias drops its `Body` suffix: `CreateVaultItemErrorBody` ↔ `create_vault_item_error.py`). Never grep for a type.
 
 | Group | Count | Directory (module = `<type_name>.py`) |
 | --- | --- | --- |
-| Models (`SdkBaseModel` pydantic classes) | 125 | `password1/models/` |
-| Enums (`Enum` over `str`) — Python member names + wire values | 33 | `password1/models/enums/` |
-| Error aliases (one per Case A operation) | 60 | `password1/errors/` |
+| Models (`SdkBaseModel` pydantic classes) | 139 | `password1/models/` |
+| Enums (`Enum` over `str`) — Python member names + wire values | 37 | `password1/models/enums/` |
+| Error aliases (one per Case A operation) | 72 | `password1/errors/` |
 
 Conventions: a model is a `SdkBaseModel` (pydantic) class; a field whose wire name differs from its Python name carries it as `Field(alias=…)` (`request_id` ↔ `"requestId"`) — read the alias off the field rather than deriving it. An omittable field is annotated `Optional[T]` and defaults to `UNSET`, and one that may also be explicitly null is `OptionalNullable[T]`; both come from `core` and neither is `typing.Optional` — there is no `None` arm unless the spec declared the property nullable, so passing `None` to the first is a type error rather than a value that serializes.
 
@@ -339,7 +344,9 @@ Import paths by content type (`from <package> import <Name>`):
 
 **Bearer token.** Pass `bearer_auth="<token>"`, or a function returning it. A function is called on every request (an `async def` on the async client) and must return the credential: one that returns `None` or an empty string raises `AuthSchemeError` before anything is sent, as an empty string passed directly does. Left unset in code, it is read from `PASSWORD1_BEARER_AUTH`.
 
-**Bearer token.** Pass `bearer_auth_1_password_connect_server_activity_api="<token>"`, or a function returning it. A function is called on every request (an `async def` on the async client) and must return the credential: one that returns `None` or an empty string raises `AuthSchemeError` before anything is sent, as an empty string passed directly does. Left unset in code, it is read from `PASSWORD1_BEARER_AUTH_1_PASSWORD_CONNECT_SERVER_ACTIVITY_API`.
+**Bearer token.** Pass `connect_token="<token>"`, or a function returning it. A function is called on every request (an `async def` on the async client) and must return the credential: one that returns `None` or an empty string raises `AuthSchemeError` before anything is sent, as an empty string passed directly does. Left unset in code, it is read from `PASSWORD1_CONNECT_TOKEN`.
+
+**Bearer token.** Pass `bearer_auth_1_password_connect_activity_api="<token>"`, or a function returning it. A function is called on every request (an `async def` on the async client) and must return the credential: one that returns `None` or an empty string raises `AuthSchemeError` before anything is sent, as an empty string passed directly does. Left unset in code, it is read from `PASSWORD1_BEARER_AUTH_1_PASSWORD_CONNECT_ACTIVITY_API`.
 
 **OAuth2 (authorization code).** Pass `oauth2_authorization_code` your client id, redirect URI and authorization code; authorization is at `/connect/authorize` and tokens come from `/connect/token`, both on the `default_saa_s_manager_applications_api` server. Scopes are the `Oauth2AuthorizationCodeScope` alias. With no `scopes` set it asks for every declared one: `Apps.Read`, `Apps.Users.Read`, `Apps.Write`, `Assets.Read`, `Assets.Write`, `AuditLog.Read`, `Contracts.Read`, `Contracts.Write`, `People.Read`, `People.Write`, `Users.Read`, `Users.Write`, `Workflows.Read`, `Workflows.Runs.Read`, `Workflows.Runs.Execute`, `Workflows.Runs.ReadSecrets`, `offline_access`. It reads no environment variable: its prompt is a function.
 
@@ -357,15 +364,16 @@ A credential an operation requires but you did not configure fails that call wit
 
 **One environment.** The spec declares a single environment, so no `environment` keyword exists and there is nothing to select.
 
-**5 servers.** Base-URL templates and override points (`password1/server/server_config.py`):
+**6 servers.** Base-URL templates and override points (`password1/server/server_config.py`):
 
 | Server | Base URL | Override point |
 | --- | --- | --- |
 | `default` | `https://billing.b5test.eu/api/v1` | `{"default": {"base_url": …}}` |
-| `default_1_password_connect_server_activity_api` | `http://localhost:8080` | `{"default_1_password_connect_server_activity_api": {"base_url": …}}` |
+| `default_1_password_connect_activity_api` | `http://localhost:8080/v1` | `{"default_1_password_connect_activity_api": {"base_url": …}}` |
 | `default_saa_s_manager_applications_api` | `https://app.trelica.com` | `{"default_saa_s_manager_applications_api": {"base_url": …}}` |
 | `secondary` | `https://eu.trelica.com` | `{"secondary": {"base_url": …}}` |
 | `default_1_password_events_audit_events_api` | `https://events.1password.com` | `{"default_1_password_events_audit_events_api": {"base_url": …}}` |
+| `secondary_1_password_connect_health_api` | `http://localhost:8080` | `{"secondary_1_password_connect_health_api": {"base_url": …}}` |
 
 Override any of these by passing `server_config=` a dict nested exactly as the columns above read — `{"default": {"base_url": …}}` — with each row's variables sitting beside its `base_url`.
 

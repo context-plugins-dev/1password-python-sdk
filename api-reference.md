@@ -35,7 +35,9 @@ Creates a new third-party partner billing account for a customer through the par
 try:
     response = client.accounts.create_partner_account(
         CreateAccountRequest(
-            account_uid="some example string", account_type=AccountType.I_, domain="some example string"
+            account_uid="some example string",
+            account_type=AccountTypeCreateAccountRequest.I_,
+            domain="some example string",
         ),
     )
     # TODO: Handle 'response' of type Account
@@ -49,7 +51,9 @@ except ApiError as e:
 try:
     response = await async_client.accounts.create_partner_account(
         CreateAccountRequest(
-            account_uid="some example string", account_type=AccountType.I_, domain="some example string"
+            account_uid="some example string",
+            account_type=AccountTypeCreateAccountRequest.I_,
+            domain="some example string",
         ),
     )
     # TODO: Handle 'response' of type Account
@@ -344,6 +348,88 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 > Source: [Activity](password1/apis/activity.py)
 
 <details>
+<summary><code>def get_api_activity(*, limit: int | None = 50, offset: int | None = 0, request_options: RequestOptionsOrDict | None = None) -> list[ApiRequest]</code></summary>
+
+<dl>
+<dd>
+
+### Description
+
+<dl>
+<dd>
+
+Send a `GET` request.
+
+</dd>
+</dl>
+
+### Usage
+
+<dl>
+<dd>
+
+**Sync**
+
+```python
+try:
+    response = client.activity.get_api_activity(limit=10, offset=50)
+    # TODO: Handle 'response' of type list[ApiRequest]
+except ApiError as e:
+    ...  # TODO: Handle 'e.error' of type GetApiActivityErrorBody
+```
+
+**Async**
+
+```python
+try:
+    response = await async_client.activity.get_api_activity(limit=10, offset=50)
+    # TODO: Handle 'response' of type list[ApiRequest]
+except ApiError as e:
+    ...  # TODO: Handle 'e.error' of type GetApiActivityErrorBody
+```
+
+</dd>
+</dl>
+
+### Parameters
+
+<dl>
+<dd>
+
+| Name | Type | Description |
+| --- | --- | --- |
+| <code>limit</code> | <code>int \| None</code> | How many API Events should be retrieved in a single request.<br>**Default**: <code>50</code> |
+| <code>offset</code> | <code>int \| None</code> | How far into the collection of API Events should the response start<br>**Default**: <code>0</code> |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](password1/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
+
+</dd>
+</dl>
+
+### Response
+
+<dl>
+<dd>
+
+**OnSuccess**: <code>list&#91;[ApiRequest](password1/models/api_request.py)&#93;</code> -- OK
+
+**OnError**: <code>[ApiError](password1/core/exceptions.py)&#91;[GetApiActivityErrorBody](password1/errors/get_api_activity_error.py)&#93;</code>
+
+Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
+
+| Status | `error` is |
+| --- | --- |
+| 401 | <code>[ErrorResponse](password1/models/error_response.py)</code> |
+| anything unmapped | <code>[RawError](password1/core/results.py)</code> |
+
+</dd>
+</dl>
+
+</dd>
+</dl>
+
+</details>
+
+<details>
 <summary><code>def list_activity(*, limit: int | None = 50, offset: int | None = 0, request_options: RequestOptionsOrDict | None = None) -> list[ApiRequest]</code></summary>
 
 <dl>
@@ -414,7 +500,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 
 | Status | `error` is |
 | --- | --- |
-| 401 | <code>[Error1PasswordConnectServerActivityApi](password1/models/error1_password_connect_server_activity_api.py)</code> |
+| 401 | <code>[Error1PasswordConnectActivityApi](password1/models/error1_password_connect_activity_api.py)</code> |
 | anything unmapped | <code>[RawError](password1/core/results.py)</code> |
 
 </dd>
@@ -2305,6 +2391,278 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 > Source: [Files](password1/apis/files.py)
 
 <details>
+<summary><code>def download_file_by_id(vault_uuid: UUID, item_uuid: UUID, file_uuid: str, *, request_options: RequestOptionsOrDict | None = None) -> FileResponse</code></summary>
+
+<dl>
+<dd>
+
+### Description
+
+<dl>
+<dd>
+
+Send a `GET` request.
+
+</dd>
+</dl>
+
+### Usage
+
+<dl>
+<dd>
+
+**Sync**
+
+```python
+try:
+    response = client.files.download_file_by_id(
+        UUID("00000000-0000-0000-0000-000000000000"),
+        UUID("00000000-0000-0000-0000-000000000000"),
+        "some example string",
+    )
+    # TODO: Handle 'response' of type FileResponse
+except ApiError as e:
+    ...  # TODO: Handle 'e.error' of type DownloadFileByIdErrorBody
+```
+
+**Async**
+
+```python
+try:
+    response = await async_client.files.download_file_by_id(
+        UUID("00000000-0000-0000-0000-000000000000"),
+        UUID("00000000-0000-0000-0000-000000000000"),
+        "some example string",
+    )
+    # TODO: Handle 'response' of type AsyncFileResponse
+except ApiError as e:
+    ...  # TODO: Handle 'e.error' of type DownloadFileByIdErrorBody
+```
+
+</dd>
+</dl>
+
+### Parameters
+
+<dl>
+<dd>
+
+| Name | Type | Description |
+| --- | --- | --- |
+| <code>vault_uuid</code> | <code>UUID</code> | The UUID of the Vault the item is in |
+| <code>item_uuid</code> | <code>UUID</code> | The UUID of the Item the File is in |
+| <code>file_uuid</code> | <code>str</code> | UUID of the file to get content from |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](password1/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
+
+</dd>
+</dl>
+
+### Response
+
+<dl>
+<dd>
+
+**OnSuccess**: <code>FileResponse</code> -- Success
+
+**OnError**: <code>[ApiError](password1/core/exceptions.py)&#91;[DownloadFileByIdErrorBody](password1/errors/download_file_by_id_error.py)&#93;</code>
+
+Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
+
+| Status | `error` is |
+| --- | --- |
+| 401, 404 | <code>[ErrorResponse](password1/models/error_response.py)</code> |
+| anything unmapped | <code>[RawError](password1/core/results.py)</code> |
+
+</dd>
+</dl>
+
+</dd>
+</dl>
+
+</details>
+
+<details>
+<summary><code>def get_details_of_file_by_id(vault_uuid: UUID, item_uuid: UUID, file_uuid: UUID, *, inline_files: bool | None = None, request_options: RequestOptionsOrDict | None = None) -> File</code></summary>
+
+<dl>
+<dd>
+
+### Description
+
+<dl>
+<dd>
+
+Send a `GET` request.
+
+</dd>
+</dl>
+
+### Usage
+
+<dl>
+<dd>
+
+**Sync**
+
+```python
+try:
+    response = client.files.get_details_of_file_by_id(
+        UUID("00000000-0000-0000-0000-000000000000"),
+        UUID("00000000-0000-0000-0000-000000000000"),
+        UUID("00000000-0000-0000-0000-000000000000"),
+        inline_files=True,
+    )
+    # TODO: Handle 'response' of type File
+except ApiError as e:
+    ...  # TODO: Handle 'e.error' of type GetDetailsOfFileByIdErrorBody
+```
+
+**Async**
+
+```python
+try:
+    response = await async_client.files.get_details_of_file_by_id(
+        UUID("00000000-0000-0000-0000-000000000000"),
+        UUID("00000000-0000-0000-0000-000000000000"),
+        UUID("00000000-0000-0000-0000-000000000000"),
+        inline_files=True,
+    )
+    # TODO: Handle 'response' of type File
+except ApiError as e:
+    ...  # TODO: Handle 'e.error' of type GetDetailsOfFileByIdErrorBody
+```
+
+</dd>
+</dl>
+
+### Parameters
+
+<dl>
+<dd>
+
+| Name | Type | Description |
+| --- | --- | --- |
+| <code>vault_uuid</code> | <code>UUID</code> | The UUID of the Vault to fetch Item from |
+| <code>item_uuid</code> | <code>UUID</code> | The UUID of the Item to fetch File from |
+| <code>file_uuid</code> | <code>UUID</code> | The UUID of the File to fetch |
+| <code>inline_files</code> | <code>bool \| None</code> | Tells server to return the base64-encoded file contents in the response.<br>**Default**: <code>None</code> |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](password1/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
+
+</dd>
+</dl>
+
+### Response
+
+<dl>
+<dd>
+
+**OnSuccess**: <code>[File](password1/models/file.py)</code> -- OK
+
+**OnError**: <code>[ApiError](password1/core/exceptions.py)&#91;[GetDetailsOfFileByIdErrorBody](password1/errors/get_details_of_file_by_id_error.py)&#93;</code>
+
+Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
+
+| Status | `error` is |
+| --- | --- |
+| 401, 403, 404, 413 | <code>[ErrorResponse](password1/models/error_response.py)</code> |
+| anything unmapped | <code>[RawError](password1/core/results.py)</code> |
+
+</dd>
+</dl>
+
+</dd>
+</dl>
+
+</details>
+
+<details>
+<summary><code>def get_item_files(vault_uuid: UUID, item_uuid: UUID, *, inline_files: bool | None = None, request_options: RequestOptionsOrDict | None = None) -> list[File]</code></summary>
+
+<dl>
+<dd>
+
+### Description
+
+<dl>
+<dd>
+
+Send a `GET` request.
+
+</dd>
+</dl>
+
+### Usage
+
+<dl>
+<dd>
+
+**Sync**
+
+```python
+try:
+    response = client.files.get_item_files(
+        UUID("00000000-0000-0000-0000-000000000000"), UUID("00000000-0000-0000-0000-000000000000"), inline_files=True
+    )
+    # TODO: Handle 'response' of type list[File]
+except ApiError as e:
+    ...  # TODO: Handle 'e.error' of type GetItemFilesErrorBody
+```
+
+**Async**
+
+```python
+try:
+    response = await async_client.files.get_item_files(
+        UUID("00000000-0000-0000-0000-000000000000"), UUID("00000000-0000-0000-0000-000000000000"), inline_files=True
+    )
+    # TODO: Handle 'response' of type list[File]
+except ApiError as e:
+    ...  # TODO: Handle 'e.error' of type GetItemFilesErrorBody
+```
+
+</dd>
+</dl>
+
+### Parameters
+
+<dl>
+<dd>
+
+| Name | Type | Description |
+| --- | --- | --- |
+| <code>vault_uuid</code> | <code>UUID</code> | The UUID of the Vault to fetch Items from |
+| <code>item_uuid</code> | <code>UUID</code> | The UUID of the Item to fetch files from |
+| <code>inline_files</code> | <code>bool \| None</code> | Tells server to return the base64-encoded file contents in the response.<br>**Default**: <code>None</code> |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](password1/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
+
+</dd>
+</dl>
+
+### Response
+
+<dl>
+<dd>
+
+**OnSuccess**: <code>list&#91;[File](password1/models/file.py)&#93;</code> -- OK
+
+**OnError**: <code>[ApiError](password1/core/exceptions.py)&#91;[GetItemFilesErrorBody](password1/errors/get_item_files_error.py)&#93;</code>
+
+Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
+
+| Status | `error` is |
+| --- | --- |
+| 401, 404, 413 | <code>[ErrorResponse](password1/models/error_response.py)</code> |
+| anything unmapped | <code>[RawError](password1/core/results.py)</code> |
+
+</dd>
+</dl>
+
+</dd>
+</dl>
+
+</details>
+
+<details>
 <summary><code>def get_file_by_id(vault_uuid: UUID, item_uuid: UUID, file_uuid: UUID, *, inline_files: bool | None = False, request_options: RequestOptionsOrDict | None = None) -> File</code></summary>
 
 <dl>
@@ -2385,7 +2743,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 
 | Status | `error` is |
 | --- | --- |
-| 401, 404 | <code>[Error1PasswordConnectServerActivityApi](password1/models/error1_password_connect_server_activity_api.py)</code> |
+| 401, 404 | <code>[Error1PasswordConnectActivityApi](password1/models/error1_password_connect_activity_api.py)</code> |
 | anything unmapped | <code>[RawError](password1/core/results.py)</code> |
 
 </dd>
@@ -2476,7 +2834,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 
 | Status | `error` is |
 | --- | --- |
-| 401, 404 | <code>[Error1PasswordConnectServerActivityApi](password1/models/error1_password_connect_server_activity_api.py)</code> |
+| 401, 404 | <code>[Error1PasswordConnectActivityApi](password1/models/error1_password_connect_activity_api.py)</code> |
 | anything unmapped | <code>[RawError](password1/core/results.py)</code> |
 
 </dd>
@@ -2563,7 +2921,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 
 | Status | `error` is |
 | --- | --- |
-| 401, 404 | <code>[Error1PasswordConnectServerActivityApi](password1/models/error1_password_connect_server_activity_api.py)</code> |
+| 401, 404 | <code>[Error1PasswordConnectActivityApi](password1/models/error1_password_connect_activity_api.py)</code> |
 | anything unmapped | <code>[RawError](password1/core/results.py)</code> |
 
 </dd>
@@ -2579,79 +2937,6 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 > Source: [Health](password1/apis/health.py)
 
 <details>
-<summary><code>def get_health(*, request_options: RequestOptionsOrDict | None = None) -> ServerHealth</code></summary>
-
-<dl>
-<dd>
-
-### Description
-
-<dl>
-<dd>
-
-Returns detailed information about the state of the Connect server and its service dependencies, including the 1Password service connectivity status.
-
-</dd>
-</dl>
-
-### Usage
-
-<dl>
-<dd>
-
-**Sync**
-
-```python
-try:
-    response = client.health.get_health()
-    # TODO: Handle 'response' of type ServerHealth
-except ApiError as e:
-    ...  # TODO: Handle 'e.error' of type RawError
-```
-
-**Async**
-
-```python
-try:
-    response = await async_client.health.get_health()
-    # TODO: Handle 'response' of type ServerHealth
-except ApiError as e:
-    ...  # TODO: Handle 'e.error' of type RawError
-```
-
-</dd>
-</dl>
-
-### Parameters
-
-<dl>
-<dd>
-
-| Name | Type | Description |
-| --- | --- | --- |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](password1/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
-
-</dd>
-</dl>
-
-### Response
-
-<dl>
-<dd>
-
-**OnSuccess**: <code>[ServerHealth](password1/models/server_health.py)</code> -- Server is healthy
-
-**OnError**: <code>[ApiError](password1/core/exceptions.py)&#91;[RawError](password1/core/results.py)&#93;</code>
-
-</dd>
-</dl>
-
-</dd>
-</dl>
-
-</details>
-
-<details>
 <summary><code>def get_heartbeat(*, request_options: RequestOptionsOrDict | None = None) -> str</code></summary>
 
 <dl>
@@ -2662,7 +2947,7 @@ except ApiError as e:
 <dl>
 <dd>
 
-Returns a simple response to indicate that the Connect server is active and responding to requests. This endpoint does not require authentication.
+Send a `GET` request.
 
 </dd>
 </dl>
@@ -2712,7 +2997,80 @@ except ApiError as e:
 <dl>
 <dd>
 
-**OnSuccess**: <code>str</code> -- Server is active
+**OnSuccess**: <code>str</code> -- OK
+
+**OnError**: <code>[ApiError](password1/core/exceptions.py)&#91;[RawError](password1/core/results.py)&#93;</code>
+
+</dd>
+</dl>
+
+</dd>
+</dl>
+
+</details>
+
+<details>
+<summary><code>def get_server_health(*, request_options: RequestOptionsOrDict | None = None) -> HealthResponse</code></summary>
+
+<dl>
+<dd>
+
+### Description
+
+<dl>
+<dd>
+
+Send a `GET` request.
+
+</dd>
+</dl>
+
+### Usage
+
+<dl>
+<dd>
+
+**Sync**
+
+```python
+try:
+    response = client.health.get_server_health()
+    # TODO: Handle 'response' of type HealthResponse
+except ApiError as e:
+    ...  # TODO: Handle 'e.error' of type RawError
+```
+
+**Async**
+
+```python
+try:
+    response = await async_client.health.get_server_health()
+    # TODO: Handle 'response' of type HealthResponse
+except ApiError as e:
+    ...  # TODO: Handle 'e.error' of type RawError
+```
+
+</dd>
+</dl>
+
+### Parameters
+
+<dl>
+<dd>
+
+| Name | Type | Description |
+| --- | --- | --- |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](password1/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
+
+</dd>
+</dl>
+
+### Response
+
+<dl>
+<dd>
+
+**OnSuccess**: <code>[HealthResponse](password1/models/health_response.py)</code> -- OK
 
 **OnError**: <code>[ApiError](password1/core/exceptions.py)&#91;[RawError](password1/core/results.py)&#93;</code>
 
@@ -2898,6 +3256,530 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 > Source: [Items](password1/apis/items.py)
 
 <details>
+<summary><code>def create_vault_item(vault_uuid: str, *, body: FullItem | FullItemDict | None = None, request_options: RequestOptionsOrDict | None = None) -> FullItem</code></summary>
+
+<dl>
+<dd>
+
+### Description
+
+<dl>
+<dd>
+
+Send a `POST` request.
+
+</dd>
+</dl>
+
+### Usage
+
+<dl>
+<dd>
+
+**Sync**
+
+```python
+try:
+    response = client.items.create_vault_item("some example string")
+    # TODO: Handle 'response' of type FullItem
+except ApiError as e:
+    ...  # TODO: Handle 'e.error' of type CreateVaultItemErrorBody
+```
+
+**Async**
+
+```python
+try:
+    response = await async_client.items.create_vault_item("some example string")
+    # TODO: Handle 'response' of type FullItem
+except ApiError as e:
+    ...  # TODO: Handle 'e.error' of type CreateVaultItemErrorBody
+```
+
+</dd>
+</dl>
+
+### Parameters
+
+<dl>
+<dd>
+
+| Name | Type | Description |
+| --- | --- | --- |
+| <code>vault_uuid</code> | <code>str</code> | The UUID of the Vault to create an Item in |
+| <code>body</code> | <code>[FullItem](password1/models/full_item.py) \| [FullItemDict](password1/models/full_item.py) \| None</code> | The request body.<br>**Default**: <code>None</code> |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](password1/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
+
+</dd>
+</dl>
+
+### Response
+
+<dl>
+<dd>
+
+**OnSuccess**: <code>[FullItem](password1/models/full_item.py)</code> -- OK
+
+**OnError**: <code>[ApiError](password1/core/exceptions.py)&#91;[CreateVaultItemErrorBody](password1/errors/create_vault_item_error.py)&#93;</code>
+
+Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
+
+| Status | `error` is |
+| --- | --- |
+| 400, 401, 403, 404 | <code>[ErrorResponse](password1/models/error_response.py)</code> |
+| anything unmapped | <code>[RawError](password1/core/results.py)</code> |
+
+</dd>
+</dl>
+
+</dd>
+</dl>
+
+</details>
+
+<details>
+<summary><code>def delete_vault_item(vault_uuid: str, item_uuid: str, *, request_options: RequestOptionsOrDict | None = None) -> None</code></summary>
+
+<dl>
+<dd>
+
+### Description
+
+<dl>
+<dd>
+
+Send a `DELETE` request.
+
+</dd>
+</dl>
+
+### Usage
+
+<dl>
+<dd>
+
+**Sync**
+
+```python
+try:
+    client.items.delete_vault_item("some example string", "some example string")
+except ApiError as e:
+    ...  # TODO: Handle 'e.error' of type DeleteVaultItemErrorBody
+```
+
+**Async**
+
+```python
+try:
+    await async_client.items.delete_vault_item("some example string", "some example string")
+except ApiError as e:
+    ...  # TODO: Handle 'e.error' of type DeleteVaultItemErrorBody
+```
+
+</dd>
+</dl>
+
+### Parameters
+
+<dl>
+<dd>
+
+| Name | Type | Description |
+| --- | --- | --- |
+| <code>vault_uuid</code> | <code>str</code> | The UUID of the Vault the item is in |
+| <code>item_uuid</code> | <code>str</code> | The UUID of the Item to update |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](password1/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
+
+</dd>
+</dl>
+
+### Response
+
+<dl>
+<dd>
+
+**OnSuccess**: No content
+
+**OnError**: <code>[ApiError](password1/core/exceptions.py)&#91;[DeleteVaultItemErrorBody](password1/errors/delete_vault_item_error.py)&#93;</code>
+
+Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
+
+| Status | `error` is |
+| --- | --- |
+| 401, 403, 404 | <code>[ErrorResponse](password1/models/error_response.py)</code> |
+| anything unmapped | <code>[RawError](password1/core/results.py)</code> |
+
+</dd>
+</dl>
+
+</dd>
+</dl>
+
+</details>
+
+<details>
+<summary><code>def get_vault_item_by_id(vault_uuid: str, item_uuid: str, *, request_options: RequestOptionsOrDict | None = None) -> FullItem</code></summary>
+
+<dl>
+<dd>
+
+### Description
+
+<dl>
+<dd>
+
+Send a `GET` request.
+
+</dd>
+</dl>
+
+### Usage
+
+<dl>
+<dd>
+
+**Sync**
+
+```python
+try:
+    response = client.items.get_vault_item_by_id("some example string", "some example string")
+    # TODO: Handle 'response' of type FullItem
+except ApiError as e:
+    ...  # TODO: Handle 'e.error' of type GetVaultItemByIdErrorBody
+```
+
+**Async**
+
+```python
+try:
+    response = await async_client.items.get_vault_item_by_id("some example string", "some example string")
+    # TODO: Handle 'response' of type FullItem
+except ApiError as e:
+    ...  # TODO: Handle 'e.error' of type GetVaultItemByIdErrorBody
+```
+
+</dd>
+</dl>
+
+### Parameters
+
+<dl>
+<dd>
+
+| Name | Type | Description |
+| --- | --- | --- |
+| <code>vault_uuid</code> | <code>str</code> | The UUID of the Vault to fetch Item from |
+| <code>item_uuid</code> | <code>str</code> | The UUID of the Item to fetch |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](password1/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
+
+</dd>
+</dl>
+
+### Response
+
+<dl>
+<dd>
+
+**OnSuccess**: <code>[FullItem](password1/models/full_item.py)</code> -- OK
+
+**OnError**: <code>[ApiError](password1/core/exceptions.py)&#91;[GetVaultItemByIdErrorBody](password1/errors/get_vault_item_by_id_error.py)&#93;</code>
+
+Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
+
+| Status | `error` is |
+| --- | --- |
+| 401, 403, 404 | <code>[ErrorResponse](password1/models/error_response.py)</code> |
+| anything unmapped | <code>[RawError](password1/core/results.py)</code> |
+
+</dd>
+</dl>
+
+</dd>
+</dl>
+
+</details>
+
+<details>
+<summary><code>def get_vault_items(vault_uuid: str, *, filter_: str | None = None, request_options: RequestOptionsOrDict | None = None) -> list[Item1PasswordConnectItemsApi]</code></summary>
+
+<dl>
+<dd>
+
+### Description
+
+<dl>
+<dd>
+
+Send a `GET` request.
+
+</dd>
+</dl>
+
+### Usage
+
+<dl>
+<dd>
+
+**Sync**
+
+```python
+try:
+    response = client.items.get_vault_items("some example string", filter_="title eq \"Some Item Name\"")
+    # TODO: Handle 'response' of type list[Item1PasswordConnectItemsApi]
+except ApiError as e:
+    ...  # TODO: Handle 'e.error' of type GetVaultItemsErrorBody
+```
+
+**Async**
+
+```python
+try:
+    response = await async_client.items.get_vault_items("some example string", filter_="title eq \"Some Item Name\"")
+    # TODO: Handle 'response' of type list[Item1PasswordConnectItemsApi]
+except ApiError as e:
+    ...  # TODO: Handle 'e.error' of type GetVaultItemsErrorBody
+```
+
+</dd>
+</dl>
+
+### Parameters
+
+<dl>
+<dd>
+
+| Name | Type | Description |
+| --- | --- | --- |
+| <code>vault_uuid</code> | <code>str</code> | The UUID of the Vault to fetch Items from |
+| <code>filter_</code> | <code>str \| None</code> | Filter the Item collection based on Item name using SCIM eq filter<br>**Default**: <code>None</code> |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](password1/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
+
+</dd>
+</dl>
+
+### Response
+
+<dl>
+<dd>
+
+**OnSuccess**: <code>list&#91;[Item1PasswordConnectItemsApi](password1/models/item1_password_connect_items_api.py)&#93;</code> -- OK
+
+**OnError**: <code>[ApiError](password1/core/exceptions.py)&#91;[GetVaultItemsErrorBody](password1/errors/get_vault_items_error.py)&#93;</code>
+
+Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
+
+| Status | `error` is |
+| --- | --- |
+| 401, 404 | <code>[ErrorResponse](password1/models/error_response.py)</code> |
+| anything unmapped | <code>[RawError](password1/core/results.py)</code> |
+
+</dd>
+</dl>
+
+</dd>
+</dl>
+
+</details>
+
+<details>
+<summary><code>def patch_vault_item(vault_uuid: str, item_uuid: str, *, body: list[Patch | PatchDict] | None = None, request_options: RequestOptionsOrDict | None = None) -> FullItem</code></summary>
+
+<dl>
+<dd>
+
+### Description
+
+<dl>
+<dd>
+
+Applies a modified RFC6902 JSON Patch document to an Item or ItemField. This endpoint only supports `add`, `remove` and `replace` operations.
+
+When modifying a specific ItemField, the ItemField's ID in the `path` attribute of the operation object: `/fields/{fieldId}`
+
+</dd>
+</dl>
+
+### Usage
+
+<dl>
+<dd>
+
+**Sync**
+
+```python
+try:
+    response = client.items.patch_vault_item(
+        "some example string",
+        "some example string",
+        body=[
+            Patch(
+                op=Op.REPLACE,
+                path="/",
+                value={
+                    "title": "New Title",
+                    "favorite": True,
+                    "tags": ["tag1", "tag2"],
+                    "...": "Any attr from FullItem schema",
+                },
+            ),
+        ],
+    )
+    # TODO: Handle 'response' of type FullItem
+except ApiError as e:
+    ...  # TODO: Handle 'e.error' of type PatchVaultItemErrorBody
+```
+
+**Async**
+
+```python
+try:
+    response = await async_client.items.patch_vault_item(
+        "some example string",
+        "some example string",
+        body=[
+            Patch(
+                op=Op.REPLACE,
+                path="/",
+                value={
+                    "title": "New Title",
+                    "favorite": True,
+                    "tags": ["tag1", "tag2"],
+                    "...": "Any attr from FullItem schema",
+                },
+            ),
+        ],
+    )
+    # TODO: Handle 'response' of type FullItem
+except ApiError as e:
+    ...  # TODO: Handle 'e.error' of type PatchVaultItemErrorBody
+```
+
+</dd>
+</dl>
+
+### Parameters
+
+<dl>
+<dd>
+
+| Name | Type | Description |
+| --- | --- | --- |
+| <code>vault_uuid</code> | <code>str</code> | The UUID of the Vault the item is in |
+| <code>item_uuid</code> | <code>str</code> | The UUID of the Item to update |
+| <code>body</code> | <code>list&#91;[Patch](password1/models/patch.py) \| [PatchDict](password1/models/patch.py)&#93; \| None</code> | The request body.<br>**Default**: <code>None</code> |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](password1/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
+
+</dd>
+</dl>
+
+### Response
+
+<dl>
+<dd>
+
+**OnSuccess**: <code>[FullItem](password1/models/full_item.py)</code> -- OK - Item updated. If no Patch operations were provided, Item is unmodified.
+
+**OnError**: <code>[ApiError](password1/core/exceptions.py)&#91;[PatchVaultItemErrorBody](password1/errors/patch_vault_item_error.py)&#93;</code>
+
+Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
+
+| Status | `error` is |
+| --- | --- |
+| 401, 403, 404 | <code>[ErrorResponse](password1/models/error_response.py)</code> |
+| anything unmapped | <code>[RawError](password1/core/results.py)</code> |
+
+</dd>
+</dl>
+
+</dd>
+</dl>
+
+</details>
+
+<details>
+<summary><code>def update_vault_item(vault_uuid: str, item_uuid: str, *, body: FullItem | FullItemDict | None = None, request_options: RequestOptionsOrDict | None = None) -> FullItem</code></summary>
+
+<dl>
+<dd>
+
+### Description
+
+<dl>
+<dd>
+
+Send a `PUT` request.
+
+</dd>
+</dl>
+
+### Usage
+
+<dl>
+<dd>
+
+**Sync**
+
+```python
+try:
+    response = client.items.update_vault_item("some example string", "some example string")
+    # TODO: Handle 'response' of type FullItem
+except ApiError as e:
+    ...  # TODO: Handle 'e.error' of type UpdateVaultItemErrorBody
+```
+
+**Async**
+
+```python
+try:
+    response = await async_client.items.update_vault_item("some example string", "some example string")
+    # TODO: Handle 'response' of type FullItem
+except ApiError as e:
+    ...  # TODO: Handle 'e.error' of type UpdateVaultItemErrorBody
+```
+
+</dd>
+</dl>
+
+### Parameters
+
+<dl>
+<dd>
+
+| Name | Type | Description |
+| --- | --- | --- |
+| <code>vault_uuid</code> | <code>str</code> | The UUID of the Item's Vault |
+| <code>item_uuid</code> | <code>str</code> | The UUID of the Item to update |
+| <code>body</code> | <code>[FullItem](password1/models/full_item.py) \| [FullItemDict](password1/models/full_item.py) \| None</code> | The request body.<br>**Default**: <code>None</code> |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](password1/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
+
+</dd>
+</dl>
+
+### Response
+
+<dl>
+<dd>
+
+**OnSuccess**: <code>[FullItem](password1/models/full_item.py)</code> -- OK
+
+**OnError**: <code>[ApiError](password1/core/exceptions.py)&#91;[UpdateVaultItemErrorBody](password1/errors/update_vault_item_error.py)&#93;</code>
+
+Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
+
+| Status | `error` is |
+| --- | --- |
+| 400, 401, 403, 404 | <code>[ErrorResponse](password1/models/error_response.py)</code> |
+| anything unmapped | <code>[RawError](password1/core/results.py)</code> |
+
+</dd>
+</dl>
+
+</dd>
+</dl>
+
+</details>
+
+<details>
 <summary><code>def create_item(vault_uuid: UUID, body: FullItem | FullItemDict, *, request_options: RequestOptionsOrDict | None = None) -> FullItem</code></summary>
 
 <dl>
@@ -2922,7 +3804,10 @@ Creates a new item in the specified vault. The request body must include a FullI
 
 ```python
 try:
-    response = client.items.create_item(UUID("00000000-0000-0000-0000-000000000000"), FullItem())
+    response = client.items.create_item(
+        UUID("00000000-0000-0000-0000-000000000000"),
+        FullItem(vault=Vault1PasswordConnectItemsApi(id="some example string"), category=Category.LOGIN),
+    )
     # TODO: Handle 'response' of type FullItem
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type CreateItemErrorBody
@@ -2932,7 +3817,10 @@ except ApiError as e:
 
 ```python
 try:
-    response = await async_client.items.create_item(UUID("00000000-0000-0000-0000-000000000000"), FullItem())
+    response = await async_client.items.create_item(
+        UUID("00000000-0000-0000-0000-000000000000"),
+        FullItem(vault=Vault1PasswordConnectItemsApi(id="some example string"), category=Category.LOGIN),
+    )
     # TODO: Handle 'response' of type FullItem
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type CreateItemErrorBody
@@ -2968,7 +3856,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 
 | Status | `error` is |
 | --- | --- |
-| 400, 401, 404 | <code>[Error1PasswordConnectServerActivityApi](password1/models/error1_password_connect_server_activity_api.py)</code> |
+| 400, 401, 404 | <code>[Error1PasswordConnectActivityApi](password1/models/error1_password_connect_activity_api.py)</code> |
 | anything unmapped | <code>[RawError](password1/core/results.py)</code> |
 
 </dd>
@@ -3050,7 +3938,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 
 | Status | `error` is |
 | --- | --- |
-| 401, 404 | <code>[Error1PasswordConnectServerActivityApi](password1/models/error1_password_connect_server_activity_api.py)</code> |
+| 401, 404 | <code>[Error1PasswordConnectActivityApi](password1/models/error1_password_connect_activity_api.py)</code> |
 | anything unmapped | <code>[RawError](password1/core/results.py)</code> |
 
 </dd>
@@ -3136,7 +4024,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 
 | Status | `error` is |
 | --- | --- |
-| 401, 404 | <code>[Error1PasswordConnectServerActivityApi](password1/models/error1_password_connect_server_activity_api.py)</code> |
+| 401, 404 | <code>[Error1PasswordConnectActivityApi](password1/models/error1_password_connect_activity_api.py)</code> |
 | anything unmapped | <code>[RawError](password1/core/results.py)</code> |
 
 </dd>
@@ -3148,7 +4036,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def list_items(vault_uuid: UUID, *, filter_: str | None = None, request_options: RequestOptionsOrDict | None = None) -> list[Item1PasswordConnectServerItemsApi]</code></summary>
+<summary><code>def list_items(vault_uuid: UUID, *, filter_: str | None = None, request_options: RequestOptionsOrDict | None = None) -> list[Item1PasswordConnectItemsApi]</code></summary>
 
 <dl>
 <dd>
@@ -3173,7 +4061,7 @@ Returns a list of items stored in the specified vault. Results can be filtered b
 ```python
 try:
     response = client.items.list_items(UUID("00000000-0000-0000-0000-000000000000"))
-    # TODO: Handle 'response' of type list[Item1PasswordConnectServerItemsApi]
+    # TODO: Handle 'response' of type list[Item1PasswordConnectItemsApi]
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type ListItemsErrorBody
 ```
@@ -3183,7 +4071,7 @@ except ApiError as e:
 ```python
 try:
     response = await async_client.items.list_items(UUID("00000000-0000-0000-0000-000000000000"))
-    # TODO: Handle 'response' of type list[Item1PasswordConnectServerItemsApi]
+    # TODO: Handle 'response' of type list[Item1PasswordConnectItemsApi]
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type ListItemsErrorBody
 ```
@@ -3210,7 +4098,7 @@ except ApiError as e:
 <dl>
 <dd>
 
-**OnSuccess**: <code>list&#91;[Item1PasswordConnectServerItemsApi](password1/models/item1_password_connect_server_items_api.py)&#93;</code> -- Successfully retrieved items
+**OnSuccess**: <code>list&#91;[Item1PasswordConnectItemsApi](password1/models/item1_password_connect_items_api.py)&#93;</code> -- Successfully retrieved items
 
 **OnError**: <code>[ApiError](password1/core/exceptions.py)&#91;[ListItemsErrorBody](password1/errors/list_items_error.py)&#93;</code>
 
@@ -3218,7 +4106,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 
 | Status | `error` is |
 | --- | --- |
-| 401, 404 | <code>[Error1PasswordConnectServerActivityApi](password1/models/error1_password_connect_server_activity_api.py)</code> |
+| 401, 404 | <code>[Error1PasswordConnectActivityApi](password1/models/error1_password_connect_activity_api.py)</code> |
 | anything unmapped | <code>[RawError](password1/core/results.py)</code> |
 
 </dd>
@@ -3257,7 +4145,7 @@ try:
     response = client.items.patch_item(
         UUID("00000000-0000-0000-0000-000000000000"),
         UUID("00000000-0000-0000-0000-000000000000"),
-        [JsonPatch(op=Op.ADD, path="some example string")],
+        [JsonPatch(op=OpJsonPatch.ADD, path="some example string")],
     )
     # TODO: Handle 'response' of type FullItem
 except ApiError as e:
@@ -3271,7 +4159,7 @@ try:
     response = await async_client.items.patch_item(
         UUID("00000000-0000-0000-0000-000000000000"),
         UUID("00000000-0000-0000-0000-000000000000"),
-        [JsonPatch(op=Op.ADD, path="some example string")],
+        [JsonPatch(op=OpJsonPatch.ADD, path="some example string")],
     )
     # TODO: Handle 'response' of type FullItem
 except ApiError as e:
@@ -3309,7 +4197,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 
 | Status | `error` is |
 | --- | --- |
-| 400, 401, 404 | <code>[Error1PasswordConnectServerActivityApi](password1/models/error1_password_connect_server_activity_api.py)</code> |
+| 400, 401, 404 | <code>[Error1PasswordConnectActivityApi](password1/models/error1_password_connect_activity_api.py)</code> |
 | anything unmapped | <code>[RawError](password1/core/results.py)</code> |
 
 </dd>
@@ -3346,7 +4234,9 @@ Replaces an entire item with new fields and values in the specified vault. The r
 ```python
 try:
     response = client.items.replace_item(
-        UUID("00000000-0000-0000-0000-000000000000"), UUID("00000000-0000-0000-0000-000000000000"), FullItem()
+        UUID("00000000-0000-0000-0000-000000000000"),
+        UUID("00000000-0000-0000-0000-000000000000"),
+        FullItem(vault=Vault1PasswordConnectItemsApi(id="some example string"), category=Category.LOGIN),
     )
     # TODO: Handle 'response' of type FullItem
 except ApiError as e:
@@ -3358,7 +4248,9 @@ except ApiError as e:
 ```python
 try:
     response = await async_client.items.replace_item(
-        UUID("00000000-0000-0000-0000-000000000000"), UUID("00000000-0000-0000-0000-000000000000"), FullItem()
+        UUID("00000000-0000-0000-0000-000000000000"),
+        UUID("00000000-0000-0000-0000-000000000000"),
+        FullItem(vault=Vault1PasswordConnectItemsApi(id="some example string"), category=Category.LOGIN),
     )
     # TODO: Handle 'response' of type FullItem
 except ApiError as e:
@@ -3396,7 +4288,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 
 | Status | `error` is |
 | --- | --- |
-| 400, 401, 404 | <code>[Error1PasswordConnectServerActivityApi](password1/models/error1_password_connect_server_activity_api.py)</code> |
+| 400, 401, 404 | <code>[Error1PasswordConnectActivityApi](password1/models/error1_password_connect_activity_api.py)</code> |
 | anything unmapped | <code>[RawError](password1/core/results.py)</code> |
 
 </dd>
@@ -3412,7 +4304,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 > Source: [Metrics](password1/apis/metrics.py)
 
 <details>
-<summary><code>def get_metrics(*, request_options: RequestOptionsOrDict | None = None) -> str</code></summary>
+<summary><code>def get_prometheus_metrics(*, request_options: RequestOptionsOrDict | None = None) -> str</code></summary>
 
 <dl>
 <dd>
@@ -3422,7 +4314,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 <dl>
 <dd>
 
-Returns Prometheus-compatible metrics about the Connect server including request counts, latencies, and resource usage.
+See Prometheus documentation for a complete data model.
 
 </dd>
 </dl>
@@ -3436,7 +4328,7 @@ Returns Prometheus-compatible metrics about the Connect server including request
 
 ```python
 try:
-    response = client.metrics.get_metrics()
+    response = client.metrics.get_prometheus_metrics()
     # TODO: Handle 'response' of type str
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type RawError
@@ -3446,7 +4338,7 @@ except ApiError as e:
 
 ```python
 try:
-    response = await async_client.metrics.get_metrics()
+    response = await async_client.metrics.get_prometheus_metrics()
     # TODO: Handle 'response' of type str
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type RawError
@@ -3472,7 +4364,7 @@ except ApiError as e:
 <dl>
 <dd>
 
-**OnSuccess**: <code>str</code> -- Successfully retrieved metrics
+**OnSuccess**: <code>str</code> -- Successfully returned Prometheus metrics
 
 **OnError**: <code>[ApiError](password1/core/exceptions.py)&#91;[RawError](password1/core/results.py)&#93;</code>
 
@@ -5153,7 +6045,169 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 > Source: [Vaults](password1/apis/vaults.py)
 
 <details>
-<summary><code>def get_vault_by_id(vault_uuid: UUID, *, request_options: RequestOptionsOrDict | None = None) -> Vault</code></summary>
+<summary><code>def get_vault_by_id1(vault_uuid: str, *, request_options: RequestOptionsOrDict | None = None) -> Vault1PasswordConnectServerVaultsApi</code></summary>
+
+<dl>
+<dd>
+
+### Description
+
+<dl>
+<dd>
+
+Send a `GET` request.
+
+</dd>
+</dl>
+
+### Usage
+
+<dl>
+<dd>
+
+**Sync**
+
+```python
+try:
+    response = client.vaults.get_vault_by_id1("some example string")
+    # TODO: Handle 'response' of type Vault1PasswordConnectServerVaultsApi
+except ApiError as e:
+    ...  # TODO: Handle 'e.error' of type GetVaultById1ErrorBody
+```
+
+**Async**
+
+```python
+try:
+    response = await async_client.vaults.get_vault_by_id1("some example string")
+    # TODO: Handle 'response' of type Vault1PasswordConnectServerVaultsApi
+except ApiError as e:
+    ...  # TODO: Handle 'e.error' of type GetVaultById1ErrorBody
+```
+
+</dd>
+</dl>
+
+### Parameters
+
+<dl>
+<dd>
+
+| Name | Type | Description |
+| --- | --- | --- |
+| <code>vault_uuid</code> | <code>str</code> | The UUID of the Vault to fetch Items from |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](password1/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
+
+</dd>
+</dl>
+
+### Response
+
+<dl>
+<dd>
+
+**OnSuccess**: <code>[Vault1PasswordConnectServerVaultsApi](password1/models/vault1_password_connect_server_vaults_api.py)</code> -- OK
+
+**OnError**: <code>[ApiError](password1/core/exceptions.py)&#91;[GetVaultById1ErrorBody](password1/errors/get_vault_by_id1_error.py)&#93;</code>
+
+Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
+
+| Status | `error` is |
+| --- | --- |
+| 401, 403, 404 | <code>[ErrorResponse](password1/models/error_response.py)</code> |
+| anything unmapped | <code>[RawError](password1/core/results.py)</code> |
+
+</dd>
+</dl>
+
+</dd>
+</dl>
+
+</details>
+
+<details>
+<summary><code>def get_vaults(*, filter_: str | None = None, request_options: RequestOptionsOrDict | None = None) -> list[Vault1PasswordConnectServerVaultsApi]</code></summary>
+
+<dl>
+<dd>
+
+### Description
+
+<dl>
+<dd>
+
+Send a `GET` request.
+
+</dd>
+</dl>
+
+### Usage
+
+<dl>
+<dd>
+
+**Sync**
+
+```python
+try:
+    response = client.vaults.get_vaults(filter_="name eq \"Some Vault Name\"")
+    # TODO: Handle 'response' of type list[Vault1PasswordConnectServerVaultsApi]
+except ApiError as e:
+    ...  # TODO: Handle 'e.error' of type GetVaultsErrorBody
+```
+
+**Async**
+
+```python
+try:
+    response = await async_client.vaults.get_vaults(filter_="name eq \"Some Vault Name\"")
+    # TODO: Handle 'response' of type list[Vault1PasswordConnectServerVaultsApi]
+except ApiError as e:
+    ...  # TODO: Handle 'e.error' of type GetVaultsErrorBody
+```
+
+</dd>
+</dl>
+
+### Parameters
+
+<dl>
+<dd>
+
+| Name | Type | Description |
+| --- | --- | --- |
+| <code>filter_</code> | <code>str \| None</code> | Filter the Vault collection based on Vault name using SCIM eq filter<br>**Default**: <code>None</code> |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](password1/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
+
+</dd>
+</dl>
+
+### Response
+
+<dl>
+<dd>
+
+**OnSuccess**: <code>list&#91;[Vault1PasswordConnectServerVaultsApi](password1/models/vault1_password_connect_server_vaults_api.py)&#93;</code> -- OK
+
+**OnError**: <code>[ApiError](password1/core/exceptions.py)&#91;[GetVaultsErrorBody](password1/errors/get_vaults_error.py)&#93;</code>
+
+Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
+
+| Status | `error` is |
+| --- | --- |
+| 401 | <code>[ErrorResponse](password1/models/error_response.py)</code> |
+| anything unmapped | <code>[RawError](password1/core/results.py)</code> |
+
+</dd>
+</dl>
+
+</dd>
+</dl>
+
+</details>
+
+<details>
+<summary><code>def get_vault_by_id(vault_uuid: UUID, *, request_options: RequestOptionsOrDict | None = None) -> Vault1PasswordConnectServerVaultsApi</code></summary>
 
 <dl>
 <dd>
@@ -5178,7 +6232,7 @@ Returns detailed information about a specific vault identified by its UUID, incl
 ```python
 try:
     response = client.vaults.get_vault_by_id(UUID("00000000-0000-0000-0000-000000000000"))
-    # TODO: Handle 'response' of type Vault
+    # TODO: Handle 'response' of type Vault1PasswordConnectServerVaultsApi
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type GetVaultByIdErrorBody
 ```
@@ -5188,7 +6242,7 @@ except ApiError as e:
 ```python
 try:
     response = await async_client.vaults.get_vault_by_id(UUID("00000000-0000-0000-0000-000000000000"))
-    # TODO: Handle 'response' of type Vault
+    # TODO: Handle 'response' of type Vault1PasswordConnectServerVaultsApi
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type GetVaultByIdErrorBody
 ```
@@ -5214,7 +6268,7 @@ except ApiError as e:
 <dl>
 <dd>
 
-**OnSuccess**: <code>[Vault](password1/models/vault.py)</code> -- Successfully retrieved vault details
+**OnSuccess**: <code>[Vault1PasswordConnectServerVaultsApi](password1/models/vault1_password_connect_server_vaults_api.py)</code> -- Successfully retrieved vault details
 
 **OnError**: <code>[ApiError](password1/core/exceptions.py)&#91;[GetVaultByIdErrorBody](password1/errors/get_vault_by_id_error.py)&#93;</code>
 
@@ -5222,7 +6276,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 
 | Status | `error` is |
 | --- | --- |
-| 401, 404 | <code>[Error1PasswordConnectServerActivityApi](password1/models/error1_password_connect_server_activity_api.py)</code> |
+| 401, 404 | <code>[Error1PasswordConnectActivityApi](password1/models/error1_password_connect_activity_api.py)</code> |
 | anything unmapped | <code>[RawError](password1/core/results.py)</code> |
 
 </dd>
@@ -5234,7 +6288,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def list_vaults(*, filter_: str | None = None, request_options: RequestOptionsOrDict | None = None) -> list[Vault]</code></summary>
+<summary><code>def list_vaults(*, filter_: str | None = None, request_options: RequestOptionsOrDict | None = None) -> list[Vault1PasswordConnectServerVaultsApi]</code></summary>
 
 <dl>
 <dd>
@@ -5259,7 +6313,7 @@ Returns a list of all vaults the Connect server has been authorized to access. E
 ```python
 try:
     response = client.vaults.list_vaults()
-    # TODO: Handle 'response' of type list[Vault]
+    # TODO: Handle 'response' of type list[Vault1PasswordConnectServerVaultsApi]
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type ListVaultsErrorBody
 ```
@@ -5269,7 +6323,7 @@ except ApiError as e:
 ```python
 try:
     response = await async_client.vaults.list_vaults()
-    # TODO: Handle 'response' of type list[Vault]
+    # TODO: Handle 'response' of type list[Vault1PasswordConnectServerVaultsApi]
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type ListVaultsErrorBody
 ```
@@ -5295,7 +6349,7 @@ except ApiError as e:
 <dl>
 <dd>
 
-**OnSuccess**: <code>list&#91;[Vault](password1/models/vault.py)&#93;</code> -- Successfully retrieved vaults
+**OnSuccess**: <code>list&#91;[Vault1PasswordConnectServerVaultsApi](password1/models/vault1_password_connect_server_vaults_api.py)&#93;</code> -- Successfully retrieved vaults
 
 **OnError**: <code>[ApiError](password1/core/exceptions.py)&#91;[ListVaultsErrorBody](password1/errors/list_vaults_error.py)&#93;</code>
 
@@ -5303,7 +6357,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 
 | Status | `error` is |
 | --- | --- |
-| 401 | <code>[Error1PasswordConnectServerActivityApi](password1/models/error1_password_connect_server_activity_api.py)</code> |
+| 401 | <code>[Error1PasswordConnectActivityApi](password1/models/error1_password_connect_activity_api.py)</code> |
 | anything unmapped | <code>[RawError](password1/core/results.py)</code> |
 
 </dd>

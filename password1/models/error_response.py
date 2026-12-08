@@ -5,16 +5,14 @@ from typing_extensions import NotRequired, TypedDict
 from ..core import UNSET, Optional, SdkBaseModel
 
 
-class ErrorError1PasswordConnectServerActivityApi(SdkBaseModel):
-    """Represents an error response from the Connect server."""
-
+class ErrorResponse(SdkBaseModel):
     status: Optional[int] = UNSET
-    """The HTTP status code."""
+    """HTTP Status Code"""
 
     message: Optional[str] = UNSET
-    """A human-readable error message."""
+    """A message detailing the error"""
 
 
-class ErrorError1PasswordConnectServerActivityApiDict(TypedDict):
+class ErrorResponseDict(TypedDict):
     status: NotRequired[int]
     message: NotRequired[str]

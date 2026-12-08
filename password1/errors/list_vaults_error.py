@@ -4,9 +4,9 @@ from dataclasses import dataclass
 from typing import Final, TypeAlias
 
 from ..core import ErrorMapper, RawError, decode_json
-from ..models.error1_password_connect_server_activity_api import Error1PasswordConnectServerActivityApi
+from ..models.error1_password_connect_activity_api import Error1PasswordConnectActivityApi
 
-ListVaultsErrorBody: TypeAlias = Error1PasswordConnectServerActivityApi | RawError
+ListVaultsErrorBody: TypeAlias = Error1PasswordConnectActivityApi | RawError
 
 
 @dataclass(frozen=True, slots=True)
@@ -14,7 +14,7 @@ class _ListVaultsError:
     def map(self, status_code: int, content: bytes) -> ListVaultsErrorBody:
         match status_code:
             case 401:
-                return decode_json[Error1PasswordConnectServerActivityApi](content)
+                return decode_json[Error1PasswordConnectActivityApi](content)
             case _:
                 return RawError(status_code, content)
 

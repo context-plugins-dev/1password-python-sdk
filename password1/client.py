@@ -71,7 +71,8 @@ class Password1Client(BasePassword1Client[RawClient]):
         hooks: Sequence[SdkHook] | SdkHooksDict | None = None,
         custom_http_client: HttpClient | None = None,
         bearer_auth: str | Callable[[], str] | None = None,
-        bearer_auth_1_password_connect_server_activity_api: str | Callable[[], str] | None = None,
+        connect_token: str | Callable[[], str] | None = None,
+        bearer_auth_1_password_connect_activity_api: str | Callable[[], str] | None = None,
         oauth2_authorization_code: AuthorizationCodeCredentialsOrDict[Oauth2AuthorizationCodeScope] | None = None,
         oauth2_authorization_code_token_source: (
             RefreshableTokenSource[AuthorizationCodeCredentials[Oauth2AuthorizationCodeScope]] | None
@@ -101,9 +102,11 @@ class Password1Client(BasePassword1Client[RawClient]):
         )
         if bearer_auth is None:
             bearer_auth = os.environ.get("PASSWORD1_BEARER_AUTH", "").strip() or None
-        if bearer_auth_1_password_connect_server_activity_api is None:
-            bearer_auth_1_password_connect_server_activity_api = os.environ.get(
-                "PASSWORD1_BEARER_AUTH_1_PASSWORD_CONNECT_SERVER_ACTIVITY_API", ""
+        if connect_token is None:
+            connect_token = os.environ.get("PASSWORD1_CONNECT_TOKEN", "").strip() or None
+        if bearer_auth_1_password_connect_activity_api is None:
+            bearer_auth_1_password_connect_activity_api = os.environ.get(
+                "PASSWORD1_BEARER_AUTH_1_PASSWORD_CONNECT_ACTIVITY_API", ""
             ).strip() or None
         if oauth2_client_credentials is None:
             oauth2_client_credentials = ClientCredentials[Oauth2ClientCredentialsScope].from_environment(
@@ -119,10 +122,15 @@ class Password1Client(BasePassword1Client[RawClient]):
             bearer_auth=(
                 BearerAuthScheme(bearer_auth) if bearer_auth is not None else UnconfiguredAuthScheme("bearer_auth")
             ),
-            bearer_auth_1_password_connect_server_activity_api=(
-                BearerAuthScheme(bearer_auth_1_password_connect_server_activity_api)
-                if bearer_auth_1_password_connect_server_activity_api is not None
-                else UnconfiguredAuthScheme("bearer_auth_1_password_connect_server_activity_api")
+            connect_token=(
+                BearerAuthScheme(connect_token)
+                if connect_token is not None
+                else UnconfiguredAuthScheme("connect_token")
+            ),
+            bearer_auth_1_password_connect_activity_api=(
+                BearerAuthScheme(bearer_auth_1_password_connect_activity_api)
+                if bearer_auth_1_password_connect_activity_api is not None
+                else UnconfiguredAuthScheme("bearer_auth_1_password_connect_activity_api")
             ),
             oauth2_authorization_code=(
                 OAuth2RefreshableScheme(

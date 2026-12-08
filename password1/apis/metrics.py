@@ -20,20 +20,19 @@ class Metrics:
     def __init__(self, client: RawClient, server: Server) -> None:
         self._with_raw_response = MetricsWithRawResponse(client, server)
 
-    def get_metrics(self, *, request_options: RequestOptionsOrDict | None = None) -> str:
-        """Returns Prometheus-compatible metrics about the Connect server including request counts, latencies, and
-        resource usage.
+    def get_prometheus_metrics(self, *, request_options: RequestOptionsOrDict | None = None) -> str:
+        """See Prometheus documentation for a complete data model.
 
         Args:
             request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
                 count and statuses.
 
         Returns:
-            Successfully retrieved metrics
+            Successfully returned Prometheus metrics
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return unwrap(self._with_raw_response.get_metrics(request_options=request_options))
+        return unwrap(self._with_raw_response.get_prometheus_metrics(request_options=request_options))
 
     @property
     def with_raw_response(self) -> MetricsWithRawResponse:
@@ -44,20 +43,19 @@ class AsyncMetrics:
     def __init__(self, client: AsyncRawClient, server: Server) -> None:
         self._with_raw_response = AsyncMetricsWithRawResponse(client, server)
 
-    async def get_metrics(self, *, request_options: AsyncRequestOptionsOrDict | None = None) -> str:
-        """Returns Prometheus-compatible metrics about the Connect server including request counts, latencies, and
-        resource usage.
+    async def get_prometheus_metrics(self, *, request_options: AsyncRequestOptionsOrDict | None = None) -> str:
+        """See Prometheus documentation for a complete data model.
 
         Args:
             request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
                 count and statuses.
 
         Returns:
-            Successfully retrieved metrics
+            Successfully returned Prometheus metrics
 
         Raises:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
-        return unwrap(await self._with_raw_response.get_metrics(request_options=request_options))
+        return unwrap(await self._with_raw_response.get_prometheus_metrics(request_options=request_options))
 
     @property
     def with_raw_response(self) -> AsyncMetricsWithRawResponse:
@@ -65,9 +63,10 @@ class AsyncMetrics:
 
 
 class MetricsWithRawResponse(BaseRawResponse[RawClient, Server]):
-    def get_metrics(self, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[str, RawError]:
-        """Returns Prometheus-compatible metrics about the Connect server including request counts, latencies, and
-        resource usage.
+    def get_prometheus_metrics(
+        self, *, request_options: RequestOptionsOrDict | None = None
+    ) -> ApiResult[str, RawError]:
+        """See Prometheus documentation for a complete data model.
 
         Args:
             request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
@@ -77,7 +76,7 @@ class MetricsWithRawResponse(BaseRawResponse[RawClient, Server]):
             An ``ApiResult`` holding the deserialized response or the error body."""
         return self._client.execute(
             http_method="GET",
-            url_template=self._server.default_1_password_connect_server_activity_api("/metrics"),
+            url_template=self._server.secondary_1_password_connect_health_api("/metrics"),
             decoder=text_decoder[str],
             error_mapper=raw_error_response,
             request_options=request_options,
@@ -85,11 +84,10 @@ class MetricsWithRawResponse(BaseRawResponse[RawClient, Server]):
 
 
 class AsyncMetricsWithRawResponse(BaseRawResponse[AsyncRawClient, Server]):
-    async def get_metrics(
+    async def get_prometheus_metrics(
         self, *, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[str, RawError]:
-        """Returns Prometheus-compatible metrics about the Connect server including request counts, latencies, and
-        resource usage.
+        """See Prometheus documentation for a complete data model.
 
         Args:
             request_options: Per-call overrides for this one request, such as a timeout, extra headers, or its retry
@@ -99,7 +97,7 @@ class AsyncMetricsWithRawResponse(BaseRawResponse[AsyncRawClient, Server]):
             An ``ApiResult`` holding the deserialized response or the error body."""
         return await self._client.execute(
             http_method="GET",
-            url_template=self._server.default_1_password_connect_server_activity_api("/metrics"),
+            url_template=self._server.secondary_1_password_connect_health_api("/metrics"),
             decoder=async_text_decoder[str],
             error_mapper=raw_error_response,
             request_options=request_options,

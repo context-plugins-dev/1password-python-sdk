@@ -5,49 +5,39 @@ from typing_extensions import NotRequired, TypedDict
 
 from ..core import UNSET, Optional, SdkBaseModel
 from .enums.purpose import PurposeOrStr
-from .enums.type import TypeOrStr
+from .enums.type1_password_connect_items_api import Type1PasswordConnectItemsApi, Type1PasswordConnectItemsApiOrStr
 from .generator_recipe import GeneratorRecipe, GeneratorRecipeDict
-from .section_ref import SectionRef, SectionRefDict
+from .section_field import SectionField, SectionFieldDict
 
 
 class FieldModel(SdkBaseModel):
-    """Represents a field within an item that stores a value such as a username, password, or other data."""
-
-    id: Optional[str] = UNSET
-    """The unique identifier for the field."""
-
-    section: Optional[SectionRef] = UNSET
-    """A reference to a section within an item."""
-
-    type_: Optional[TypeOrStr] = Field(default=UNSET, alias="type")
-    """The type of the field."""
-
+    id: str
+    section: Optional[SectionField] = UNSET
+    type_: Type1PasswordConnectItemsApiOrStr = Field(default=Type1PasswordConnectItemsApi.STRING, alias="type")
     purpose: Optional[PurposeOrStr] = UNSET
-    """The purpose of the field, indicating its role within the item."""
+    """Some item types, Login and Password, have fields used for autofill. This property indicates that purpose and is
+    required for some item types."""
 
     label: Optional[str] = UNSET
-    """The human-readable label for the field."""
-
     value: Optional[str] = UNSET
-    """The value stored in the field."""
-
-    generate: Optional[bool] = UNSET
-    """Whether the field value should be auto-generated."""
-
-    entropy: Optional[float] = UNSET
-    """The entropy (strength) of the generated value."""
+    generate: bool = False
+    """If value is not present then a new value should be generated for this field"""
 
     recipe: Optional[GeneratorRecipe] = UNSET
-    """Configuration for generating a random value for a field, such as password length and character types."""
+    """The recipe is used in conjunction with the "generate" property to set the character set used to generate a new
+    secure value"""
+
+    entropy: Optional[float] = UNSET
+    """For fields with a purpose of ``PASSWORD`` this is the entropy of the value"""
 
 
 class FieldModelDict(TypedDict):
-    id: NotRequired[str]
-    section: NotRequired[SectionRefDict]
-    type_: NotRequired[TypeOrStr]
+    id: str
+    section: NotRequired[SectionFieldDict]
+    type_: Type1PasswordConnectItemsApiOrStr
     purpose: NotRequired[PurposeOrStr]
     label: NotRequired[str]
     value: NotRequired[str]
     generate: NotRequired[bool]
-    entropy: NotRequired[float]
     recipe: NotRequired[GeneratorRecipeDict]
+    entropy: NotRequired[float]

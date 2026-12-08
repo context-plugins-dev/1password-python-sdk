@@ -1,39 +1,36 @@
 from __future__ import annotations
 
-from uuid import UUID
-
 from typing_extensions import NotRequired, TypedDict
 
 from ..core import UNSET, Optional, SdkBaseModel
-from .section_ref import SectionRef, SectionRefDict
+from .section import Section, SectionDict
 
 
 class File(SdkBaseModel):
-    """Represents a file attached to an item in a vault."""
-
-    id: Optional[UUID] = UNSET
-    """The unique identifier for the file."""
+    id: Optional[str] = UNSET
+    """ID of the file"""
 
     name: Optional[str] = UNSET
-    """The name of the file."""
+    """Name of the file"""
 
     size: Optional[int] = UNSET
-    """The size of the file in bytes."""
+    """Size in bytes of the file"""
 
     content_path: Optional[str] = UNSET
-    """The API path to retrieve the file content."""
+    """Path of the Connect API that can be used to download the contents of this file."""
 
-    section: Optional[SectionRef] = UNSET
-    """A reference to a section within an item."""
+    section: Optional[Section] = UNSET
+    """For files that are in a section, this field describes the section."""
 
     content: Optional[str] = UNSET
-    """The base64-encoded file content, included when inline_files is true."""
+    """Base64-encoded contents of the file. Only set if size <= OP_MAX_INLINE_FILE_SIZE_KB kb and ``inline_files`` is
+    set to ``true``."""
 
 
 class FileDict(TypedDict):
-    id: NotRequired[UUID]
+    id: NotRequired[str]
     name: NotRequired[str]
     size: NotRequired[int]
     content_path: NotRequired[str]
-    section: NotRequired[SectionRefDict]
+    section: NotRequired[SectionDict]
     content: NotRequired[str]

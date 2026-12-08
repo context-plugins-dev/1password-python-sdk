@@ -5,8 +5,10 @@ from ...core import open_enum_validator
 
 
 class Purpose(str, Enum):
-    """The purpose of the field, indicating its role within the item."""
+    """Some item types, Login and Password, have fields used for autofill. This property indicates that purpose and is
+    required for some item types."""
 
+    MEMBER = ""
     USERNAME = "USERNAME"
     PASSWORD = "PASSWORD"
     NOTES = "NOTES"

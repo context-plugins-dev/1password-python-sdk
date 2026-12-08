@@ -5,13 +5,10 @@ from ...core import open_enum_validator
 
 
 class Action(str, Enum):
-    """The type of action performed on the item."""
-
-    FILL = "fill"
-    COPY = "copy"
-    REVEAL = "reveal"
-    SSO_FILL = "sso-fill"
-    SECURE_COPY = "secure-copy"
+    READ = "READ"
+    CREATE = "CREATE"
+    UPDATE = "UPDATE"
+    DELETE = "DELETE"
 
     __str__ = str.__str__
 

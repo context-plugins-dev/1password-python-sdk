@@ -5,8 +5,6 @@ from ...core import open_enum_validator
 
 
 class Op(str, Enum):
-    """The operation to perform."""
-
     ADD = "add"
     REMOVE = "remove"
     REPLACE = "replace"

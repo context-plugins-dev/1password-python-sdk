@@ -20,15 +20,15 @@ class DefaultConfigDict(TypedDict):
     base_url: NotRequired[str]
 
 
-class Default1PasswordConnectServerActivityApiConfig(BaseModel):
+class Default1PasswordConnectActivityApiConfig(BaseModel):
     model_config = ConfigDict(frozen=True, extra="forbid")
-    base_url: str = "http://localhost:8080"
+    base_url: str = "http://localhost:8080/v1"
 
     def resolve(self, path: str) -> UrlTemplate:
         return UrlTemplate(base_url=self.base_url, path=path)
 
 
-class Default1PasswordConnectServerActivityApiConfigDict(TypedDict):
+class Default1PasswordConnectActivityApiConfigDict(TypedDict):
     base_url: NotRequired[str]
 
 
@@ -68,11 +68,23 @@ class Default1PasswordEventsAuditEventsApiConfigDict(TypedDict):
     base_url: NotRequired[str]
 
 
+class Secondary1PasswordConnectHealthApiConfig(BaseModel):
+    model_config = ConfigDict(frozen=True, extra="forbid")
+    base_url: str = "http://localhost:8080"
+
+    def resolve(self, path: str) -> UrlTemplate:
+        return UrlTemplate(base_url=self.base_url, path=path)
+
+
+class Secondary1PasswordConnectHealthApiConfigDict(TypedDict):
+    base_url: NotRequired[str]
+
+
 class ServerConfig(BaseModel):
     model_config = ConfigDict(frozen=True, extra="forbid")
     default: DefaultConfig = Field(default_factory=DefaultConfig)
-    default_1_password_connect_server_activity_api: Default1PasswordConnectServerActivityApiConfig = Field(
-        default_factory=Default1PasswordConnectServerActivityApiConfig
+    default_1_password_connect_activity_api: Default1PasswordConnectActivityApiConfig = Field(
+        default_factory=Default1PasswordConnectActivityApiConfig
     )
     default_saa_s_manager_applications_api: DefaultSaaSManagerApplicationsApiConfig = Field(
         default_factory=DefaultSaaSManagerApplicationsApiConfig
@@ -80,6 +92,9 @@ class ServerConfig(BaseModel):
     secondary: SecondaryConfig = Field(default_factory=SecondaryConfig)
     default_1_password_events_audit_events_api: Default1PasswordEventsAuditEventsApiConfig = Field(
         default_factory=Default1PasswordEventsAuditEventsApiConfig
+    )
+    secondary_1_password_connect_health_api: Secondary1PasswordConnectHealthApiConfig = Field(
+        default_factory=Secondary1PasswordConnectHealthApiConfig
     )
 
     @classmethod
@@ -91,10 +106,11 @@ class ServerConfig(BaseModel):
 
 class ServerConfigDict(TypedDict):
     default: NotRequired[DefaultConfigDict]
-    default_1_password_connect_server_activity_api: NotRequired[Default1PasswordConnectServerActivityApiConfigDict]
+    default_1_password_connect_activity_api: NotRequired[Default1PasswordConnectActivityApiConfigDict]
     default_saa_s_manager_applications_api: NotRequired[DefaultSaaSManagerApplicationsApiConfigDict]
     secondary: NotRequired[SecondaryConfigDict]
     default_1_password_events_audit_events_api: NotRequired[Default1PasswordEventsAuditEventsApiConfigDict]
+    secondary_1_password_connect_health_api: NotRequired[Secondary1PasswordConnectHealthApiConfigDict]
 
 
 ServerConfigOrDict: TypeAlias = ServerConfig | ServerConfigDict

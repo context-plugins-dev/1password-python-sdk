@@ -49,7 +49,8 @@ def prompt(url: str) -> str:
 
 client = Password1Client(
     bearer_auth="YOUR_BEARER_TOKEN",
-    bearer_auth_1_password_connect_server_activity_api="YOUR_BEARER_TOKEN",
+    connect_token="YOUR_BEARER_TOKEN",
+    bearer_auth_1_password_connect_activity_api="YOUR_BEARER_TOKEN",
     oauth2_authorization_code=AuthorizationCodeCredentials[Oauth2AuthorizationCodeScope](
         client_id="YOUR_CLIENT_ID", redirect_uri="YOUR_REDIRECT_URI", prompt_for_authorization_code=prompt
     ),
@@ -90,7 +91,8 @@ async def prompt(url: str) -> str:
 async def main() -> None:
     client = AsyncPassword1Client(
         bearer_auth="YOUR_BEARER_TOKEN",
-        bearer_auth_1_password_connect_server_activity_api="YOUR_BEARER_TOKEN",
+        connect_token="YOUR_BEARER_TOKEN",
+        bearer_auth_1_password_connect_activity_api="YOUR_BEARER_TOKEN",
         oauth2_authorization_code=AsyncAuthorizationCodeCredentials[Oauth2AuthorizationCodeScope](
             client_id="YOUR_CLIENT_ID", redirect_uri="YOUR_REDIRECT_URI", prompt_for_authorization_code=prompt
         ),
@@ -121,15 +123,15 @@ Two generated references cover the SDK; each answers a different question:
 | **[API Reference](api-reference.md)** | Usage guidance for a single **parsed** operation: `client.<group>.<operation>(...)` returns the typed payload and raises `ApiError` on any non-2xx, with `.error` the typed error body, or `RawError` for a status the operation does not document. |
 | **[Raw API Reference](raw-api-reference.md)** | The same for the **raw** variant: `client.<group>.with_raw_response.<operation>(...)` returns `ApiResult[T, E]` and never raises for an API error. |
 
-Both API references carry every one of the 66 operations, with a sync and an async sample and a parameter table each.
+Both API references carry every one of the 78 operations, with a sync and an async sample and a parameter table each.
 
 ## Authentication
 
 Pass one keyword argument per security scheme the API declares, as the [Quick Start](#quick-start) samples do.
 
-- **A function instead of a value.** `bearer_auth`, `bearer_auth_1_password_connect_server_activity_api` and `client_basic_auth` also take a function, called on every request. On `AsyncPassword1Client` it is an `async def`. It must return the credential: one that returns `None` raises `AuthSchemeError` before anything is sent, and so does an empty token or key, whether returned or passed directly.
+- **A function instead of a value.** `bearer_auth`, `connect_token`, `bearer_auth_1_password_connect_activity_api` and `client_basic_auth` also take a function, called on every request. On `AsyncPassword1Client` it is an `async def`. It must return the credential: one that returns `None` raises `AuthSchemeError` before anything is sent, and so does an empty token or key, whether returned or passed directly.
 - **A missing credential.** A client builds with any subset of the credentials. Calling an operation whose credential is unset raises `AuthSchemeError` before anything is sent, naming the keyword to pass.
-- **From the environment.** A keyword left unset is read from the environment when the client is built: `bearer_auth` from `PASSWORD1_BEARER_AUTH`; `bearer_auth_1_password_connect_server_activity_api` from `PASSWORD1_BEARER_AUTH_1_PASSWORD_CONNECT_SERVER_ACTIVITY_API`; `oauth2_client_credentials` from `PASSWORD1_OAUTH2_CLIENT_CREDENTIALS_CLIENT_ID`, `PASSWORD1_OAUTH2_CLIENT_CREDENTIALS_CLIENT_SECRET` and `PASSWORD1_OAUTH2_CLIENT_CREDENTIALS_SCOPES`; `client_basic_auth` from `PASSWORD1_CLIENT_BASIC_AUTH_USERNAME` and `PASSWORD1_CLIENT_BASIC_AUTH_PASSWORD`. A blank variable counts as unset, and a value passed in code always wins. The authorization-code grant reads none: its prompt is a function.
+- **From the environment.** A keyword left unset is read from the environment when the client is built: `bearer_auth` from `PASSWORD1_BEARER_AUTH`; `connect_token` from `PASSWORD1_CONNECT_TOKEN`; `bearer_auth_1_password_connect_activity_api` from `PASSWORD1_BEARER_AUTH_1_PASSWORD_CONNECT_ACTIVITY_API`; `oauth2_client_credentials` from `PASSWORD1_OAUTH2_CLIENT_CREDENTIALS_CLIENT_ID`, `PASSWORD1_OAUTH2_CLIENT_CREDENTIALS_CLIENT_SECRET` and `PASSWORD1_OAUTH2_CLIENT_CREDENTIALS_SCOPES`; `client_basic_auth` from `PASSWORD1_CLIENT_BASIC_AUTH_USERNAME` and `PASSWORD1_CLIENT_BASIC_AUTH_PASSWORD`. A blank variable counts as unset, and a value passed in code always wins. The authorization-code grant reads none: its prompt is a function.
 - **OAuth 2.0.** The SDK requests a token on first use and caches it until it expires; a `401` to a token the SDK issued gets a new token and one re-send. The authorization-code grant renews its token with the refresh token the server issues, without the browser prompt; where the server issues none, or refuses the refresh, the prompt runs again. For the client-credentials grant it asks for exactly the scopes each operation declares, one cached token per scope set; naming `scopes` on the credentials overrides that.
 - **Your own token source.** Pass an object with `fetch(credentials, scopes)` returning an `OAuthToken` (from `password1.core`) as the scheme's `*_token_source` argument, beside its credentials; the SDK still caches the token. On the async client `fetch` is an `async def`. A password or authorization-code source also has `refresh(credentials, refresh_token)` and returns `OAuthTokenRefreshable`.
 
@@ -149,7 +151,9 @@ from password1.core import ApiError, SdkConnectionError, SdkError
 try:
     response = client.accounts.create_partner_account(
         CreateAccountRequest(
-            account_uid="some example string", account_type=AccountType.I_, domain="some example string"
+            account_uid="some example string",
+            account_type=AccountTypeCreateAccountRequest.I_,
+            domain="some example string",
         ),
     )
 except ApiError as e:

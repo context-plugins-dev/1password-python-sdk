@@ -5,8 +5,7 @@ from ...core import open_enum_validator
 
 
 class AccountType(str, Enum):
-    """The 1Password account type for the customer. Individual (I) or Family (F). Team and business accounts are not
-    supported."""
+    """The 1Password account type. I for individual, F for family."""
 
     I_ = "I"
     F = "F"

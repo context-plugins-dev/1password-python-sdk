@@ -4,7 +4,7 @@ from pydantic import ConfigDict, Field
 from typing_extensions import NotRequired, TypedDict
 
 from ..core import UNSET, Optional, RFC3339DateTime, SdkBaseModel
-from .enums.status_app_account import StatusAppAccountOrStr
+from .enums.status_saa_s_manager_applications_api import StatusSaaSManagerApplicationsApiOrStr
 
 
 class AppAccount(SdkBaseModel):
@@ -21,7 +21,7 @@ class AppAccount(SdkBaseModel):
     email: Optional[str] = UNSET
     """The account's email address"""
 
-    status: Optional[StatusAppAccountOrStr] = UNSET
+    status: Optional[StatusSaaSManagerApplicationsApiOrStr] = UNSET
     """The account's status on the application"""
 
     last_login_dtm: Optional[RFC3339DateTime] = Field(default=UNSET, alias="lastLoginDtm")
@@ -38,7 +38,7 @@ class AppAccountDict(TypedDict):
     id: NotRequired[str]
     name: NotRequired[str]
     email: NotRequired[str]
-    status: NotRequired[StatusAppAccountOrStr]
+    status: NotRequired[StatusSaaSManagerApplicationsApiOrStr]
     last_login_dtm: NotRequired[RFC3339DateTime]
     deleted: NotRequired[bool]
     last_modified_dtm: NotRequired[RFC3339DateTime]

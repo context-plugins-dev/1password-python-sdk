@@ -5,8 +5,6 @@ from ...core import open_enum_validator
 
 
 class Result(str, Enum):
-    """The result status of the request."""
-
     SUCCESS = "SUCCESS"
     DENY = "DENY"
 

@@ -4,7 +4,7 @@ from typing import Annotated, TypeAlias
 from ...core import open_enum_validator
 
 
-class Status1PasswordConnectServerHealthApi(str, Enum):
+class Status1PasswordConnectHealthApi(str, Enum):
     """The status of the dependency."""
 
     ACTIVE = "ACTIVE"
@@ -14,6 +14,6 @@ class Status1PasswordConnectServerHealthApi(str, Enum):
     __str__ = str.__str__
 
 
-Status1PasswordConnectServerHealthApiOrStr: TypeAlias = Annotated[
-    Status1PasswordConnectServerHealthApi | str, open_enum_validator(Status1PasswordConnectServerHealthApi)
+Status1PasswordConnectHealthApiOrStr: TypeAlias = Annotated[
+    Status1PasswordConnectHealthApi | str, open_enum_validator(Status1PasswordConnectHealthApi)
 ]
